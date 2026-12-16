@@ -1,0 +1,162 @@
+function	arity	eval	laws	documented-evidence
+ABS	1-1	ONCE	VALUE	lang_corefunc: numeric argument, NULL yields NULL, domain outside the defined range yields NULL
+ABS	1-1	ONCE	VALUE	lang_corefunc: ABS(X) = |X|; INT64_MIN raises 'integer overflow', REAL keeps the negative-zero sign bit
+SIGN	1-1	ONCE	VALUE	lang_corefunc: numeric argument, NULL yields NULL, domain outside the defined range yields NULL
+CEIL	1-1	ONCE	VALUE	lang_corefunc: numeric argument, NULL yields NULL, domain outside the defined range yields NULL
+CEILING	1-1	ONCE	VALUE	lang_corefunc: numeric argument, NULL yields NULL, domain outside the defined range yields NULL
+FLOOR	1-1	ONCE	VALUE	lang_corefunc: numeric argument, NULL yields NULL, domain outside the defined range yields NULL
+EXP	1-1	ONCE	VALUE	lang_corefunc: numeric argument, NULL yields NULL, domain outside the defined range yields NULL
+SQRT	1-1	ONCE	VALUE	lang_corefunc: numeric argument, NULL yields NULL, domain outside the defined range yields NULL
+LN	1-1	ONCE	VALUE	lang_corefunc: numeric argument, NULL yields NULL, domain outside the defined range yields NULL
+LOG10	1-1	ONCE	VALUE	lang_corefunc: numeric argument, NULL yields NULL, domain outside the defined range yields NULL
+LOG2	1-1	ONCE	VALUE	lang_corefunc: numeric argument, NULL yields NULL, domain outside the defined range yields NULL
+DEGREES	1-1	ONCE	VALUE	lang_corefunc: numeric argument, NULL yields NULL, domain outside the defined range yields NULL
+RADIANS	1-1	ONCE	VALUE	lang_corefunc: numeric argument, NULL yields NULL, domain outside the defined range yields NULL
+ACOS	1-1	ONCE	VALUE	lang_corefunc: numeric argument, NULL yields NULL, domain outside the defined range yields NULL
+ACOSH	1-1	ONCE	VALUE	lang_corefunc: numeric argument, NULL yields NULL, domain outside the defined range yields NULL
+ASIN	1-1	ONCE	VALUE	lang_corefunc: numeric argument, NULL yields NULL, domain outside the defined range yields NULL
+ASINH	1-1	ONCE	VALUE	lang_corefunc: numeric argument, NULL yields NULL, domain outside the defined range yields NULL
+ATAN	1-1	ONCE	VALUE	lang_corefunc: numeric argument, NULL yields NULL, domain outside the defined range yields NULL
+ATANH	1-1	ONCE	VALUE	lang_corefunc: numeric argument, NULL yields NULL, domain outside the defined range yields NULL
+COS	1-1	ONCE	VALUE	lang_corefunc: numeric argument, NULL yields NULL, domain outside the defined range yields NULL
+COSH	1-1	ONCE	VALUE	lang_corefunc: numeric argument, NULL yields NULL, domain outside the defined range yields NULL
+SIN	1-1	ONCE	VALUE	lang_corefunc: numeric argument, NULL yields NULL, domain outside the defined range yields NULL
+SINH	1-1	ONCE	VALUE	lang_corefunc: numeric argument, NULL yields NULL, domain outside the defined range yields NULL
+TAN	1-1	ONCE	VALUE	lang_corefunc: numeric argument, NULL yields NULL, domain outside the defined range yields NULL
+TANH	1-1	ONCE	VALUE	lang_corefunc: numeric argument, NULL yields NULL, domain outside the defined range yields NULL
+ATAN2	2-2	ONCE	VALUE VALUE	lang_corefunc: both arguments consumed numerically; NULL yields NULL
+POW	2-2	ONCE	VALUE VALUE	lang_corefunc: both arguments consumed numerically; NULL yields NULL
+POWER	2-2	ONCE	VALUE VALUE	lang_corefunc: both arguments consumed numerically; NULL yields NULL
+MOD	2-2	ONCE	VALUE VALUE	lang_corefunc: both arguments consumed numerically; NULL yields NULL
+LOG	1-1	ONCE	VALUE	lang_mathfunc: log(X) is base-10
+LOG	2-2	ONCE	VALUE VALUE	lang_mathfunc: log(B,X)
+PI	0-0	ONCE		lang_mathfunc: constant
+ROUND	1-2	ONCE	VALUE RANGE	lang_corefunc: ROUND(X) or ROUND(X,Y); Y is a precision count, clamped
+TRUNC	1-1	ONCE	VALUE	lang_mathfunc: truncates toward zero
+LENGTH	1-1	ONCE	VALUE	lang_corefunc: consumes the complete value; HEX/UNHEX are byte-exact
+OCTET_LENGTH	1-1	ONCE	VALUE	lang_corefunc: consumes the complete value; HEX/UNHEX are byte-exact
+UNICODE	1-1	ONCE	VALUE	lang_corefunc: consumes the complete value; HEX/UNHEX are byte-exact
+HEX	1-1	ONCE	VALUE	lang_corefunc: consumes the complete value; HEX/UNHEX are byte-exact
+UNHEX	1-2	ONCE	VALUE VALUE	lang_corefunc: unhex(X[,Y]); X is the hex text, Y lists the characters to ignore
+LOWER	1-1	ONCE	VALUE	lang_corefunc: lower(X) folds ASCII only; non-ASCII characters are returned unchanged
+UPPER	1-1	ONCE	VALUE	lang_corefunc: upper(X) folds ASCII only; non-ASCII characters are returned unchanged
+SUBSTR	2-3	ONCE	VALUE VALUE RANGE	lang_corefunc: substr(X,Y[,Z]); a negative Y counts from the end, a negative Z is treated as zero
+SUBSTRING	2-3	ONCE	VALUE VALUE RANGE	lang_corefunc: alias of substr
+TRIM	1-2	ONCE	VALUE VALUE	lang_corefunc: trim(X[,Y]) removes the character set Y from both ends
+LTRIM	1-2	ONCE	VALUE VALUE	lang_corefunc: leading characters only
+RTRIM	1-2	ONCE	VALUE VALUE	lang_corefunc: trailing characters only
+INSTR	2-2	ONCE	VALUE VALUE	lang_corefunc: instr(X,Y) byte/character offsets
+REPLACE	3-3	ONCE	VALUE VALUE VALUE	lang_corefunc: replace(X,Y,Z); Z replaces every match of Y and a NULL Z yields NULL (documentation clarified)
+CHAR	1-1024	ONCE	VALUE VALUE VALUE VALUE VALUE VALUE VALUE VALUE	lang_corefunc: char(X,...) builds a string from code points; every argument is consumed
+PRINTF	1-1024	ONCE	VALUE PATH_DEAD PATH_DEAD PATH_DEAD PATH_DEAD PATH_DEAD PATH_DEAD PATH_DEAD	lang_corefunc: printf(FORMAT,...); 'extra arguments are ignored' when the format has fewer substitutions, and a substitution is never evaluated twice
+FORMAT	1-1024	ONCE	VALUE PATH_DEAD PATH_DEAD PATH_DEAD PATH_DEAD PATH_DEAD PATH_DEAD PATH_DEAD	lang_corefunc: alias of printf
+COALESCE	1-1024	ONCE	VALUE PATH_DEAD PATH_DEAD PATH_DEAD PATH_DEAD PATH_DEAD PATH_DEAD PATH_DEAD	lang_corefunc: coalesce returns the first non-NULL argument; remaining arguments are not evaluated
+IFNULL	2-2	ONCE	VALUE PATH_DEAD	lang_corefunc: ifnull(A,B) is coalesce(A,B); B is not evaluated when A is non-NULL
+IIF	3-3	ONCE	TRUTH PATH_DEAD PATH_DEAD	lang_corefunc: iif(C,A,B) evaluates only the selected branch
+IIF	5-5	ONCE	TRUTH PATH_DEAD TRUTH PATH_DEAD PATH_DEAD	lang_corefunc: variadic iif(C1,V1,C2,V2,...,ELSE) evaluates conditions in order and only the selected branch
+IF	3-3	ONCE	TRUTH PATH_DEAD PATH_DEAD	lang_corefunc: if(C,A,B) shares iif lazy semantics
+IF	5-5	ONCE	TRUTH PATH_DEAD TRUTH PATH_DEAD PATH_DEAD	lang_corefunc: variadic if(C1,V1,C2,V2,...,ELSE) evaluates conditions in order and only the selected branch
+NULLIF	2-2	ONCE	VALUE TRUTH	lang_corefunc: nullif(A,B) compares A and B and returns NULL on equality; the second argument is only used for the comparison
+LIKELIHOOD	2-2	ONCE	VALUE RANGE	lang_corefunc: likelihood(X,P) is a no-op hint returning X unchanged; P only selects a branch probability, is range checked to 0.0..1.0
+LIKELY	1-1	ONCE	VALUE	lang_corefunc: likely(X) returns X
+UNLIKELY	1-1	ONCE	VALUE	lang_corefunc: unlikely(X) returns X
+TYPEOF	1-1	ONCE	STORAGE_CLASS	lang_corefunc: typeof exposes the storage class
+QUOTE	1-1	ONCE	VALUE	lang_corefunc: quote() returns the value rendered as SQL text, which makes the complete value and its storage class observable
+ZEROBLOB	1-1	ONCE	RANGE	lang_corefunc: zeroblob(N); N is capped at 1000000000 and negative N is clamped
+RANDOM	0-0	ONCE		lang_corefunc: pseudo-random
+RANDOMBLOB	1-1	ONCE	RANGE	lang_corefunc: randomblob(N)
+CHANGES	0-0	ONCE		lang_corefunc: connection state, not a function of arguments
+TOTAL_CHANGES	0-0	ONCE		lang_corefunc: connection state, not a function of arguments
+LAST_INSERT_ROWID	0-0	ONCE		lang_corefunc: connection state, not a function of arguments
+SQLITE_VERSION	0-0	ONCE		constant
+SQLITE_SOURCE_ID	0-0	ONCE		constant
+SQLITE_COMPILEOPTION_GET	1-1	ONCE	VALUE	lang_corefunc: compileoption_get(N) returns NULL past the end
+SQLITE_COMPILEOPTION_USED	1-1	ONCE	VALUE	lang_corefunc: compileoption_used(X)
+MIN	2-1024	ONCE	UNDEFINED UNDEFINED UNDEFINED UNDEFINED UNDEFINED UNDEFINED UNDEFINED UNDEFINED	lang_corefunc: min(X,...) compares values; the storage class returned when two arguments compare equal depends on evaluation order, which the forum thread 1d9f43dca99694e6 confirms is undocumented
+MIN	1-1	PER_ROW	UNDEFINED	lang_aggfunc: min(X) over a group, same ambiguity
+MAX	2-1024	ONCE	UNDEFINED UNDEFINED UNDEFINED UNDEFINED UNDEFINED UNDEFINED UNDEFINED UNDEFINED	lang_corefunc: max(X,...) shares the undocumented tie behaviour of min
+MAX	1-1	PER_ROW	UNDEFINED	lang_aggfunc: max(X) over a group; a bare column in an aggregate select is ambiguous, so evaluation order is not part of the contract
+DATE	0-1024	ONCE	VALUE PATH_DEAD PATH_DEAD PATH_DEAD PATH_DEAD PATH_DEAD PATH_DEAD PATH_DEAD	lang_datefunc: the first argument is the time value, later arguments are modifiers; an unrecognised modifier is ignored('no change')
+TIME	0-1024	ONCE	VALUE PATH_DEAD PATH_DEAD PATH_DEAD PATH_DEAD PATH_DEAD PATH_DEAD PATH_DEAD	lang_datefunc: the first argument is the time value, later arguments are modifiers; an unrecognised modifier is ignored('no change')
+DATETIME	0-1024	ONCE	VALUE PATH_DEAD PATH_DEAD PATH_DEAD PATH_DEAD PATH_DEAD PATH_DEAD PATH_DEAD	lang_datefunc: the first argument is the time value, later arguments are modifiers; an unrecognised modifier is ignored('no change')
+JULIANDAY	0-1024	ONCE	VALUE PATH_DEAD PATH_DEAD PATH_DEAD PATH_DEAD PATH_DEAD PATH_DEAD PATH_DEAD	lang_datefunc: the first argument is the time value, later arguments are modifiers; an unrecognised modifier is ignored('no change')
+UNIXEPOCH	0-1024	ONCE	VALUE PATH_DEAD PATH_DEAD PATH_DEAD PATH_DEAD PATH_DEAD PATH_DEAD PATH_DEAD	lang_datefunc: the first argument is the time value, later arguments are modifiers; an unrecognised modifier is ignored('no change')
+STRFTIME	1-1024	ONCE	VALUE VALUE PATH_DEAD PATH_DEAD PATH_DEAD PATH_DEAD PATH_DEAD PATH_DEAD	lang_datefunc: strftime(FORMAT,TIME,...); FORMAT is a complete value, modifiers follow the same 'unrecognised modifier is ignored' rule
+TIMEDIFF	2-2	ONCE	VALUE VALUE	lang_datefunc: timediff(A,B)
+JSON	1-1	ONCE	VALUE	json1: json(X) parses the text
+JSONB	1-1	ONCE	VALUE	jsonb: jsonb(X) parses into binary JSON
+JSON_VALID	1-2	ONCE	VALUE VALUE	json1: json_valid(X[,FLAGS])
+JSON_TYPE	1-2	ONCE	VALUE VALUE	json1: json_type(X[,PATH])
+JSON_QUOTE	1-1	ONCE	VALUE	json1: json_quote(X)
+JSON_ARRAY	0-1024	ONCE	VALUE VALUE VALUE VALUE VALUE VALUE VALUE VALUE	json1: json_array(...)
+JSON_OBJECT	0-1024	ONCE	VALUE VALUE VALUE VALUE VALUE VALUE VALUE VALUE	json1: json_object(...)
+JSON_ARRAY_LENGTH	1-2	ONCE	VALUE VALUE	json1: json_array_length(X[,PATH])
+JSON_EXTRACT	2-1024	ONCE	VALUE VALUE VALUE VALUE VALUE VALUE VALUE VALUE	json1: json_extract(X,PATH,...)
+JSON_REMOVE	2-1024	ONCE	VALUE VALUE VALUE VALUE VALUE VALUE VALUE VALUE	json1: json_remove(X,PATH,...)
+JSON_PATCH	2-2	ONCE	VALUE VALUE	json1: json_patch(T,P)
+JSON_PRETTY	1-2	ONCE	VALUE VALUE	json1: json_pretty(X[,INDENT]); INDENT only changes whitespace, so the rendered text stays a complete value
+JSON_ERROR_POSITION	1-1	ONCE	VALUE	json1: json_error_position(X)
+JSON_INSERT	3-1024	ONCE	VALUE VALUE PATH_DEAD VALUE PATH_DEAD VALUE PATH_DEAD VALUE	json1: json_insert(X,PATH,VALUE,...); a path that already exists is left unchanged, so VALUE is not consumed on that path
+JSON_REPLACE	3-1024	ONCE	VALUE VALUE PATH_DEAD VALUE PATH_DEAD VALUE PATH_DEAD VALUE	json1: json_replace(X,PATH,VALUE,...); a path that does not exist is left unchanged, so VALUE is not consumed on that path
+JSON_SET	3-1024	ONCE	VALUE VALUE VALUE VALUE VALUE VALUE VALUE VALUE	json1: json_set(X,PATH,VALUE,...) inserts or replaces, VALUE is always consumed
+JSONB_INSERT	3-1024	ONCE	VALUE VALUE PATH_DEAD VALUE PATH_DEAD VALUE PATH_DEAD VALUE	jsonb: binary twin of json_insert
+JSONB_REPLACE	3-1024	ONCE	VALUE VALUE PATH_DEAD VALUE PATH_DEAD VALUE PATH_DEAD VALUE	jsonb: binary twin of json_replace
+JSONB_SET	3-1024	ONCE	VALUE VALUE VALUE VALUE VALUE VALUE VALUE VALUE	jsonb: binary twin of json_set
+LIKE	2-3	ONCE	VALUE VALUE VALUE	lang_expr: X LIKE Y [ESCAPE Z]; ASCII case folding only, and the pattern is a complete value
+GLOB	2-2	ONCE	VALUE VALUE	lang_expr: X GLOB Y; the pattern is a complete value and matching is case sensitive
+CONCAT	0-1024	ONCE	VALUE VALUE VALUE VALUE VALUE VALUE VALUE VALUE	lang_corefunc: concat(...) concatenates every argument; a NULL argument is treated as an empty string on this path
+CONCAT_WS	1-1024	ONCE	VALUE VALUE VALUE VALUE VALUE VALUE VALUE VALUE	lang_corefunc: concat_ws(SEP,...); SEP is consumed once, every value argument is consumed and NULL values are skipped
+MEDIAN	1-1	PER_ROW	VALUE	aggregate: median(X)
+JSON_GROUP_ARRAY	1-1	PER_ROW	VALUE	json1: json_group_array(X) over a group
+JSON_GROUP_OBJECT	2-2	PER_ROW	VALUE VALUE	json1: json_group_object(NAME,VALUE)
+JSONB_ARRAY	0-1024	ONCE	VALUE VALUE VALUE VALUE VALUE VALUE VALUE VALUE	jsonb: jsonb_array(...)
+JSONB_OBJECT	0-1024	ONCE	VALUE VALUE VALUE VALUE VALUE VALUE VALUE VALUE	jsonb: jsonb_object(...)
+JSONB_EXTRACT	2-1024	ONCE	VALUE VALUE VALUE VALUE VALUE VALUE VALUE VALUE	jsonb: jsonb_extract(X,PATH,...)
+JSONB_REMOVE	2-1024	ONCE	VALUE VALUE VALUE VALUE VALUE VALUE VALUE VALUE	jsonb: jsonb_remove(X,PATH,...)
+JSONB_PATCH	2-2	ONCE	VALUE VALUE	jsonb: jsonb_patch(T,P)
+JSONB_GROUP_ARRAY	1-1	PER_ROW	VALUE	jsonb: jsonb_group_array(X)
+JSONB_GROUP_OBJECT	2-2	PER_ROW	VALUE VALUE	jsonb: jsonb_group_object(NAME,VALUE)
+COUNT	1-1	PER_ROW	NULL_STATE	lang_aggfunc: count(X) only distinguishes NULL from non-NULL
+SUM	1-1	PER_ROW	VALUE	lang_aggfunc: numeric accumulation
+TOTAL	1-1	PER_ROW	VALUE	lang_aggfunc: numeric accumulation
+AVG	1-1	PER_ROW	VALUE	lang_aggfunc: numeric accumulation
+GROUP_CONCAT	1-2	PER_ROW	VALUE VALUE	lang_aggfunc: group_concat(X[,Y]); Y is a separator applied between values
+STRING_AGG	2-2	PER_ROW	VALUE VALUE	lang_aggfunc: string_agg(X,Y)
+ROW_NUMBER	0-0	ONCE		window: value depends on the window ordering
+RANK	0-0	ONCE		window: value depends on the window ordering
+DENSE_RANK	0-0	ONCE		window: value depends on the window ordering
+PERCENT_RANK	0-0	ONCE		window: value depends on the window ordering
+CUME_DIST	0-0	ONCE		window: value depends on the window ordering
+NTILE	1-1	ONCE	RANGE	window: ntile(N)
+LAG	1-3	ONCE	VALUE RANGE PATH_DEAD	window: lag/lead(X[,OFFSET[,DEFAULT]]); OFFSET selects the row, DEFAULT is only used when that row is out of range
+LEAD	1-3	ONCE	VALUE RANGE PATH_DEAD	window: lag/lead(X[,OFFSET[,DEFAULT]]); OFFSET selects the row, DEFAULT is only used when that row is out of range
+FIRST_VALUE	1-1	ONCE	VALUE	window: value of a frame edge
+LAST_VALUE	1-1	ONCE	VALUE	window: value of a frame edge
+NTH_VALUE	2-2	ONCE	VALUE RANGE	window: nth_value(X,N)
+PERCENTILE	2-2	ONCE	VALUE RANGE	aggregate: percentile(Y,P); P is a fraction clamped to [0,1]
+PERCENTILE_CONT	2-2	ONCE	VALUE RANGE	aggregate: percentile(Y,P); P is a fraction clamped to [0,1]
+PERCENTILE_DISC	2-2	ONCE	VALUE RANGE	aggregate: percentile(Y,P); P is a fraction clamped to [0,1]
+ATN2	2-2	ONCE	VALUE VALUE	lang_mathfunc: atn2(y,x) arc tangent of y/x, numeric arguments
+CHARINDEX	2-2	ONCE	VALUE VALUE	strfunc: charindex(needle, haystack) returns 1-based position or 0
+COT	1-1	ONCE	VALUE	lang_mathfunc: cot(X) numeric argument, NULL on NULL
+COTH	1-1	ONCE	VALUE	lang_mathfunc: coth(X) numeric argument, NULL on NULL
+DIFFERENCE	2-2	ONCE	VALUE VALUE	strfunc: difference(a,b) soundex distance 0-4, text arguments
+LEFTSTR	2-2	ONCE	VALUE RANGE	strfunc: leftstr(X,N) first N characters, N is non-negative integer
+RIGHTSTR	2-2	ONCE	VALUE RANGE	strfunc: rightstr(X,N) last N characters, N is non-negative integer
+PADC	2-2	ONCE	VALUE RANGE	strfunc: padc(X,N) centre pad to width N, N is non-negative integer
+PADL	2-2	ONCE	VALUE RANGE	strfunc: padl(X,N) left pad to width N, N is non-negative integer
+PADR	2-2	ONCE	VALUE RANGE	strfunc: padr(X,N) right pad to width N, N is non-negative integer
+PROPER	1-1	ONCE	VALUE	strfunc: proper(X) title-case conversion, text argument
+REPLICATE	2-2	ONCE	VALUE RANGE	strfunc: replicate(X,N) repeat X N times, N is non-negative integer
+REVERSE	1-1	ONCE	VALUE	strfunc: reverse(X) reverses text or blob
+SQUARE	1-1	ONCE	VALUE	lang_mathfunc: square(X) X*X, numeric argument
+SUBTYPE	1-1	ONCE	VALUE	lang_corefunc: subtype(X) bit width marker of the argument
+UNISTR	1-1	ONCE	VALUE	lang_corefunc: unistr(X) interprets backslash escapes in text
+UNISTR_QUOTE	1-1	ONCE	VALUE	lang_corefunc: unistr_quote(X) printable form keeping escapes
+JSON_ARRAY_INSERT	3-3	ONCE	VALUE PATH VALUE	json1: json_array_insert(json,path,value) path selects insertion point
+JSONB_ARRAY_INSERT	3-3	ONCE	VALUE PATH VALUE	json1: jsonb_array_insert(jsonb,path,value) path selects insertion point
+STDEV	1-1	ONCE	VALUE	aggregate: stdev(X) sample standard deviation, needs OVER () as scalar
+VARIANCE	1-1	ONCE	VALUE	aggregate: variance(X) sample variance, needs OVER () as scalar
+MODE	1-1	ONCE	VALUE	aggregate: mode(X) most frequent value, needs OVER () as scalar
+LOWER_QUARTILE	1-1	ONCE	VALUE	aggregate: lower_quartile(X) 25th percentile, needs OVER () as scalar
+UPPER_QUARTILE	1-1	ONCE	VALUE	aggregate: upper_quartile(X) 75th percentile, needs OVER () as scalar

@@ -1,0 +1,8 @@
+CREATE DATABASE IF NOT EXISTS pst_crdb_bug;
+USE pst_crdb_bug;
+SET application_name = 'pst';
+DROP TABLE IF EXISTS v0;
+CREATE TABLE v0 (c0 INT PRIMARY KEY, c2 DECIMAL);
+INSERT INTO v0 VALUES (1, 1.500), (2, 2.500);
+SELECT 'c1a', GREATEST(1.5, (SELECT v0.c2 FROM v0 WHERE v0.c0 = 1))::STRING AS via_subquery;
+SELECT 'c1b', (SELECT GREATEST(1.5, v0.c2)::STRING FROM v0 WHERE v0.c0 = 1) AS direct;

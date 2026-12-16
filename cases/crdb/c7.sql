@@ -1,0 +1,7 @@
+CREATE DATABASE IF NOT EXISTS pst_crdb_bug;
+USE pst_crdb_bug;
+SET application_name = 'pst';
+DROP TABLE IF EXISTS v0;
+CREATE TABLE v0 (c0 INT PRIMARY KEY, c2 DECIMAL);
+INSERT INTO v0 VALUES (1,1.5),(2,NULL),(3,3.5);
+SELECT 'c7', NULLIF(v0.c2, (SELECT v0.c2 FROM v0 WHERE v0.c0 = 2)) AS n FROM v0 ORDER BY v0.c0;

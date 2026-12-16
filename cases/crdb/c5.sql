@@ -1,0 +1,7 @@
+CREATE DATABASE IF NOT EXISTS pst_crdb_bug;
+USE pst_crdb_bug;
+SET application_name = 'pst';
+DROP TABLE IF EXISTS v0;
+CREATE TABLE v0 (c0 INT PRIMARY KEY, c1 STRING);
+INSERT INTO v0 VALUES (1,'a'),(2,NULL),(3,'c');
+SELECT 'c5', COUNT(*) FROM v0, LATERAL (SELECT COALESCE(v0.c1, 'x') AS y) s;

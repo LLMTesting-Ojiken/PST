@@ -1,0 +1,17 @@
+# PST 文档性质表（SPEC 通道）
+#
+# 每行 = 一条"文档承诺"形式化后的性质。SPEC 通道随机取一行、按类型代入实参（含 NULL），
+# 生成一对语句并比较；不一致即记为 SPEC 违规（REASON=SPEC，rule=<property>）。
+#
+# 列：function  property  arity  left  right  mode  types  note
+#   mode  = EQ   ：两条语句结果必须相同
+#   mode  = NULL ：左式结果必须为 NULL
+#   types = 每个实参的类型（t 文本 / i 整数 / r 实数），例 t,t,t；决定从哪个取值池取
+# 硬标准：**加规则前必须先在真库上人工验证"这条性质按文档确实该成立"**，否则就是噪声源。
+
+function	property	arity	left	right	mode	types	note
+replace	hidden-null-z	3	replace('abcdef','z',@3)	'abcdef'	EQ	t,t,t	文档未写 Z 为 NULL 的影响；Y 未出现时 Z=NULL 仍使结果变 NULL，与"Y 未出现→Z 无关"的推断冲突（#10）
+trim	idempotent	1	trim(trim(@1))	trim(@1)	EQ	t	幂等性
+upper	idempotent	1	upper(upper(@1))	upper(@1)	EQ	t	幂等性
+lower	idempotent	1	lower(lower(@1))	lower(@1)	EQ	t	幂等性
+length	additive	1	length(@1 || @1)	length(@1) * 2	EQ	t	长度可加性（@1 为 NULL 时两侧同为 NULL）

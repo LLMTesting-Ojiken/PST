@@ -1,0 +1,11 @@
+function	reason	scope
+LOWER_QUARTILE	return type follows the input storage class (lower_quartile(1)=INTEGER 1, lower_quartile(1.5)=REAL 1.5); any argument rewrite changes the result type	C5 only
+UPPER_QUARTILE	same as LOWER_QUARTILE: integer stays integer, real stays real	C5 only
+MODE	type is not stable across inputs (mode('a')=0.0, mode(1)=1); no rewrite preserves value and type	C5 only
+RANDOMBLOB	output is random, so an equivalence rewrite cannot be checked by value comparison	C5 only
+SUBSTR_ADD_LENGTH_ARG	"LENGTH(@1)-@2+1" 里 @2 为负时拼出 "--" 被当注释，且远负起点上 3 参窗口与 2 参语义不同；已由 DEFAULT_LENGTH_SLOT 的 MAX(@2,-LENGTH(@1)) 形式取代	C7 起停用
+MIN/MAX/NULLIF 的 TEXT 恒等规则	"CASE 包裹会丢掉实参自带的显式 COLLATE：MAX('S' COLLATE NOCASE,'o')='S'，而 MAX(CASE ... THEN 'S'||'' ... ,'o')='o'，MIN/NULLIF 同样翻转；比较类函数上该改写不保值"	C7 起停用
+TEXT_SLOT_IDENTITY 的比较类槽位	"同上：凡实参可能携带显式 COLLATE 且函数按该排序规则比较（MIN/MAX/NULLIF），CASE 包裹后排序规则回退 BINARY，结果随之改变"	C7 起停用
+JSONB_* 的 CANONICAL_DOCUMENT	"JSON() 会把 JSON5 形态的输入规范化（.0->0.0、0.->0.0、.5e3->500.0），而 jsonb_* 的二进制表示保留原始数字字符；实测 JSONB_SET('.0',...) 与 JSONB_SET(JSON('.0'),...) 输出 blob 不同（262E30 vs 35302E30），JSON_* 文本变体恒等"	C7 起停用
+DEFAULT_LENGTH_SLOT	已确认缺陷：substr(X,INT64_MIN) 的 2 参路径少返回一个字符（fiddle 3.55.0 实测 19/20，上游 check-in 4ddf1761c0 于 2026-11-11 修好 src/func.c）；留着它每轮都复现同一个已知 bug、把归档淹掉，故 C7 起默认退役（-DpstC5Retired=true 可开回来取证）	C7 起停用
+STRFTIME_DATETIME_ARG（STRFTIME 的时间值实参）	"规则不等价：X 换成 strftime(%Y-%m-%d %H:%M:%f,X) 并非恒等。文档 caveat 限定可用域为 0000-01-01 00:00:00(JD 1721059.5)~9999-12-31 23:59:59；src/date.c computeJD 允许 Y>=-4713，但 %Y/%F 用 %04d 输出，负年绝对值不足 4 位时得到 5 字符年 —— 3.54.1 实测 strftime(%Y,-0001-12-31 23:59:59.999)=-001，strftime(%Y, strftime(%Y-%m-%d %H:%M:%f,-0001-12-31 23:59:59.999)) 与 julianday(同) 均为 NULL；而该取值已比文档下界低 1 毫秒，属结果未定义。归档 20261120-142045-12-STRFTIME 即此类。域内取值（含小数秒>3 位、JD 数值、带 Z/±HH:MM、仅时间）实测全部往返一致" | (c7 起停用)	

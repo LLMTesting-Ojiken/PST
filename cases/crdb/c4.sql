@@ -1,0 +1,8 @@
+CREATE DATABASE IF NOT EXISTS pst_crdb_bug;
+USE pst_crdb_bug;
+SET application_name = 'pst';
+DROP TABLE IF EXISTS v0;
+CREATE TABLE v0 (c0 INT PRIMARY KEY, c1 INT);
+INSERT INTO v0 VALUES (1,10),(2,20),(3,30);
+SELECT 'c4a', SUM(x) FROM (SELECT SUM(v0.c1) OVER (ORDER BY v0.c0) AS x FROM v0 WHERE v0.c0 = v0.c0) t;
+SELECT 'c4b', SUM(x) FROM (SELECT SUM(v0.c1) OVER (ORDER BY v0.c0) AS x FROM v0) t;

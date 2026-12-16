@@ -1,0 +1,33 @@
+id	function	fixed_version	assert_sql	evidence
+R01	REPLACE	3.5	replace('abc','','x')='abc'	3.4 returned NULL for an empty Y (ticket #2324); fixed 3.4/3.5, current: X unchanged
+R02	REPLACE	3.5	typeof(replace('abc','','x'))='text'	same fix: shortcut returns argv[0] by value, type preserved
+R03	GLOB	2.7.6	glob('A*','Abc')=1 AND glob('a*','Abc')=0	GLOB was not working with upper-case letters before 2.7.6
+R04	GLOB	3.6.1	'Z' GLOB 'Z*' AND NOT ('Z' GLOB 'z*')	upper-case Z before the first wildcard broke the LIKE/GLOB optimizer (3.5.7)
+R05	LIKE	3.35.0	'%' LIKE '%' ESCAPE '_'	pattern ends with % plus ESCAPE _ gave wrong answers before 3.35.0
+R06	LIKE	3.10.2	'ABC' LIKE 'a%' AND NOT ('ä' LIKE 'a')	case-folding bug in 3.10.0; folding is ASCII-only
+R07	JSON_VALID	3.19.0	json_valid('[01]')=0	leading zeros in JSON numbers disallowed since 3.19.0
+R08	JSON_VALID	3.19.0	json_valid('["'||char(9)||'"]')=0	raw control characters inside JSON strings rejected since 3.19.0
+R09	JSON_VALID	3.15.2	json_valid('["\q"]')=0	invalid backslash escapes rejected since 3.15.2
+R10	JSON_ARRAY_LENGTH	3.43	json_array_length(json_remove('[1,2,3,4]','$[1]'))=3	forumpost/0560d5e482: stale size hint made this return 4
+R11	JSON_ARRAY_LENGTH	3.45.1	json_array_length(x'5B312C322C335D')=3 AND typeof(json_array_length(x'5B312C322C335D'))='integer'	the JSON BLOB input anomaly is retained on purpose, so BLOB input must not be treated as TEXT
+R12	ROUND	3.49	round(123.456,2147483648)=round(123.456,30)	170aeab92a: Y used to be truncated to 32 bits
+R13	ROUND	3.49	round(2.5,-5)=round(2.5,0) AND round(2.5,-5)=3.0	func.c clamps n<0 to 0
+R14	GROUP_CONCAT	3.47.0	(SELECT group_concat(x) FROM (SELECT '' x))=''	returns empty string, not NULL, when the only input is ''
+R15	GROUP_CONCAT	3.47.0	(SELECT group_concat(x) FROM (SELECT NULL x)) IS NULL	NULL inputs are still skipped
+R16	SUM	3.45.3	(SELECT sum(x) FROM (SELECT NULL x)) IS NULL AND (SELECT total(x) FROM (SELECT NULL x))=0.0	sum returns NULL on an empty set while total returns 0.0 - they are not interchangeable
+R17	TOTAL	3.45.3	typeof((SELECT total(x) FROM (SELECT 9223372036854775807 x UNION ALL SELECT 9223372036854775807)))='real'	total() always promotes to floating point; sum() raises 'integer overflow' instead of returning NULL
+R18	CHAR	3.8.4	char()=''	zero-argument char() returns '' rather than an error
+R19	ZEROBLOB	3.16.2	hex(zeroblob(2))='0000' AND length(zeroblob(2))=2	zeroblob is n NUL bytes; CAST to TEXT still truncates at the first NUL, so never cast it
+R20	CONCAT_WS	3.49.1	concat_ws('***','a','b')='a***b'	separators longer than two bytes used to overrun memory
+R21	SUBSTR	3.6.21	substr('abcdef',-2)='ef' AND substr('abcdef',2,3)='bcd'	negative start counts from the end
+R22	DATE	3.23.1	date('2023-01-15','start of month')='2023-01-01'	start-of-* modifiers were buggy before 3.23.1
+R23	UPPER	3.4.1	upper('abc')='ABC' AND upper('ä')='ä'	upper/lower fold ASCII only, never Unicode
+R25	HEX	3.5	hex(NULL)='' AND hex(NULL)=hex('')	forum 'hex(NULL) Bug': hex(NULL) yields the TEXT value '', not NULL
+R26	DATE	3.43	date('2021-02-30')='2021-03-02' AND date('2021-04-31')='2021-05-01'	out-of-range days normalize instead of returning NULL
+R27	JSON_EXTRACT	3.45	json_extract('[1,2,3]','$[2147483648]') IS NULL	an overflowing array index yields NULL, not an error, so paths must not be numerified
+R28	STRFTIME	3.46	strftime('%p','2023-01-01 13:00')='PM' AND strftime('%P','2023-01-01 13:00')='pm'	%p/%P case-reversal bug: the two directives are not interchangeable
+R29	SUBSTR	3.49	substr('abcdef',-2000000000,2000000000)='abcdef'	huge offsets saturate, so no overflow error is raised
+R30	GROUP_CONCAT	3.44	(SELECT group_concat(x ORDER BY x) FROM (SELECT 'b' x UNION ALL SELECT 'a'))='a,b'	an ORDER BY inside the aggregate sorts the elements
+R31	JSON_GROUP_ARRAY	3.44	hex((SELECT json_group_array(x ORDER BY x) FROM (SELECT 'b' x UNION ALL SELECT 'a')))='5B2261222C2262225D'	same ORDER BY support for the json variant
+R32	MEDIAN	3.44	(SELECT median(x) FROM (SELECT 1 x UNION ALL SELECT 3))=2.0	median takes exactly one argument; median(1,2,3) raises 'wrong number of arguments'
+R24	FORMAT	3.4.0	printf('%f',1e400)='Inf' AND printf('%s',1e400)='Inf'	NaN cannot be produced from SQL literals, so only the Inf rendering is checkable

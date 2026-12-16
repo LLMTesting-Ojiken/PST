@@ -1,0 +1,57 @@
+function	slot	arity	rule	level	rewrite	tier	evidence
+SUM	1	1	SUM_NULL_INPUT_IGNORED	E1	CASE WHEN @1 IS NULL THEN NULL ELSE @1 END	T1	lang_aggfunc sum: 'return the sum of all non-NULL values in the group' || cost=arg_eval_2x(@1)
+COUNT	1	1	COUNT_NULL_ONLY	E1	CASE WHEN @1 IS NULL THEN NULL ELSE @1 END	T1	lang_aggfunc count: 'a count of the number of times that X is not NULL in a group' || cost=arg_eval_2x(@1)
+LAG	*	1	LAG_DEFAULT_OFFSET	E1	@1, 1	T1	windowfunctions lag: 'The first form of the lag() function returns the result of evaluating expression expr against the previous row'; offset 1 addresses that same row
+LAG	*	2	LAG_DEFAULT_VALUE_ADDED	E1	@1, @2, NULL	T1	windowfunctions lag: 'If default is also provided, then it is returned instead of NULL'; a NULL default returns NULL
+LEAD	*	1	LEAD_DEFAULT_OFFSET	E1	@1, 1	T1	windowfunctions lead: 'The first form of the lead() function returns the result of evaluating expression expr against the next row'; offset 1 addresses that same row
+LEAD	*	2	LEAD_DEFAULT_VALUE_ADDED	E1	@1, @2, NULL	T1	windowfunctions lead: 'If default is also provided, then it is returned instead of NULL'; a NULL default returns NULL
+FIRST_VALUE	1	1	FIRST_VALUE_NULL_STATE	E1	CASE WHEN @1 IS NULL THEN NULL ELSE @1 END	T1	windowfunctions first_value: 'returns the value of expr evaluated against the first row in the window frame' || cost=arg_eval_2x(@1)
+LAST_VALUE	1	1	LAST_VALUE_NULL_STATE	E1	CASE WHEN @1 IS NULL THEN NULL ELSE @1 END	T1	windowfunctions last_value: 'returns the value of expr evaluated against the last row in the window frame' || cost=arg_eval_2x(@1)
+ROUND	0	2	DEFAULT_DIGITS_SLOT	E3	@1, 0	T3	lang_corefunc round(X,Y): if Y is omitted it is assumed to be 0 | measured round(2.567)=round(2.567,0)=3.0
+ABS	1	1	ABS_NULL_GUARD_AR1	E1	CASE WHEN @1 IS NULL THEN NULL ELSE @1 END	T1	measured: 22-value matrix, base==mut
+SIGN	1	1	SIGN_NULL_GUARD_AR1	E1	CASE WHEN @1 IS NULL THEN NULL ELSE @1 END	T1	measured: 22-value matrix, base==mut
+CEIL	1	1	CEIL_NULL_GUARD_AR1	E1	CASE WHEN @1 IS NULL THEN NULL ELSE @1 END	T1	measured: 22-value matrix, base==mut
+CEILING	1	1	CEILING_NULL_GUARD_AR1	E1	CASE WHEN @1 IS NULL THEN NULL ELSE @1 END	T1	measured: 22-value matrix, base==mut
+FLOOR	1	1	FLOOR_NULL_GUARD_AR1	E1	CASE WHEN @1 IS NULL THEN NULL ELSE @1 END	T1	measured: 22-value matrix, base==mut
+SQRT	1	1	SQRT_NULL_GUARD_AR1	E1	CASE WHEN @1 IS NULL THEN NULL ELSE @1 END	T1	measured: 22-value matrix, base==mut
+LN	1	1	LN_NULL_GUARD_AR1	E1	CASE WHEN @1 IS NULL THEN NULL ELSE @1 END	T1	measured: 22-value matrix, base==mut
+LOG10	1	1	LOG10_NULL_GUARD_AR1	E1	CASE WHEN @1 IS NULL THEN NULL ELSE @1 END	T1	measured: 22-value matrix, base==mut
+RADIANS	1	1	RADIANS_NULL_GUARD_AR1	E1	CASE WHEN @1 IS NULL THEN NULL ELSE @1 END	T1	measured: 22-value matrix, base==mut
+ACOS	1	1	ACOS_NULL_GUARD_AR1	E1	CASE WHEN @1 IS NULL THEN NULL ELSE @1 END	T1	measured: 22-value matrix, base==mut
+ASIN	1	1	ASIN_NULL_GUARD_AR1	E1	CASE WHEN @1 IS NULL THEN NULL ELSE @1 END	T1	measured: 22-value matrix, base==mut
+ATAN	1	1	ATAN_NULL_GUARD_AR1	E1	CASE WHEN @1 IS NULL THEN NULL ELSE @1 END	T1	measured: 22-value matrix, base==mut
+COS	1	1	COS_NULL_GUARD_AR1	E1	CASE WHEN @1 IS NULL THEN NULL ELSE @1 END	T1	measured: 22-value matrix, base==mut
+SIN	1	1	SIN_NULL_GUARD_AR1	E1	CASE WHEN @1 IS NULL THEN NULL ELSE @1 END	T1	measured: 22-value matrix, base==mut
+TAN	1	1	TAN_NULL_GUARD_AR1	E1	CASE WHEN @1 IS NULL THEN NULL ELSE @1 END	T1	measured: 22-value matrix, base==mut
+LOG	1	1	LOG_NULL_GUARD_AR1	E1	CASE WHEN @1 IS NULL THEN NULL ELSE @1 END	T1	measured: 22-value matrix, base==mut
+ROUND	1	1	ROUND_NULL_GUARD_AR1	E1	CASE WHEN @1 IS NULL THEN NULL ELSE @1 END	T1	measured: 22-value matrix, base==mut
+LENGTH	1	1	LENGTH_NULL_GUARD_AR1	E1	CASE WHEN @1 IS NULL THEN NULL ELSE @1 END	T1	measured: 22-value matrix, base==mut
+OCTET_LENGTH	1	1	OCTET_LENGTH_NULL_GUARD_AR1	E1	CASE WHEN @1 IS NULL THEN NULL ELSE @1 END	T1	measured: 22-value matrix, base==mut
+LOWER	1	1	LOWER_NULL_GUARD_AR1	E1	CASE WHEN @1 IS NULL THEN NULL ELSE @1 END	T1	measured: 22-value matrix, base==mut
+UPPER	1	1	UPPER_NULL_GUARD_AR1	E1	CASE WHEN @1 IS NULL THEN NULL ELSE @1 END	T1	measured: 22-value matrix, base==mut
+TRIM	1	1	TRIM_NULL_GUARD_AR1	E1	CASE WHEN @1 IS NULL THEN NULL ELSE @1 END	T1	measured: 22-value matrix, base==mut
+LTRIM	1	1	LTRIM_NULL_GUARD_AR1	E1	CASE WHEN @1 IS NULL THEN NULL ELSE @1 END	T1	measured: 22-value matrix, base==mut
+RTRIM	1	1	RTRIM_NULL_GUARD_AR1	E1	CASE WHEN @1 IS NULL THEN NULL ELSE @1 END	T1	measured: 22-value matrix, base==mut
+COALESCE	1	1	COALESCE_NULL_GUARD_AR1	E1	CASE WHEN @1 IS NULL THEN NULL ELSE @1 END	T1	measured: 22-value matrix, base==mut
+COALESCE	0	2	COALESCE_DEFAULT_ARG_AR2	E3	@1, NULL	T3	measured: omitted arg == NULL over 22 values
+CONCAT	1	1	CONCAT_NULL_GUARD_AR1	E1	CASE WHEN @1 IS NULL THEN NULL ELSE @1 END	T1	measured: 22-value matrix, base==mut
+REVERSE	1	1	REVERSE_NULL_GUARD_AR1	E1	CASE WHEN @1 IS NULL THEN NULL ELSE @1 END	T1	measured: 22-value matrix, base==mut
+JSON_VALID	1	1	JSON_VALID_NULL_GUARD_AR1	E1	CASE WHEN @1 IS NULL THEN NULL ELSE @1 END	T1	measured: 22-value matrix, base==mut
+NULLIF	-	2	NULLIF_EQ_IF	E1	IF((@1) = (@2), NULL, @1)	T1	实测字面量 484/484 全等；BIGINT 列上 BASE=0 / MUT='str24'，同族检出点
+GREATEST	-	2	GREATEST_DUP_FIRST_ARG	E1	GREATEST(@1, @2, @1)	T1	probed: GREATEST(a,b)==GREATEST(a,b,a) on 1/2, 'a'/'b', NULL/2 and 1.0/2 (null-safe <=> / raw text compare); max is idempotent so duplicating an argument is a no-op
+GREATEST	-	3	GREATEST_DUP_FIRST_ARG	E1	GREATEST(@1, @2, @3, @1)	T1	probed: GREATEST(a,b)==GREATEST(a,b,a) on 1/2, 'a'/'b', NULL/2 and 1.0/2 (null-safe <=> / raw text compare); max is idempotent so duplicating an argument is a no-op
+GREATEST	-	4	GREATEST_DUP_FIRST_ARG	E1	GREATEST(@1, @2, @3, @4, @1)	T1	probed: GREATEST(a,b)==GREATEST(a,b,a) on 1/2, 'a'/'b', NULL/2 and 1.0/2 (null-safe <=> / raw text compare); max is idempotent so duplicating an argument is a no-op
+GREATEST	-	5	GREATEST_DUP_FIRST_ARG	E1	GREATEST(@1, @2, @3, @4, @5, @1)	T1	probed: GREATEST(a,b)==GREATEST(a,b,a) on 1/2, 'a'/'b', NULL/2 and 1.0/2 (null-safe <=> / raw text compare); max is idempotent so duplicating an argument is a no-op
+GREATEST	-	6	GREATEST_DUP_FIRST_ARG	E1	GREATEST(@1, @2, @3, @4, @5, @6, @1)	T1	probed: GREATEST(a,b)==GREATEST(a,b,a) on 1/2, 'a'/'b', NULL/2 and 1.0/2 (null-safe <=> / raw text compare); max is idempotent so duplicating an argument is a no-op
+GREATEST	-	7	GREATEST_DUP_FIRST_ARG	E1	GREATEST(@1, @2, @3, @4, @5, @6, @7, @1)	T1	probed: GREATEST(a,b)==GREATEST(a,b,a) on 1/2, 'a'/'b', NULL/2 and 1.0/2 (null-safe <=> / raw text compare); max is idempotent so duplicating an argument is a no-op
+GREATEST	-	8	GREATEST_DUP_FIRST_ARG	E1	GREATEST(@1, @2, @3, @4, @5, @6, @7, @8, @1)	T1	probed: GREATEST(a,b)==GREATEST(a,b,a) on 1/2, 'a'/'b', NULL/2 and 1.0/2 (null-safe <=> / raw text compare); max is idempotent so duplicating an argument is a no-op
+GREATEST	-	9	GREATEST_DUP_FIRST_ARG	E1	GREATEST(@1, @2, @3, @4, @5, @6, @7, @8, @9, @1)	T1	probed: GREATEST(a,b)==GREATEST(a,b,a) on 1/2, 'a'/'b', NULL/2 and 1.0/2 (null-safe <=> / raw text compare); max is idempotent so duplicating an argument is a no-op
+LEAST	-	2	LEAST_DUP_FIRST_ARG	E1	LEAST(@1, @2, @1)	T1	probed: LEAST(a,b)==LEAST(a,b,a) on 1/2, 'a'/'b', NULL/2; min is idempotent so duplicating an argument is a no-op
+LEAST	-	3	LEAST_DUP_FIRST_ARG	E1	LEAST(@1, @2, @3, @1)	T1	probed: LEAST(a,b)==LEAST(a,b,a) on 1/2, 'a'/'b', NULL/2; min is idempotent so duplicating an argument is a no-op
+LEAST	-	4	LEAST_DUP_FIRST_ARG	E1	LEAST(@1, @2, @3, @4, @1)	T1	probed: LEAST(a,b)==LEAST(a,b,a) on 1/2, 'a'/'b', NULL/2; min is idempotent so duplicating an argument is a no-op
+LEAST	-	5	LEAST_DUP_FIRST_ARG	E1	LEAST(@1, @2, @3, @4, @5, @1)	T1	probed: LEAST(a,b)==LEAST(a,b,a) on 1/2, 'a'/'b', NULL/2; min is idempotent so duplicating an argument is a no-op
+LEAST	-	6	LEAST_DUP_FIRST_ARG	E1	LEAST(@1, @2, @3, @4, @5, @6, @1)	T1	probed: LEAST(a,b)==LEAST(a,b,a) on 1/2, 'a'/'b', NULL/2; min is idempotent so duplicating an argument is a no-op
+LEAST	-	7	LEAST_DUP_FIRST_ARG	E1	LEAST(@1, @2, @3, @4, @5, @6, @7, @1)	T1	probed: LEAST(a,b)==LEAST(a,b,a) on 1/2, 'a'/'b', NULL/2; min is idempotent so duplicating an argument is a no-op
+LEAST	-	8	LEAST_DUP_FIRST_ARG	E1	LEAST(@1, @2, @3, @4, @5, @6, @7, @8, @1)	T1	probed: LEAST(a,b)==LEAST(a,b,a) on 1/2, 'a'/'b', NULL/2; min is idempotent so duplicating an argument is a no-op
+LEAST	-	9	LEAST_DUP_FIRST_ARG	E1	LEAST(@1, @2, @3, @4, @5, @6, @7, @8, @9, @1)	T1	probed: LEAST(a,b)==LEAST(a,b,a) on 1/2, 'a'/'b', NULL/2; min is idempotent so duplicating an argument is a no-op
+MD5	-	1	MD5_LOWER_IDEMPOTENT	E1	LOWER(MD5(@1))	T1	probed CRDB v26.3.0: md5() emits lowercase hex, so LOWER(md5(x)) == md5(x) on abc, ''

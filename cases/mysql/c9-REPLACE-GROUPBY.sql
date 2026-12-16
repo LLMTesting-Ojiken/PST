@@ -1,0 +1,7 @@
+-- c9 REPLACE() 在有无 GROUP BY 时结果不同
+-- 组件：C6  期望：两条都是 str476
+DROP TABLE IF EXISTS t_c9;
+CREATE TABLE t_c9 (c0 SMALLINT, c1 DECIMAL);
+INSERT INTO t_c9 (c0, c1) VALUES (NULL, 1);
+SELECT REPLACE('str16', t_c9.c1, 47) AS ref2 FROM t_c9;
+SELECT REPLACE('str16', t_c9.c1, 47) AS ref2 FROM t_c9 GROUP BY t_c9.c1;

@@ -1,0 +1,114 @@
+id	release	statement	triage	artifact
+1	2025-06-06 3.50.1	Fix an off-by-one bug in sqlite3_rsync that can result in the last page not being transferred for the replicate database.	screened	
+2	2025-05-07 3.49.2	Fix a bug in the NOT NULL optimization of version 3.40.0 (item 3c in the version 3.40.0 change log) that can lead to a memory error if abused.	screened	
+3	2025-05-07 3.49.2	Fix the count-of-view optimization so that it does not give an incorrect answer for a DISTINCT query.	screened	
+4	2025-02-18 3.49.1	Fix a bug in the concat_ws() function, introduced in version 3.44.0, that could lead to a memory error, specifically a write past the end of allocated space, if the separator string is larger than two megabytes.	regression	R20 concat_ws separator longer than two bytes
+5	2024-10-21 3.47.0	Fix the group_concat() aggregate function so that it returns an empty string, not a NULL, if it receives a single input value which is an empty string.	regression+rule	R14/R15 + rule TEXT_IDENTITY_KEEPS_EMPTY: an empty string is a real element
+6	2024-08-13 3.46.1	Fix the window function version of group_concat() so that it returns an empty string if it has one or more empty string inputs.	regression	group_concat window variant returns '' not NULL
+7	2024-05-23 3.46.0	Fix the -> and ->> operators so that when the right-hand side operand is a string that looks like an integer it is still treated as a string, because that is what PostgreSQL does.	constraint	-> and ->> treat integer-looking path strings as strings: never rewrite a numeric-looking JSON path
+8	2024-04-15 3.45.3	Fix a bug in sum() that could cause it to return NULL when it should return Infinity. Forum post 23b8688ef4.	regression	sum() must not silently return NULL on overflow; it errors, total() promotes (R17)
+9	2024-01-30 3.45.1	Restore the JSON BLOB input bug, and promise to support the anomaly in subsequent releases, for backward compatibility.	constraint	JSON BLOB input anomaly is deliberate: never feed a BLOB into a JSON argument (R11)
+10	2024-01-30 3.45.1	Fix issues associated with processing corrupt JSONB inputs:	constraint	corrupt JSONB handling: JSONB arguments are not interchangeable with TEXT
+11	2024-01-30 3.45.1	Fix a possible read of one byte past the end of the JSONB blob when converting a corrupt JSONB into text.	constraint	same JSONB family
+12	2024-01-15 3.45.0	The SQLITE_DIRECT_OVERFLOW_READ optimization is now enabled by default. Disable it at compile-time using -DSQLITE_DIRECT_OVERFLOW_READ=0.	screened	
+13	2023-11-01 3.44.0	Disable the view-scan optimization (added in version 3.40.0 - item 3d) as it was causing multiple performance regressions. In its place, reduce the estimated row count for DISTINCT subqueries by a factor of 8.	screened	
+14	2023-09-11 3.43.1	Fix a regression in the way that the sum(), avg(), and total() aggregate functions handle infinities.	constraint	SUM/AVG/TOTAL infinity handling: never compare them with a finite constant
+15	2022-12-28 3.40.1	Fix the --safe command-line option to the CLI such that it correctly disallows the use of SQL functions like writefile() that can cause harmful side-effects.	screened	
+16	2022-07-13 3.39.1	Fix a long-standing problem in FTS3 that can only arise when compiled with the SQLITE_ENABLE_FTS3_PARENTHESIS compile-time option.	screened	
+17	2022-07-13 3.39.1	Fix the build so that is works when the SQLITE_DEBUG and SQLITE_OMIT_WINDOWFUNC compile-time options are both provided at the same time.	screened	
+18	2022-03-12 3.38.1	Fix the localtime modifier of the date and time functions so that it preserves fractional seconds.	constraint	localtime keeps fractional seconds only since 3.38.1: exclude second-boundary dates
+19	2021-03-12 3.35.0	Fix incorrect answers from the LIKE operator if the pattern ends with "%" and there is an "ESCAPE '_'" clause. Hashes:	screened	
+20	2020-01-27 3.31.1	Revert the data layout for an internal-use-only SQLite data structure. Applications that use SQLite should never reference internal SQLite data structures, but some do anyhow, and a change to one such data structure in 3.30.0 broke a popular and widely-deployed application. Reverting that change in SQLite, at least temporarily, gives developers of misbehaving applications time to fix their code.	screened	
+21	2020-01-27 3.31.1	Fix a typos in the sqlite3ext.h header file that prevented the sqlite3_stmt_isexplain() and sqlite3_value_frombind() interfaces from being called from run-time loadable extensions. Hashes:	screened	
+22	2019-02-07 3.27.0	Fix the REPLACE command so that it is no longer able to sneak a NULL value into a NOT NULL column even if the NOT NULL column has a default value of NULL. Ticket e6f1f2e34dceeb1ed6	screened	
+23	2019-02-07 3.27.0	Fix a bug that caused zeroblob values to be truncated when inserted into a table that uses an expression index. Ticket bb4bdb9f7f654b0bb9 Hashes:	regression	R19 zeroblob not truncated
+24	2018-11-05 3.25.3	Fix the behavior of typeof() and length() on virtual tables. Ticket 69d642332d25aa3b7315a6d385	screened	
+25	2018-11-05 3.25.3	Fix the query planner so that it works correctly for IS NOT NULL operators in the ON clause of a LEFT JOIN with the SQLITE_ENABLE_STAT4 compile-time option. 65eb38f6e46de8c75e188a17ec Hashes:	screened	
+26	2018-09-15 3.25.0	The LIKE optimization was generating incorrect byte-code and hence getting the wrong answer if the left-hand operand has numeric affinity and the right-hand-side pattern is '/%' or if the pattern begins with the ESCAPE character. Fix for ticket c94369cae9b561b1f996d0054b Hashes:	screened	
+27	2018-06-04 3.24.0	Fix a long-standing problem wherein a corrupt schema on the sqlite_sequence table used by AUTOINCREMENT can lead to a crash. Ticket d8dc2b3a58cd5dc2918a1	screened	
+28	2018-04-02 3.23.0	Fix a problem with using the LIKE optimization on an INTEGER PRIMARY KEY. Check-in b850dd159918af56. Hashes:	screened	
+29	2017-06-16 3.18.1	Fix a bug associated with auto_vacuum that can lead to database corruption. The bug was introduced in version 3.16.0 (2017-01-02). Ticket fda22108. Hashes:	screened	
+30	2017-06-08 3.19.3	Fix a bug associated with auto_vacuum that can lead to database corruption. The bug was introduced in version 3.16.0 (2017-01-02). Ticket fda22108. Hashes:	screened	
+31	2017-05-22 3.19.0	Fix a problem in REPLACE that can result in a corrupt database containing two or more rows with the same rowid. Fix for ticket f68dc596c4e6018d.	screened	
+32	2017-05-22 3.19.0	Disallow leading zeros in numeric constants in JSON. Fix for ticket b93be8729a895a528e2.	regression	R07 leading zeros rejected by json_valid
+33	2017-05-22 3.19.0	Disallow control characters inside of strings in JSON. Fix for ticket 6c9b5514077fed34551.	constraint	R08 control characters rejected; json() output text is not byte-stable across versions
+34	2017-05-22 3.19.0	Limit the depth of recursion for JSON objects and arrays in order to avoid excess stack usage in the recursive descent parser. Fix for ticket 981329adeef51011052. Hashes:	screened	
+35	2017-03-30 3.18.0	Fix a bug in the 'start of ...' modifiers for the date and time functions. Ticket 6097cb92745327a1	regression	R22 start-of-* date modifiers
+36	2017-02-13 3.17.0	Use compiler built-ins __builtin_sub_overflow(), __builtin_add_overflow(), and __builtin_mul_overflow() when available. (All compiler built-ins can be omitted with the SQLITE_DISABLE_INTRINSIC compile-time option.)	screened	
+37	2017-01-06 3.16.2	Fix the REPLACE statement for WITHOUT ROWID tables that lack secondary indexes so that it works correctly with triggers and foreign keys. This was a new bug caused by performance optimizations added in version 3.16.0. Ticket 30027b613b4	screened	
+38	2017-01-06 3.16.2	Fix the sqlite3_value_text() interface so that it correctly translates content generated by zeroblob() into a string of all 0x00 characters. This is a long-standing issue discovered after the 3.16.1 release by OSS-Fuzz	constraint	zeroblob to text yields NUL characters; CAST(zeroblob(n) AS TEXT) still truncates
+39	2017-01-02 3.16.0	Rename the SQLITE_OMIT_BUILTIN_TEST compile-time option to SQLITE_UNTESTABLE to better reflect the implications of using it. Bug Fixes:	screened	
+40	2016-11-28 3.15.2	Fix a crash that can occur following an out-of-memory condition in the built-in instr() function.	screened	
+41	2016-11-28 3.15.2	In the JSON extension, fix the JSON validator so that it correctly rejects invalid backslash escapes within strings. Hashes:	regression	R09 invalid backslash escapes rejected
+42	2016-09-12 3.14.2	Fix commenting errors and improve the comments generated on EXPLAIN listings when the -DSQLITE_ENABLE_EXPLAIN_COMMENTS compile-time option is used.	screened	
+43	2016-08-08 3.14	Added the SQLITE_ENABLE_UNKNOWN_SQL_FUNCTION compile-time option and turned that option on by default when building the command-line shell. Bug Fixes:	screened	
+44	2016-08-08 3.14	Fix the ALTER TABLE command so that it does not corrupt descending indexes when adding a column to a legacy file format database. Ticket f68bf68513a1c15f	screened	
+45	2016-05-18 3.13.0	Fix a locking race condition in Windows that can occur when two or more processes attempt to recover the same hot journal at the same time. Hashes:	screened	
+46	2016-02-15 3.11.0	Escape control characters in JSON strings. Fix for ticket ad2559db380abf8.	constraint	control characters inside JSON strings: do not rewrite json text byte-wise
+47	2016-01-20 3.10.2	Version 3.10.0 introduced a case-folding bug in the LIKE operator which is fixed by this patch release. Ticket 80369eddd5c94. Other miscellaneous bug fixes:	regression	R06 LIKE case folding is ASCII-only
+48	2016-01-06 3.10.0	Work around a sign-extension bug in the optimizer of the HP C compiler on HP/UX. (details) Enhancements to the command-line shell:	screened	
+49	2015-02-25 3.8.8.3	Fix a bug (ticket 2326c258d02ead33) that can lead to incorrect results if the qualifying constraint of a partial index appears in the ON clause of a LEFT JOIN.	screened	
+50	2014-11-18 3.8.7.2	Bug fix: The %c format in sqlite3_mprintf() is able to handle precisions greater than 70.	constraint	%c precision detail: keep the printf rule corpus away from %c
+51	2014-06-04 3.8.5	Fix the sqlite3_db_readonly() interface so that it returns true if the database is read-only due to the file format write version number being too large.	screened	
+52	2014-03-10 3.8.4	Bug fix: Fix the char() SQL function so that it returns an empty string rather than an "out of memory" error when called with zero arguments.	regression	R18 char() with zero arguments
+53	2014-03-10 3.8.4	Bug fix: DISTINCT now recognizes that a zeroblob and a blob of all 0x00 bytes are the same thing. Ticket &#91;fccbde530a&#93;	constraint	zeroblob(1) and x'00' are byte-equal for DISTINCT
+54	2014-03-10 3.8.4	Bug fix: Make sure the same temporary registers are not used in concurrent co-routines used to implement compound SELECT statements containing ORDER BY clauses, as such use can lead to incorrect answers. Ticket &#91;8c63ff0eca&#93;	screened	
+55	2014-02-11 3.8.3.1	Fix a bug (ticket 4c86b126f2) that causes rows to go missing on some queries with OR clauses and IS NOT NULL operators in the WHERE clause, when the SQLITE_ENABLE_STAT3 or SQLITE_ENABLE_STAT4 compile-time options are used.	screened	
+56	2014-02-03 3.8.3	Bug fix: In the command-line shell CSV import feature, do not end a field when an escaped double-quote occurs at the end of a CRLN line.	screened	
+57	2013-10-17 3.8.1	Bug fix: Return the correct answer for "SELECT count(*) FROM table" even if there is a partial index on the table. Ticket a5c8ed66ca.	screened	
+58	2013-08-29 3.8.0.1	Fix a query planner bug involving a LEFT JOIN with a BETWEEN or LIKE/GLOB constraint and then another INNER JOIN to the right that involves an OR constraint.	screened	
+59	2013-04-12 3.7.16.2	Fix a bug (present since version 3.7.13) that could result in database corruption on windows if two or more processes try to access the same database file at the same time and immediately after third process crashed in the middle of committing to that same file. See ticket 7ff3120e4f for further information.	screened	
+60	2013-03-18 3.7.16	Enhance the spellfix1 extension so that the edit distance cost table can be changed at runtime by inserting a string like 'edit_cost_table=TABLE' into the "command" field.	screened	
+61	2013-03-18 3.7.16	Bug fix: Make sure the schema is up-to-date prior to running pragmas table_info, index_list, index_info, and foreign_key_list.	screened	
+62	2012-01-16 3.7.10	Added the SQLITE_TESTCTRL_EXPLAIN_STMT test-control option with the SQLITE_ENABLE_TREE_EXPLAIN compile-time option to enable the command-line shell to display ASCII-art parse trees of SQL statements that it processes, for debugging and analysis.	screened	
+63	2012-01-16 3.7.10	Bug fix: Add an additional xSync when restarting a WAL in order to prevent an exceedingly unlikely but theoretically possible database corruption following power-loss. Ticket ff5be73dee.	screened	
+64	2011-11-01 3.7.9	Added the SQLITE_DIRECT_OVERFLOW_READ compile-time option, causing overflow pages to be read directly from the database file, bypassing the page cache.	screened	
+65	2011-04-13 3.7.6.1	Fix a bug in 3.7.6 that only appears if the SQLITE_FCNTL_SIZE_HINT file control is used with a build of SQLite that makes use of the HAVE_POSIX_FALLOCATE compile-time option and which has SQLITE_ENABLE_LOCKING_MODE turned off.	screened	
+66	2010-08-24 3.7.2	Fix an old and very obscure bug that can lead to corruption of the database free-page list when incremental_vacuum is used.	screened	
+67	2010-03-26 3.6.23.1	Fix a missing "sync" that when omitted could lead to database corruption if a power failure or OS crash occurred just as a ROLLBACK operation was finishing.	screened	
+68	2010-01-06 3.6.22	Fix bugs that can (rarely) lead to incorrect query results when the CAST or OR operators are used in the WHERE clause of a query.	screened	
+69	2009-12-07 3.6.21	The substr() SQL function does not bother to measure the length its entire input string if it is only computing a prefix	constraint	substr only measures the input it needs: performance only, no semantic rule
+70	2009-12-07 3.6.21	The SQLITE_SECURE_DELETE compile-time option fixed to make sure that content is deleted even when the truncate optimization applies.	screened	
+71	2009-10-14 3.6.19	Fix a bug introduced in 3.6.18 that can lead to a segfault when an attempt is made to write on a read-only database.	screened	
+72	2009-05-19 3.6.14.1	Fix a bug in group_concat(), ticket #3841	screened	
+73	2009-05-19 3.6.14.1	Fix a bug in the sqlite3_backup implementation that can lead to a corrupt backup database. Ticket #3858.	screened	
+74	2009-04-13 3.6.13	Fix a bug in version 3.6.12 that causes a segfault when running a count(*) on the sqlite_master table of an empty database. Ticket #3774.	screened	
+75	2009-01-15 3.6.10	Fix a cache coherency problem that could lead to database corruption. Ticket #3584.	screened	
+76	2008-11-26 3.6.6.2	Fix a bug in the b-tree delete algorithm that seems like it might be able to cause database corruption. The bug was first introduced in version 3.6.6 by check-in &#91;5899&#93; on 2008-11-13.	screened	
+77	2008-11-22 3.6.6.1	Fix a bug in the page cache that can lead database corruption following a rollback. This bug was first introduced in version 3.6.4.	screened	
+78	2008-07-16 3.6.0	All C-preprocessor macros used to control compile-time options now begin with the prefix "SQLITE_". This may require changes to applications that compile SQLite using their own makefiles and with custom compile-time options, hence we mark this as a *** Potentially incompatible change ***	screened	
+79	2008-04-16 3.5.8	Fix a bug in the RTRIM collating sequence.	constraint	RTRIM collating sequence bug: collation, not an argument rule
+80	2008-03-17 3.5.7	Fix a bug in the LIKE optimizer that occurs when the last character before the first wildcard is an upper-case "Z"	regression	R04 upper-case Z before the first wildcard
+81	2007-12-14 3.5.4	Fix a critical bug in UPDATE or DELETE that occurs when an OR REPLACE clause or a trigger causes rows in the same table to be deleted as side effects. (See ticket #2832.) The most likely result of this bug is a segmentation fault, though database corruption is a possibility.	screened	
+82	2007-10-04 3.5.1	Fix a bug in the handling of SQLITE_FULL errors that could lead to database corruption. Ticket #2686.	screened	
+83	2007-07-20 3.4.1	Fix a bug in VACUUM that can lead to database corruptio if two processes are connected to the database at the same time and one VACUUMs then the other then modifies the database.	screened	
+84	2007-07-20 3.4.1	Fix a bug in the min()/max() optimization when applied to descending indices.	constraint	min()/max() optimizer on descending indexes: argument order is not commutative at collation level
+85	2007-06-18 3.4.0	Fix a bug that can lead to database corruption if an SQLITE_BUSY error occurs in the middle of an explicit transaction and that transaction is later committed. Ticket #2409.	screened	
+86	2007-06-18 3.4.0	Fix a bug that can lead to database corruption if autovacuum mode is on and a malloc() failure follows a CREATE TABLE or CREATE INDEX statement which itself follows a cache overflow inside a transaction. See ticket #2418.	screened	
+87	2007-06-18 3.4.0	Fix the REPLACE() function so that it returns NULL if the second argument is an empty string. Ticket #2324.	regression	R01/R02 replace() with an empty Y
+88	2007-06-18 3.4.0	Fix the built-in printf logic so that it prints "NaN" not "Inf" for floating-point NaNs. Ticket #2345	constraint	printf NaN rendering: keep NaN out of corpora
+89	2007-01-09 3.3.10	Fix bugs in the implementation of the new sqlite3_prepare_v2() API that can lead to segfaults.	screened	
+90	2007-01-09 3.3.10	Fix 1-second round-off errors in the strftime() function	constraint	strftime 1-second round-off: no exact time equivalence
+91	2007-01-04 3.3.9	Fix bugs in pager.c that could lead to database corruption if two processes both try to recover a hot journal at the same instant	screened	
+92	2006-04-05 3.3.5	The SUM() function throws an error on integer overflow.	constraint	SUM raises on integer overflow (R17)
+93	2006-04-05 3.3.5	Detect integer overflow in abs().	regression	abs() integer overflow detection: abs(min_int) still errors
+94	2006-02-11 3.3.4	Fix a blunder in the Unix mutex implementation that can lead to deadlock on multithreaded systems.	screened	
+95	2006-02-11 3.3.4	The SUM function detects integer overflow and converts to accumulating an approximate result using floating point numbers	constraint	sum() overflow behaviour changed between versions
+96	2005-02-15 3.1.2	Fix a bug that can lead to database corruption if there are two open connections to the same database and one connection does a VACUUM and the second makes some change to the database.	screened	
+97	2005-02-15 3.1.2	Fix a race condition in AUTOVACUUM that can lead to corrupt databases	screened	
+98	2005-02-15 2.8.16	Fix a bug that can lead to database corruption if there are two open connections to the same database and one connection does a VACUUM and the second makes some change to the database.	screened	
+99	2004-06-09 2.8.14	Fix the min() and max() optimizer so that it works when the FROM clause consists of a subquery.	screened	
+100	2004-02-08 2.8.12	Fix a bug that will might corrupt the rollback journal if a power failure or external program halt occurs in the middle of a COMMIT. The corrupt journal can lead to database corruption when it is rolled back.	screened	
+101	2004-01-14 2.8.10	Bug fixes in the experimental date/time functions.	screened	
+102	2004-01-06 2.8.9	Bug fixes to date/time functions.	screened	
+103	2003-06-04 2.8.3	Fix a problem that will corrupt the indices on a table if you do an INSERT OR REPLACE or an UPDATE OR REPLACE on a table that contains an INTEGER PRIMARY KEY plus one or more indices.	screened	
+104	2003-02-16 2.8.0	Modified the journal file format to make it more resistant to corruption that can occur after an OS crash or power failure.	screened	
+105	2003-01-25 2.7.6	Fix a bug in the GLOB operator that was preventing it from working with upper-case letters.	regression	R03 GLOB upper-case
+106	2002-02-13 2.3.1	Bug fix: An assertion was failing if "PRAGMA full_column_names=ON;" was set and you did a query that used a rowid, like this: "SELECT rowid, * FROM ...".	screened	
+107	2002-01-22 2.2.4	Fix a problem with the sort order when comparing upper-case strings against characters greater than 'Z' but less than 'a'.	constraint	upper-case vs characters above 'Z': ASCII-only folding (R23)
+108	2001-12-14 2.1.6	Fix the locking mechanism yet again to prevent sqlite_exec() from returning SQLITE_PROTOCOL unnecessarily. This time the bug was a race condition in the locking code. This change affects both POSIX and Windows users.	screened	
+109	2001-12-06 2.1.5	Fix for another problem (unrelated to the one fixed in 2.1.4) that sometimes causes sqlite_exec() to return SQLITE_PROTOCOL unnecessarily. This time the bug was in the POSIX locking code and should not effect Windows users.	screened	
+110	2001-10-22 2.0.7	Patches from Christian Werner to improve ODBC compatibility and to fix a bug in the round() function.	regression	round() bug in 2.0.7: historical baseline of R12/R13
+111	2001-10-15 2.0.5	Bug fix: "SELECT count(*)" was returning NULL for empty tables. Now it returns 0.	regression	count() returns 0 not NULL on an empty table
+112	2000-10-17 1.0.12	Fixed an off-by-one error that was causing a coredump in the '%q' format directive of the new sqlite_..._printf() routines.	screened	
+113	?	File format version number was being stored in sqlite_master.tcl multiple times. This was harmless, but unnecessary. It is now fixed.	screened	

@@ -1,0 +1,8 @@
+CREATE DATABASE IF NOT EXISTS pst_crdb_bug;
+USE pst_crdb_bug;
+SET application_name = 'pst';
+DROP TABLE IF EXISTS v0;
+CREATE TABLE v0 (c0 INT PRIMARY KEY);
+INSERT INTO v0 VALUES (1),(2),(3);
+SELECT 'c2a', (SELECT DISTINCT LAG(v0.c0, (SELECT 1 FROM (SELECT 1 AS z) t)) OVER (ORDER BY v0.c0) AS l FROM v0) AS via_subquery;
+SELECT 'c2b', (SELECT MAX(l) FROM (SELECT DISTINCT LAG(v0.c0, 1) OVER (ORDER BY v0.c0) AS l FROM v0) q) AS constant;

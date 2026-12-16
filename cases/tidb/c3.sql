@@ -1,0 +1,6 @@
+CREATE DATABASE IF NOT EXISTS pst_tidb_bug;
+USE pst_tidb_bug;
+DROP TABLE IF EXISTS v0;
+CREATE TABLE v0 (c0 VARCHAR(32));
+INSERT INTO v0 VALUES ('abc'), ('12:00:00');
+SELECT 'c3a', TIMEDIFF('abc','def'), TIMEDIFF(v0.c0, (SELECT 'def')) FROM v0 ORDER BY v0.c0;

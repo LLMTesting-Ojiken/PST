@@ -1,0 +1,33 @@
+-- ============ PST 222 份报告逐类最小复现 ============
+-- 环境: /usr/bin/sqlite3 3.43.2 (JDBC 驱动 3.53.4 行为一致)
+
+.print '--- ① JSON 族: replace 立即报错 / insert 仅在路径不存在时报错 ---'
+.print 'A 路径存在+blob (insert, 被忽略不报错):'
+SELECT json_insert('{"a":null,"b":-39}','$.b',X'000478AC');
+.print 'C 路径不存在+blob (insert, 报错):'
+SELECT json_insert('{"a":null}','$.zz',X'000478AC');
+.print 'E 路径存在+blob (replace, 报错):'
+SELECT json_replace('{"a":null,"b":-39}','$.b',X'000478AC');
+
+.print '--- ② ACOS/P205: abs(INT64_MIN) 溢出 ---'
+.print '基线 acos(极值)=NULL:'
+SELECT acos(-9223372036854775808);
+.print '改写守卫里的 abs() 直接报错:'
+SELECT abs(-9223372036854775808);
+
+.print '--- ③ MIN/P036: QUOTE(NULL) 变成文本 NULL 参与比较 ---'
+.print 'MIN(原值,NULL) -> NULL（多参 MAX/MIN 任一参数为 NULL 则结果 NULL）:'
+SELECT MIN('abc', NULL);
+.print 'MIN(原值,QUOTE(NULL)) -> 文本 NULL 胜出且不再传播 NULL:'
+SELECT MIN('abc', QUOTE(NULL));
+SELECT 'QUOTE(NULL) 的类型:', typeof(QUOTE(NULL)), QUOTE(NULL);
+
+.print '--- ④ MAX/P163 与 P156: COLLATE NOCASE 被 CASE 吃掉 ---'
+CREATE TABLE cn(a TEXT COLLATE NOCASE);
+INSERT INTO cn VALUES('T+l');
+.print '列直用(NOCASE) -> T+l:'
+SELECT MAX(a,'pst_180268') FROM cn;
+.print 'CASE 包装(退 BINARY) -> pst_180268:'
+SELECT MAX((CASE WHEN a IS NULL THEN NULL ELSE a END),'pst_180268') FROM cn;
+.print '补回 COLLATE 才复原 -> T+l:'
+SELECT MAX((CASE WHEN a IS NULL THEN NULL ELSE a END) COLLATE NOCASE,'pst_180268') FROM cn;

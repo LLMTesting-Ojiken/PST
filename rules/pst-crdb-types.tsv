@@ -1,0 +1,77 @@
+function	arity	types	note
+ABS	1	r	pg_proc: float8
+ACOS	1	r	pg_proc: float8
+ASIN	1	r	pg_proc: float8
+ATAN	1	r	pg_proc: float8
+ATAN2	2	r,r	pg_proc: float8,float8
+AVG	1	i	pg_proc: int8
+CEIL	1	r	pg_proc: float8
+CEILING	1	r	pg_proc: float8
+CHARACTER_LENGTH	1	t	pg_proc: text
+COS	1	r	pg_proc: float8
+COT	1	r	pg_proc: float8
+DEGREES	1	r	pg_proc: float8
+EXP	1	r	pg_proc: float8
+FIRST_VALUE	1	t	pg_proc: text
+FLOOR	1	r	pg_proc: float8
+JSON_VALID	1	t	pg_proc: text
+LAG	1	t	pg_proc: text
+LAG	2	t,i	pg_proc: text,int8
+LAG	3	t,i,t	pg_proc: text,int8,text
+LAST_VALUE	1	t	pg_proc: text
+LEAD	1	t	pg_proc: text
+LEAD	2	t,i	pg_proc: text,int8
+LEAD	3	t,i,t	pg_proc: text,int8,text
+LEFT	2	t,i	pg_proc: text,int8
+LENGTH	1	t	pg_proc: text
+LN	1	r	pg_proc: float8
+LOG	1	r	pg_proc: text -> float8 overload
+LOG	2	r,r	pg_proc: float8,float8
+LOG10	1	r	pg_proc: float8
+LOWER	1	t	pg_proc: text
+LPAD	2	t,i	pg_proc: text,int8
+LPAD	3	t,i,t	pg_proc: text,int8,text
+LTRIM	1	t	pg_proc: text
+LTRIM	2	t,t	pg_proc: text,text
+MOD	2	r,r	pg_proc: float8,float8
+NTH_VALUE	2	t,i	pg_proc: text,int8
+OCTET_LENGTH	1	t	pg_proc: text
+POW	2	r,r	pg_proc: float8,float8
+POWER	2	r,r	pg_proc: float8,float8
+RADIANS	1	r	pg_proc: float8
+REPEAT	2	t,i	pg_proc: text,int8
+REPLACE	3	t,t,t	pg_proc: text,text,text
+REVERSE	1	t	pg_proc: text
+RIGHT	2	t,i	pg_proc: text,int8
+ROUND	1	r	pg_proc: float8
+ROUND	2	r,i	pg_proc: float8,int8
+RPAD	2	t,i	pg_proc: text,int8
+RPAD	3	t,i,t	pg_proc: text,int8,text
+RTRIM	1	t	pg_proc: text
+RTRIM	2	t,t	pg_proc: text,text
+SIGN	1	r	pg_proc: float8
+SIN	1	r	pg_proc: float8
+SQRT	1	r	pg_proc: float8
+SUBSTRING	2	t,i	pg_proc: text,int8
+SUBSTRING	3	t,i,i	pg_proc: text,int8,int8
+SUM	1	i	pg_proc: int8
+TAN	1	r	pg_proc: float8
+UPPER	1	t	pg_proc: text
+GREATEST	2	t,t	pg_proc: greatest(anyelement...) -> string cast per slot
+LEAST	2	t,t	pg_proc: least(anyelement...) -> string cast per slot
+GREATEST	3	t,t,t	pg_proc: greatest(anyelement...) -> string cast per slot
+LEAST	3	t,t,t	pg_proc: least(anyelement...) -> string cast per slot
+GREATEST	4	t,t,t,t	pg_proc: greatest(anyelement...) -> string cast per slot
+LEAST	4	t,t,t,t	pg_proc: least(anyelement...) -> string cast per slot
+GREATEST	5	t,t,t,t,t	pg_proc: greatest(anyelement...) -> string cast per slot
+LEAST	5	t,t,t,t,t	pg_proc: least(anyelement...) -> string cast per slot
+GREATEST	6	t,t,t,t,t,t	pg_proc: greatest(anyelement...) -> string cast per slot
+LEAST	6	t,t,t,t,t,t	pg_proc: least(anyelement...) -> string cast per slot
+GREATEST	7	t,t,t,t,t,t,t	pg_proc: greatest(anyelement...) -> string cast per slot
+LEAST	7	t,t,t,t,t,t,t	pg_proc: least(anyelement...) -> string cast per slot
+GREATEST	8	t,t,t,t,t,t,t,t	pg_proc: greatest(anyelement...) -> string cast per slot
+LEAST	8	t,t,t,t,t,t,t,t	pg_proc: least(anyelement...) -> string cast per slot
+GREATEST	9	t,t,t,t,t,t,t,t,t	pg_proc: greatest(anyelement...) -> string cast per slot
+LEAST	9	t,t,t,t,t,t,t,t,t	pg_proc: least(anyelement...) -> string cast per slot
+MD5	1	t	pg_proc: md5(string) only; md5(int) unknown signature
+REGEXP_REPLACE	3	t,t,t	pg_proc: regexp_replace(string,string,string)

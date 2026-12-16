@@ -1,0 +1,13 @@
+function	slot	kind	lo	hi	enum	boundary	evidence	sensitive	law	stress
+LPAD	2	INT	0	2000		-1	实测 LPAD('ab',-1,'x') 与 LPAD('ab',0,'x') 都返回空串（不是 NULL）	N	RANGE	
+RPAD	2	INT	0	2000		-1	实测同上	N	RANGE	
+REPEAT	2	INT	0	2000		-1	实测 REPEAT('a',-1) 返回空串	N	RANGE	
+LEFT	2	INT	0	1000000		-1	实测 LEFT('ab',-1) 返回空串	N	RANGE	
+RIGHT	2	INT	0	1000000		-1	实测 RIGHT('ab',-1) 返回空串	N	RANGE	
+NTILE	1	INT	1	1000000		0	实测 NTILE(0) 报 Incorrect arguments to ntile	N	RANGE	
+NTH_VALUE	2	INT	1	1000000		0	实测 NTH_VALUE(x,0) 报 Incorrect arguments to nth_value	N	RANGE	
+JSON_EXTRACT	2	JSONPATH			'$'|'$.x'|'$[0]'|'$[999999]'|'$[	'$.x.y'	实测 '$'/'$.x' 正常，'$[999999]' 返回 NULL，'$[' 报 Invalid JSON path	N	VALUE	
+JSON_MERGE_PATCH	2	DOC			'{}'|'[]'|'{"x":1}'	not json	实测非法文档报 ERROR 3141（不是原样返回，与 SQLite json_patch 不同）	N	VALUE	
+LIKE	2	PATTERN			'%'|'_'|'%%%'|''	'\'	实测反斜杠是 MySQL 的默认转义符（无 ESCAPE 子句时）	N	VALUE	
+REGEXP_LIKE	2	PATTERN			'a'|'^a'|'.*'|'[a-z]+'|'abc'	'['	实测 '[' 是非法正则（MySQL 3685 / TiDB 报错），用来测错误路径	N	VALUE	
+SUBSTR	2	INT	1	10		-9223372036854775808	SQLite/MySQL 实测 substr(x, INT64_MIN) 返回长度异常（Excel #15）	N	RANGE	

@@ -1,0 +1,23 @@
+# build output
+target/
+*.class
+
+# campaign output
+runs/
+databases/
+logs/
+*.log
+summary.csv
+run.out
+
+# new reports written by a campaign run; the archived set lives in cases/
+pst-latest-bugs/
+
+# rule tables are copied next to the harness at run time
+harness/pst-*.tsv
+
+# editors and OS
+.DS_Store
+.idea/
+*.iml
+.vscode/

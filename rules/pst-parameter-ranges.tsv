@@ -1,0 +1,21 @@
+function	slot	kind	lo	hi	enum	boundary	evidence	sensitive	law	stress
+JSON_VALID	1	INT	1	15		16	FLAGS parameter to json_valid() must be between 1 and 15	N	RANGE	
+NTILE	1	INT	1	1000000		0	argument of ntile must be a positive integer	Y	RANGE	
+NTH_VALUE	1	INT	1	1000000		0	second argument to nth_value must be a positive integer	N	RANGE	
+LEFTSTR	1	INT	-1000000	1000000			probe: no illegal value found in +-1e6	Y	RANGE	
+RIGHTSTR	1	INT	0	1000000			probe: 负宽度合法但 |N|>=2e8 触发 SIGSEGV(已知缺陷); 生成只用非负宽度	Y	RANGE	
+PADC	1	INT	0	2000		-1	probe: -1 rejected	Y	RANGE	1000000
+PADL	1	INT	0	2000		-1	probe: -1 rejected	Y	RANGE	1000000
+PADR	1	INT	0	2000		-1	probe: -1 rejected	Y	RANGE	1000000
+REPLICATE	1	INT	0	2000		-1	probe: -1 rejected	Y	RANGE	1000000
+PERCENTILE	1	REAL	0	100		101	the fraction argument to percentile() is not between 0.0 and 100.0	Y	RANGE	
+PERCENTILE_CONT	1	REAL	0	1		1.5	the fraction argument to percentile_cont() is not between 0.0 and 1.0	Y	RANGE	
+PERCENTILE_DISC	1	REAL	0	1		1.5	the fraction argument to percentile_disc() is not between 0.0 and 1.0	Y	RANGE	
+LIKELIHOOD	1	REAL	0	1	open(0,1)	1	second argument to likelihood() must be a constant between 0.0 and 1.0 (0 and 1 both rejected)	N	VALUE	
+LIKE	1	PATTERN			'%'|'_'|'*'|'[a-z]'|'*[a-z'|'%%%'|''		probe: '[' is not a metachar for LIKE; no illegal candidate found	N	VALUE	
+LIKE	2	ESCAPE			'!'|'~'	'!!'	ESCAPE expression must be a single character	N	VALUE	
+GLOB	1	PATTERN			'*'|'?'|'[a-z]'|'[a-'|''		probe: no illegal candidate found	N	VALUE	
+JSON_EXTRACT	1	JSONPATH			'$'|'$.x'|'$[0]'|'$.x.y'|'$['|'$[999999]'	'$..y'	bad JSON path: '$..y'	Y	VALUE	
+JSON_PATCH	1	DOC			'{}'|'[]'|'{"x":1}'	'not json'	malformed JSON	N	VALUE	
+ZEROBLOB	1	INT	0	2000		-1	probe: N capped at 1e9, negative clamped; C5 stress tier 1MB	Y	RANGE	1000000
+SUBSTR	2	INT	1	10		-9223372036854775808	SQLite/MySQL 实测 substr(x, INT64_MIN) 返回长度异常（Excel #15）	N	RANGE	

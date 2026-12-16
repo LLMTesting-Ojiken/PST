@@ -1,0 +1,140 @@
+function	rule_count	E_levels	T_tiers	strength	note
+ABS	1	E1	T3	identity-only	仅恒等/文本槽恒等
+ACOS	1	E1	T1	identity-only	仅恒等/文本槽恒等
+ACOSH	1	E1	T1	identity-only	仅恒等/文本槽恒等
+ASIN	1	E1	T1	identity-only	仅恒等/文本槽恒等
+ASINH	1	E1	T1	identity-only	仅恒等/文本槽恒等
+ATAN	1	E1	T1	identity-only	仅恒等/文本槽恒等
+ATAN2	4	E1/E2	T1/T3	strong	
+ATANH	1	E1	T1	identity-only	仅恒等/文本槽恒等
+ATN2	4	E1/E2	T1/T3	strong	
+AVG	2	E2	T1/T3	strong	
+CEIL	1	E1	T1	identity-only	仅恒等/文本槽恒等
+CEILING	1	E1	T1	identity-only	仅恒等/文本槽恒等
+CHAR	2	E1/E2	T1/T2	strong	
+CHARINDEX	2	E1/E3	T3/T4	strong	
+COALESCE	1	E3	T3	strong	
+CONCAT	2	E1/E2	T1	strong	
+CONCAT_WS	2	E1	T1/T4	identity-only	仅恒等/文本槽恒等
+COS	1	E1	T1	identity-only	仅恒等/文本槽恒等
+COSH	1	E1	T1	identity-only	仅恒等/文本槽恒等
+COT	1	E1	T1	identity-only	仅恒等/文本槽恒等
+COTH	1	E1	T1	identity-only	仅恒等/文本槽恒等
+COUNT	2	E1	T1	identity-only	仅恒等/文本槽恒等
+DATE	5	E1/E2/E3	T1/T3	strong	
+DATETIME	1	E1	T3	identity-only	仅恒等/文本槽恒等
+DEGREES	1	E1	T1	identity-only	仅恒等/文本槽恒等
+DIFFERENCE	2	E2	T3	strong	
+EXP	1	E1	T1	identity-only	仅恒等/文本槽恒等
+FIRST_VALUE	1	E1	T1	identity-only	仅恒等/文本槽恒等
+FLOOR	1	E1	T1	identity-only	仅恒等/文本槽恒等
+FORMAT	2	E2	T1	strong	
+GLOB	2	E1/E3	T3/T4	strong	
+GROUP_CONCAT	4	E1/E2/E3	T1/T2/T3	strong	
+HEX	2	E1/E2	T1/T5	strong	
+IF	2	E1/E3	T1/T4	strong	
+IFNULL	2	E1/E3	T1/T4	strong	
+IIF	2	E1/E3	T1/T4	strong	
+INSTR	2	E2/E3	T1	strong	
+JSON	2	E1/E2	T1/T2	strong	
+JSONB	1	E1	T1	identity-only	仅恒等/文本槽恒等
+JSONB_ARRAY	1	E2	T1	strong	
+JSONB_ARRAY_INSERT	1	E2	T3	strong	
+JSONB_EXTRACT	2	E1/E2	T3/T4	strong	
+JSONB_GROUP_ARRAY	1	E2	T1	strong	
+JSONB_GROUP_OBJECT	1	E1	T6	identity-only	仅恒等/文本槽恒等
+JSONB_INSERT	2	E1/E2	T3/T4	strong	
+JSONB_OBJECT	1	E2	T3	strong	
+JSONB_PATCH	2	E1/E2	T3/T4	strong	
+JSONB_REMOVE	2	E1/E2	T3/T4	strong	
+JSONB_REPLACE	2	E1/E2	T3/T4	strong	
+JSONB_SET	2	E1/E2	T3/T4	strong	
+JSON_ARRAY	1	E2	T1	strong	
+JSON_ARRAY_INSERT	1	E2	T1	strong	
+JSON_ARRAY_LENGTH	1	E2	T5	strong	
+JSON_ERROR_POSITION	1	E2	T3	strong	
+JSON_EXTRACT	2	E1/E2	T4/T5	strong	
+JSON_GROUP_ARRAY	1	E2	T1	strong	
+JSON_GROUP_OBJECT	1	E1	T6	identity-only	仅恒等/文本槽恒等
+JSON_INSERT	2	E1/E2	T1/T4	strong	
+JSON_OBJECT	1	E2	T3	strong	
+JSON_PATCH	2	E1/E2	T1/T4	strong	
+JSON_PRETTY	1	E2	T1	strong	
+JSON_QUOTE	1	E2	T1	strong	
+JSON_REMOVE	2	E1/E2	T1/T4	strong	
+JSON_REPLACE	2	E1/E2	T1/T4	strong	
+JSON_SET	2	E1/E2	T1/T4	strong	
+JSON_TYPE	1	E2	T5	strong	
+JSON_VALID	1	E2	T3	strong	
+JULIANDAY	1	E1	T3	identity-only	仅恒等/文本槽恒等
+LAG	2	E1	T1	identity-only	仅恒等/文本槽恒等
+LAST_VALUE	1	E1	T1	identity-only	仅恒等/文本槽恒等
+LEAD	2	E1	T1	identity-only	仅恒等/文本槽恒等
+LEFTSTR	2	E1/E3	T3/T4	strong	
+LENGTH	2	E1/E2	T1	strong	
+LIKE	3	E1/E3	T3/T4	strong	
+LIKELIHOOD	1	E1	T1	identity-only	仅恒等/文本槽恒等
+LIKELY	1	E1	T1	identity-only	仅恒等/文本槽恒等
+LN	1	E1	T1	identity-only	仅恒等/文本槽恒等
+LOG	2	E1	T1	identity-only	仅恒等/文本槽恒等
+LOG10	1	E1	T1	identity-only	仅恒等/文本槽恒等
+LOG2	1	E1	T1	identity-only	仅恒等/文本槽恒等
+LOWER	1	E1	T1	identity-only	仅恒等/文本槽恒等
+LTRIM	2	E1/E3	T1/T3	strong	
+MAX	2	E2	T1	strong	
+MEDIAN	2	E2	T1/T3	strong	
+MIN	2	E2	T1	strong	
+MOD	3	E1	T1/T3	identity-only	仅恒等/文本槽恒等
+NTH_VALUE	2	E1	T1/T4	identity-only	仅恒等/文本槽恒等
+NTILE	2	E1/E2	T1/T3	strong	
+NULLIF	2	E1	T1/T4	identity-only	仅恒等/文本槽恒等
+OCTET_LENGTH	2	E1/E2	T1/T3	strong	
+PADC	3	E1/E2/E3	T3/T4	strong	
+PADL	3	E1/E2/E3	T3/T4	strong	
+PADR	3	E1/E2/E3	T3/T4	strong	
+PERCENTILE	2	E2	T1/T3	strong	
+PERCENTILE_CONT	1	E2	T3	strong	
+PERCENTILE_DISC	1	E2	T3	strong	
+POW	4	E1/E2	T1/T3	strong	
+POWER	4	E1/E2	T1/T3	strong	
+PRINTF	2	E2	T1	strong	
+PROPER	1	E1	T3	identity-only	仅恒等/文本槽恒等
+QUOTE	1	E2	T1	strong	
+RADIANS	1	E1	T1	identity-only	仅恒等/文本槽恒等
+REPLACE	4	E1/E2/E3	T1/T4/T5	strong	
+REPLICATE	3	E1/E2	T3	strong	
+REVERSE	1	E2	T3	strong	
+RIGHTSTR	2	E1/E3	T3/T4	strong	
+ROUND	4	E1/E3	T1/T3/T4/T5	strong	
+RTRIM	2	E1/E3	T1/T3	strong	
+SIGN	2	E1/E2	T1/T3	strong	
+SIN	1	E1	T1	identity-only	仅恒等/文本槽恒等
+SINH	1	E1	T1	identity-only	仅恒等/文本槽恒等
+SQLITE_COMPILEOPTION_GET	1	E1	T1	identity-only	仅恒等/文本槽恒等
+SQLITE_COMPILEOPTION_USED	1	E2	T1	strong	
+SQRT	1	E1	T1	identity-only	仅恒等/文本槽恒等
+SQUARE	1	E1	T3	identity-only	仅恒等/文本槽恒等
+STDEV	1	E2	T3	strong	
+STRFTIME	2	E2	T1	strong	
+STRING_AGG	3	E1/E2	T1/T3/T6	strong	
+SUBSTR	4	E1/E3	T1/T3/T4	strong	
+SUBSTRING	2	E3	T3	strong	
+SUBTYPE	1	E2	T3	strong	
+SUM	1	E1	T1	identity-only	仅恒等/文本槽恒等
+TAN	1	E1	T1	identity-only	仅恒等/文本槽恒等
+TANH	1	E1	T1	identity-only	仅恒等/文本槽恒等
+TIME	1	E1	T3	identity-only	仅恒等/文本槽恒等
+TIMEDIFF	2	E1/E2	T1/T4	strong	
+TOTAL	1	E2	T1	strong	
+TRIM	2	E1/E3	T1/T3	strong	
+TRUNC	1	E1	T1	identity-only	仅恒等/文本槽恒等
+TYPEOF	1	E2	T1	strong	
+UNHEX	3	E2/E3	T1	strong	
+UNICODE	1	E3	T1	strong	
+UNISTR	1	E2	T1	strong	
+UNISTR_QUOTE	1	E2	T1	strong	
+UNIXEPOCH	1	E1	T5	identity-only	仅恒等/文本槽恒等
+UNLIKELY	1	E1	T1	identity-only	仅恒等/文本槽恒等
+UPPER	1	E1	T1	identity-only	仅恒等/文本槽恒等
+VARIANCE	1	E2	T3	strong	
+ZEROBLOB	2	E1/E2	T1/T2	strong	
