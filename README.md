@@ -1,9 +1,9 @@
-# PST: Parameter-level Semantic Testing for DBMSs (artifact)
+# PST: Detecting DBMS Logic Bugs through Parameter-Level Semantic Testing (artifact)
 
 PST tests a relational DBMS by holding one function call fixed and changing only
-what the function receives. For each inspected function, a rule repository
+what the function receives. For each function under test, a rule repository
 records the documented argument domains, the parameter laws, and the argument
-rewrites that preserve the value the function sees. A variant replaces one
+rewrites that preserve the value the function sees. A rewrite replaces one
 argument slot, or the whole argument list, with an equivalent form; a second
 component wraps the installed expression in a value-preserving context; a
 differential oracle compares both sides on the same database state and archives a
