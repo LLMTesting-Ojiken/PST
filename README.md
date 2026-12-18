@@ -79,15 +79,15 @@ statements.
 
 | Engine | Logic | Performance | Crash | Total | Fixed | Under verification |
 |---|---|---|---|---|---|---|
-| SQLite | 13 | 7 | 1 | 21 | 10 | 11 |
+| SQLite | 12 | 7 | 1 | 20 | 11 | 9 |
 | MySQL | 10 | 0 | 0 | 10 | 2 | 8 |
-| CockroachDB | 8 | 1 | 1 | 10 | 1 | 9 |
-| TiDB | 10 | 0 | 0 | 10 | 0 | 10 |
-| **Total** | **41** | **8** | **2** | **51** | **13** | **38** |
+| CockroachDB | 9 | 1 | 1 | 11 | 4 | 7 |
+| TiDB | 10 | 0 | 0 | 10 | 5 | 5 |
+| **Total** | **41** | **8** | **2** | **51** | **22** | **29** |
 
-By component: 32 from structural amplification, 18 from argument rewriting, 1 from
-the JDBC driver. Of the 51 reports, 49 were new and 2 were recognised as duplicates
-of reports already open.
+By component: 35 from structural amplification and 16 from argument rewriting.
+Of the 51 reports, 45 were new and 6 were recognised as duplicates of reports
+already open.
 
 ## What this artifact does not reproduce
 
