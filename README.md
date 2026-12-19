@@ -60,8 +60,8 @@ Each block prints the expected and the observed result.
 
 | Claim in the paper | Where it comes from | How to check |
 |---|---|---|
-| 51 unique bugs: 41 logic, 8 performance, 2 crash; 13 fixed, 38 verified | `bugs/bugs.csv` | count the rows, group by `type` and by `status` |
-| Per-engine split, e.g. 21 SQLite reports | `bugs/bugs.csv` | group by `dbms` |
+| 51 unique bugs: 41 logic, 8 performance, 2 crash; 22 fixed, 29 verified | `bugs/bugs.csv` | count the rows, group by `type` and by `status` |
+| Per-engine split, e.g. 20 SQLite reports | `bugs/bugs.csv` | group by `dbms` |
 | Rule repository size: 161 laws, 20 ranges, 218 rules for SQLite | `rules/pst-function-parameter-laws.tsv`, `rules/pst-parameter-ranges.tsv`, `rules/pst-function-equivalence-rules.tsv` | one row per law, range, or rule |
 | Rules by preservation level and provenance tier | `rules/pst-function-equivalence-rules.tsv` | group by the `level` and `tier` columns |
 | Function coverage, throughput, and first-attempt success rate per method | `harness/`, produced by `runner.py` and `aggregate.py` | `python3 runner.py --duration 86400`, then `aggregate.py` |
