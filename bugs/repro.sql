@@ -1,4 +1,5 @@
--- ============ PST 222 份报告逐类最小复现 ============
+-- ============ 最小复现集合: SQLite 侧的四类改写差异 ============
+-- 覆盖: JSON insert/replace、abs 溢出守卫、QUOTE(NULL) 参与 MAX/MIN、COLLATE 被 CASE 吃掉
 -- 环境: /usr/bin/sqlite3 3.43.2 (JDBC 驱动 3.53.4 行为一致)
 
 .print '--- ① JSON 族: replace 立即报错 / insert 仅在路径不存在时报错 ---'
