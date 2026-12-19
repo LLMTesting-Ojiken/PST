@@ -27,9 +27,9 @@ and the archived cases behind the numbers in the paper.
 │   ├── run_24h.sh           # entry point, macOS / Linux
 │   └── run_24h.bat          # entry point, Windows
 ├── rules/                   # runtime repository tables, per DBMS (.tsv)
-├── cases/                   # archived cases for the 51 reported bugs
+├── cases/                   # archived cases for the 52 reported bugs
 ├── bugs/
-│   ├── bugs.csv             # the 51 bugs, one row each
+│   ├── bugs.csv             # the 52 bugs, one row each
 │   └── repro.sql            # reduced reproductions for the JSON, ACOS, MIN families
 └── LICENSE.md
 ```
@@ -60,8 +60,8 @@ Each block prints the expected and the observed result.
 
 | Claim in the paper | Where it comes from | How to check |
 |---|---|---|
-| 51 unique bugs: 41 logic, 8 performance, 2 crash; 22 fixed, 29 verified | `bugs/bugs.csv` | count the rows, group by `type` and by `status` |
-| Per-engine split, e.g. 20 SQLite reports | `bugs/bugs.csv` | group by `dbms` |
+| 52 unique bugs: 42 logic, 8 performance, 2 crash; 23 fixed, 29 verified | `bugs/bugs.csv` | count the rows, group by `type` and by `status` |
+| Per-engine split, e.g. 21 SQLite reports | `bugs/bugs.csv` | group by `dbms` |
 | Rule repository size: 161 laws, 20 ranges, 218 rules for SQLite | `rules/pst-function-parameter-laws.tsv`, `rules/pst-parameter-ranges.tsv`, `rules/pst-function-equivalence-rules.tsv` | one row per law, range, or rule |
 | Rules by preservation level and provenance tier | `rules/pst-function-equivalence-rules.tsv` | group by the `level` and `tier` columns |
 | Function coverage, throughput, and first-attempt success rate per method | `harness/`, produced by `runner.py` and `aggregate.py` | `python3 runner.py --duration 86400`, then `aggregate.py` |
@@ -73,20 +73,20 @@ default.
 
 ## Results at a glance
 
-The campaign reported 51 unique bugs across four engines. Counts are the ones in
+The campaign reported 52 unique bugs across four engines. Counts are the ones in
 Table 3 of the paper; `bugs/bugs.csv` is the row-by-row record and `cases/` holds the
 statements.
 
 | Engine | Logic | Performance | Crash | Total | Fixed | Under verification |
 |---|---|---|---|---|---|---|
-| SQLite | 12 | 7 | 1 | 20 | 11 | 9 |
+| SQLite | 13 | 7 | 1 | 21 | 12 | 9 |
 | MySQL | 10 | 0 | 0 | 10 | 2 | 8 |
 | CockroachDB | 9 | 1 | 1 | 11 | 4 | 7 |
 | TiDB | 10 | 0 | 0 | 10 | 5 | 5 |
-| **Total** | **41** | **8** | **2** | **51** | **22** | **29** |
+| **Total** | **42** | **8** | **2** | **52** | **23** | **29** |
 
-By component: 35 from structural amplification and 16 from argument rewriting.
-Of the 51 reports, 45 were new and 6 were recognised as duplicates of reports
+By component: 35 from structural amplification and 17 from argument rewriting.
+Of the 52 reports, 46 were new and 6 were recognised as duplicates of reports
 already open.
 
 ## What this artifact does not reproduce
