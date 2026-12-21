@@ -60,7 +60,7 @@ Each block prints the expected and the observed result.
 
 | Claim in the paper | Where it comes from | How to check |
 |---|---|---|
-| 52 unique bugs: 42 logic, 8 performance, 2 crash; 23 fixed, 29 verified | `bugs/bugs.csv` | count the rows, group by `type` and by `status` |
+| 52 unique bugs: 41 logic, 9 enhancement, 2 crash; 23 fixed, 29 verified | `bugs/bugs.csv` | count the rows, group by `type` and by `status` |
 | Per-engine split, e.g. 21 SQLite reports | `bugs/bugs.csv` | group by `dbms` |
 | Rule repository size: 161 laws, 20 ranges, 218 rules for SQLite | `rules/pst-function-parameter-laws.tsv`, `rules/pst-parameter-ranges.tsv`, `rules/pst-function-equivalence-rules.tsv` | one row per law, range, or rule |
 | Rules by preservation level and provenance tier | `rules/pst-function-equivalence-rules.tsv` | group by the `level` and `tier` columns |
@@ -77,17 +77,22 @@ The campaign reported 52 unique bugs across four engines. Counts are the ones in
 Table 3 of the paper; `bugs/bugs.csv` is the row-by-row record and `cases/` holds the
 statements.
 
-| Engine | Logic | Performance | Crash | Total | Fixed | Under verification |
+| Engine | Logic | Enhancement | Crash | Total | Fixed | Under verification |
 |---|---|---|---|---|---|---|
-| SQLite | 13 | 7 | 1 | 21 | 12 | 9 |
+| SQLite | 12 | 8 | 1 | 21 | 12 | 9 |
 | MySQL | 10 | 0 | 0 | 10 | 2 | 8 |
 | CockroachDB | 9 | 1 | 1 | 11 | 4 | 7 |
 | TiDB | 10 | 0 | 0 | 10 | 5 | 5 |
-| **Total** | **42** | **8** | **2** | **52** | **23** | **29** |
+| **Total** | **41** | **9** | **2** | **52** | **23** | **29** |
 
-By component: 35 from structural amplification and 17 from argument rewriting.
-Of the 52 reports, 46 were new and 6 were recognised as duplicates of reports
-already open.
+`bugs.csv` carries one row per report with the tracker URL in the `url` column
+and the component that exposed it in the `component` column, written as `C5`
+for Argument Rewriting (function-argument equivalence rules) and `C6` for
+Structural Amplification (function-argument subquery amplification).
+
+By component: 35 from C6 and 17 from C5; over the logic bugs alone, 25 from C6
+and 16 from C5. Of the 52 reports, 46 were new and 6 were recognised as
+duplicates of reports already open.
 
 ## What this artifact does not reproduce
 

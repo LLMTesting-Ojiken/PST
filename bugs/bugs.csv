@@ -1,53 +1,53 @@
-id,dbms,title,status,new_bug,type,component
-1,SQLite,Rowid lookup with a REAL key near 2^63 disagrees with = comparison semantics,Fixed,New,Logic,Struct. Ampl.
-2,SQLite,SQUARE() silently wraps on 64-bit integer overflow (extension-functions.c),Fixed,New,Logic,Equiv. Rewriting
-3,SQLite,STDEV()/VARIANCE() count non-numeric text as 0.0 and return 0.0 for empty/1-row input,Fixed,New,Logic,Equiv. Rewriting
-4,SQLite,"substr(X,-9223372036854775808) returns length-1 characters",Fixed,New,Logic,Equiv. Rewriting
-5,SQLite,"Adding a window function causes ""misuse of aggregate"" for MIN() referencing an outer query",Fixed,New,Logic,Struct. Ampl.
-6,SQLite,Equivalent WHERE predicates produce different JSON value types in json_group_object(),Fixed,New,Logic,Struct. Ampl.
-7,SQLite,"The NULL-Propagation Behavior of replace(X,Y,Z) Is Not Documented",Fixed,New,Logic,Equiv. Rewriting
-8,SQLite,SIGSEGV (exit 134) in bundled RIGHTSTR() when the length argument is a large negative number,Fixed,New,Crash,Struct. Ampl.
-9,SQLite,CAST(text AS NUMERIC) loses the fractional part in a UTF-16 database,Fixed,Duplicated,Logic,Equiv. Rewriting
-10,SQLite,Potential issue: ABS(-0.0) preserves the negative zero sign,Fixed,Duplicated,Logic,Equiv. Rewriting
-11,SQLite,CONCAT produces extra trailing bytes for a BLOB argument in a UTF-16le database,Verified,New,Logic,Equiv. Rewriting
-12,SQLite,Inconsistent BLOB Argument Handling in Two-Argument LOG() Function,Verified,New,Logic,Equiv. Rewriting
-13,SQLite,DISTINCT causes a substantial slowdown when applied to the length of a window-generated string,Verified,New,Perf.,Struct. Ampl.
-14,SQLite,Explicit EXCLUDE NO OTHERS causes a substantial slowdown in a COUNT window,Verified,New,Perf.,Struct. Ampl.
-15,SQLite,Outer ORDER BY causes a substantial slowdown when returning the length of a window-generated string,Verified,New,Perf.,Struct. Ampl.
-16,SQLite,Performance: correlated scalar subquery re-evaluated for every inner-loop row,Verified,New,Perf.,Struct. Ampl.
-17,SQLite,"Query optimizer fails to eliminate a redundant correlated predicate, causing \~2x slowdown in a window-function query",Verified,New,Perf.,Struct. Ampl.
-18,SQLite,Significant slowdown when combining an EXCLUDE GROUP window with a window returning a long string,Verified,New,Perf.,Struct. Ampl.
-19,SQLite,setQueryTimeout() has no effect on long-running statements (only sets busy_timeout),Verified,New,Perf.,Struct. Ampl.
-20,SQLite,"RIGHTSTR(s, negative) triggers a huge allocation and returns SQLITE_NOMEM",Fixed,New,Logic,Equiv. Rewriting
-21,SQLite,Three-argument substr() with an out-of-range negative start clips the requested length,Fixed,New,Logic,Equiv. Rewriting
-22,MySQL,COUNT(DISTINCT ...) incorrectly counts a NULL result from AES_ENCRYPT() when its argument is a scalar subquery,Fixed,New,Logic,Equiv. Rewriting
-23,MySQL,Incorrect result from IN comparison involving CONCAT() and a scalar subquery,Fixed,New,Logic,Struct. Ampl.
-24,MySQL,LAST_INSERT_ID(expr) returns different results when the same non-NULL LONGTEXT value is passed directly or via a column reference,Verified,New,Logic,Equiv. Rewriting
-25,MySQL,Inconsistent handling of FLOAT ZEROFILL in UPPER() and CHARACTER_LENGTH(),Verified,New,Logic,Equiv. Rewriting
-26,MySQL,IN() returns 1 instead of NULL when no list element matches the left-hand expression and the list contains NULL,Verified,New,Logic,Equiv. Rewriting
-27,MySQL,NULLIF() returns different results for a NULL literal and a NULL-valued BIGINT,Verified,New,Logic,Equiv. Rewriting
-28,MySQL,DISTINCTROW causes REPEAT() with a scalar subquery to return an incorrectly duplicated value.,Verified,New,Logic,Struct. Ampl.
-29,MySQL,IN predicate returns TRUE even though every corresponding equality comparison returns FALSE,Verified,New,Logic,Struct. Ampl.
-30,MySQL,JSON_ARRAY() returns different JSON types for equivalent TRUE expressions when one is a table-referencing scalar subquery,Verified,New,Logic,Struct. Ampl.
-31,MySQL,REPLACE() Produces Different Results Depending on Whether GROUP BY Is Applied,Verified,New,Logic,Struct. Ampl.
-32,TiDB,IFNULL() incorrectly changes the value of a DECIMAL column,Verified,New,Logic,Struct. Ampl.
-33,TiDB,"JSON_ARRAY(COALESCE(v0.c0, v0.c0)) converts a VIEW boolean value to numeric 1",Verified,New,Logic,Equiv. Rewriting
-34,TiDB,TiDB returns an incorrect REGEXP result when GREATEST() directly receives a DECIMAL column,Fixed,New,Logic,Struct. Ampl.
-35,TiDB,JSON_PRETTY(TRUE) is accepted by TiDB ,Fixed,New,Logic,Equiv. Rewriting
-36,TiDB,LEAST() expression produces inconsistent results with semantically related scalar subqueries,Fixed,New,Logic,Struct. Ampl.
-37,TiDB,NULLIF() returns an unexpected DECIMAL scale when the second argument is a NULL scalar subquery,Fixed,New,Logic,Struct. Ampl.
-38,TiDB,ROUND() loses DECIMAL scale when the decimal-place argument is supplied by a scalar subquery,Verified,New,Logic,Struct. Ampl.
-39,TiDB,TiDB MOD() returns an incorrectly truncated result when operating on a TEXT value with a correlated scalar subquery,Verified,New,Logic,Struct. Ampl.
-40,TiDB,TIMEDIFF() returns zero instead of NULL for an invalid scalar-subquery argument,Fixed,New,Logic,Struct. Ampl.
-41,TiDB,TRUNCATE() incorrectly handles NULL scalar subquery results as zero,Verified,New,Logic,Struct. Ampl.
-42,CockroachDB,Correlated scalar subquery with VALUES causes optimizer error,Verified,New,Logic,Struct. Ampl.
-43,CockroachDB,COALESCE correlated scalar subquery duplicates result rows,Fixed,Duplicated,Logic,Struct. Ampl.
-44,CockroachDB,GREATEST() produces different STRING representations for an equivalent scalar subquery and numeric literal,Verified,New,Logic,Struct. Ampl.
-45,CockroachDB,IFNULL correlated scalar subquery duplicates integer rows,Fixed,New,Logic,Struct. Ampl.
-46,CockroachDB,LAG() produces different DISTINCT results for equivalent constant and scalar-subquery offsets in an unordered window,Verified,New,Logic,Struct. Ampl.
-47,CockroachDB,MD5 correlated scalar subquery duplicates hash results,Fixed,Duplicated,Logic,Struct. Ampl.
-48,CockroachDB,NULLIF correlated scalar subquery duplicates result rows,Fixed,Duplicated,Logic,Struct. Ampl.
-49,CockroachDB,Window function produces different results after adding a tautological correlated predicate,Verified,New,Logic,Struct. Ampl.
-50,CockroachDB,Correlated scalar subquery with redundant NOT NULL predicate produces an unoptimized Apply Join,Verified,New,Perf.,Struct. Ampl.
-51,CockroachDB,sql: DROP DATABASE CASCADE hangs indefinitely due to schema lock / orphaned transactions,Verified,New,Crash,Struct. Ampl.
-52,CockroachDB,Correlated scalar subquery causes optimizer ordering overwrite error,Verified,Duplicated,Logic,Struct. Ampl.
+id,dbms,title,status,new_bug,type,component,url
+1,SQLite,Rowid lookup with a REAL key near 2^63 disagrees with = comparison semantics,Fixed,New,Logic Bug,C6,https://sqlite.org/bugs/info/f5d54eb0c51d6eea
+2,SQLite,square() silently wraps on 64-bit integer overflow (extension-functions.c),Fixed,New,Logic Bug,C5,https://github.com/xerial/sqlite-jdbc/issues/1512
+3,SQLite,stdev()/variance() count non-numeric text as 0.0 and return 0.0 for empty/1-row input,Fixed,New,Logic Bug,C5,https://github.com/xerial/sqlite-jdbc/issues/1514
+4,SQLite,"substr(X,-9223372036854775808) returns length-1 characters",Fixed,New,Logic Bug,C5,https://sqlite.org/bugs/forumpost/0c030e6b62
+5,SQLite,"Adding a window function causes ""misuse of aggregate"" for MIN() referencing an outer query",Fixed,New,Logic Bug,C6,https://sqlite.org/bugs/forumpost/99dc3e3ad1
+6,SQLite,Equivalent WHERE predicates produce different JSON value types in json_group_object(),Fixed,New,Logic Bug,C6,https://sqlite.org/bugs/forumpost/1e1af66dab
+7,SQLite,"The NULL-Propagation Behavior of replace(X,Y,Z) Is Not Documented",Fixed,New,Logic Bug,C5,https://sqlite.org/bugs/info/62a1ff35ccd1c95b
+8,SQLite,SIGSEGV (exit 134) in bundled rightstr() when the length argument is a large negative number,Fixed,New,Crash,C6,https://github.com/xerial/sqlite-jdbc/issues/1508
+9,SQLite,CAST(text AS NUMERIC) loses the fractional part in a UTF-16 database,Fixed,Duplicated,Logic Bug,C5,https://sqlite.org/bugs/forumpost/7af2a18e9a
+10,SQLite,Potential issue: abs(-0.0) preserves the negative zero sign,Fixed,Duplicated,Logic Bug,C5,https://sqlite.org/bugs/info/2edd2883a1594511
+11,SQLite,CONCAT produces extra trailing bytes for a BLOB argument in a UTF-16le database,Verified,New,Logic Bug,C5,https://sqlite.org/bugs/forumpost/c621e963a9
+12,SQLite,Inconsistent BLOB Argument Handling in Two-Argument LOG() Function,Verified,New,Logic Bug,C5,https://github.com/xerial/sqlite-jdbc/issues/1503
+13,SQLite,DISTINCT causes a substantial slowdown when applied to the length of a window-generated string,Verified,New,Enhancement,C6,https://sqlite.org/bugs/info/60dfcd29d5db0be8
+14,SQLite,Explicit EXCLUDE NO OTHERS causes a substantial slowdown in a COUNT window,Verified,New,Enhancement,C6,https://sqlite.org/bugs/info/0cf112fb5137ae18
+15,SQLite,Outer ORDER BY causes a substantial slowdown when returning the length of a window-generated string,Verified,New,Enhancement,C6,https://sqlite.org/bugs/info/97b283a3e397d926
+16,SQLite,Performance: correlated scalar subquery re-evaluated for every inner-loop row,Verified,New,Enhancement,C6,https://sqlite.org/bugs/forumpost/ab40a3813b
+17,SQLite,"Query optimizer fails to eliminate a redundant correlated predicate, causing ~2x slowdown in a window-function query",Verified,New,Enhancement,C6,https://sqlite.org/bugs/info/8bb67c8c5d3e5630
+18,SQLite,Significant slowdown when combining an EXCLUDE GROUP window with a window returning a long string,Verified,New,Enhancement,C6,https://sqlite.org/bugs/info/25e749c74fc4f707
+19,SQLite,setQueryTimeout() has no effect on long-running statements (only sets busy_timeout),Verified,New,Enhancement,C6,https://github.com/xerial/sqlite-jdbc/issues/1523
+20,SQLite,"rightstr(s, negative) triggers a huge allocation and returns SQLITE_NOMEM",Fixed,New,Logic Bug,C5,https://github.com/xerial/sqlite-jdbc/issues/1513
+21,SQLite,Three-argument substr() with an out-of-range negative start clips the requested length,Fixed,New,Enhancement,C5,https://sqlite.org/bugs/forumpost/2f93c31b428651541d9d357120afd7f13b555a71d630debb9475eb21e28a576f
+22,MySQL,COUNT(DISTINCT ...) incorrectly counts a NULL result from AES_ENCRYPT() when its argument is a scalar subquery,Fixed,New,Logic Bug,C5,https://bugs.mysql.com/bug.php?id=121270
+23,MySQL,Incorrect result from IN comparison involving CONCAT() and a scalar subquery,Fixed,New,Logic Bug,C6,https://bugs.mysql.com/bug.php?id=121269
+24,MySQL,LAST_INSERT_ID(expr) returns different results when the same non-NULL LONGTEXT value is passed directly or through a column reference,Verified,New,Logic Bug,C5,https://bugs.mysql.com/bug.php?id=121328
+25,MySQL,Inconsistent handling of FLOAT ZEROFILL in UPPER() and CHARACTER_LENGTH(),Verified,New,Logic Bug,C5,https://bugs.mysql.com/bug.php?id=121311
+26,MySQL,IN() returns 1 instead of NULL when no list element matches the left-hand expression and the list contains NULL,Verified,New,Logic Bug,C5,https://bugs.mysql.com/bug.php?id=121303
+27,MySQL,NULLIF() returns different results for a NULL literal and a NULL-valued BIGINT,Verified,New,Logic Bug,C5,https://bugs.mysql.com/bug.php?id=121301
+28,MySQL,DISTINCTROW causes REPEAT() with a scalar subquery to return an incorrectly duplicated value,Verified,New,Logic Bug,C6,https://bugs.mysql.com/bug.php?id=121312
+29,MySQL,IN predicate returns TRUE even though every corresponding equality comparison returns FALSE,Verified,New,Logic Bug,C6,https://bugs.mysql.com/bug.php?id=121300
+30,MySQL,JSON_ARRAY() returns different JSON types for equivalent TRUE expressions when one expression is a table-referencing scalar subquery,Verified,New,Logic Bug,C6,https://bugs.mysql.com/bug.php?id=121295
+31,MySQL,REPLACE() Produces Different Results Depending on Whether GROUP BY Is Applied,Verified,New,Logic Bug,C6,https://bugs.mysql.com/bug.php?id=121313
+32,TiDB,IFNULL() incorrectly changes the value of a DECIMAL column,Verified,New,Logic Bug,C6,https://github.com/pingcap/tidb/issues/71434
+33,TiDB,"JSON_ARRAY(COALESCE(v0.c0, v0.c0)) converts a VIEW boolean value to numeric 1",Verified,New,Logic Bug,C5,https://github.com/pingcap/tidb/issues/71429
+34,TiDB,TiDB returns an incorrect REGEXP result when GREATEST() directly receives a DECIMAL column,Fixed,New,Logic Bug,C6,https://github.com/pingcap/tidb/issues/71430
+35,TiDB,JSON_PRETTY(TRUE) is accepted by TiDB,Fixed,New,Logic Bug,C5,https://github.com/pingcap/tidb/issues/71436
+36,TiDB,LEAST() expression produces inconsistent results with semantically related scalar subqueries,Fixed,New,Logic Bug,C6,https://github.com/pingcap/tidb/issues/71553
+37,TiDB,NULLIF() returns an unexpected DECIMAL scale when the second argument is a NULL scalar subquery,Fixed,New,Logic Bug,C6,https://github.com/pingcap/tidb/issues/71435
+38,TiDB,ROUND() loses DECIMAL scale when the decimal-place argument is supplied by a scalar subquery,Verified,New,Logic Bug,C6,https://github.com/pingcap/tidb/issues/71432
+39,TiDB,TiDB MOD() returns an incorrectly truncated result when operating on a TEXT value with a correlated scalar subquery,Verified,New,Logic Bug,C6,https://github.com/pingcap/tidb/issues/71644
+40,TiDB,TIMEDIFF() returns zero instead of NULL for an invalid scalar-subquery argument,Fixed,New,Logic Bug,C6,https://github.com/pingcap/tidb/issues/71546
+41,TiDB,TRUNCATE() incorrectly handles NULL scalar subquery results as zero,Verified,New,Logic Bug,C6,https://github.com/pingcap/tidb/issues/71433
+42,CockroachDB,Correlated scalar subquery with VALUES causes optimizer error,Verified,New,Logic Bug,C6,https://github.com/cockroachdb/cockroach/issues/176219
+43,CockroachDB,COALESCE correlated scalar subquery duplicates result rows,Fixed,Duplicated,Logic Bug,C6,https://github.com/cockroachdb/cockroach/issues/176217
+44,CockroachDB,GREATEST() produces different STRING representations for an equivalent scalar subquery and numeric literal,Verified,New,Logic Bug,C6,https://github.com/cockroachdb/cockroach/issues/175702
+45,CockroachDB,IFNULL correlated scalar subquery duplicates integer rows,Fixed,New,Logic Bug,C6,https://github.com/cockroachdb/cockroach/issues/176218
+46,CockroachDB,LAG() produces different DISTINCT results for equivalent constant and scalar-subquery offsets in an unordered window,Verified,New,Logic Bug,C6,https://github.com/cockroachdb/cockroach/issues/175703
+47,CockroachDB,MD5 correlated scalar subquery duplicates hash results,Fixed,Duplicated,Logic Bug,C6,https://github.com/cockroachdb/cockroach/issues/176221
+48,CockroachDB,NULLIF correlated scalar subquery duplicates result rows,Fixed,Duplicated,Logic Bug,C6,https://github.com/cockroachdb/cockroach/issues/176220
+49,CockroachDB,Window function produces different results after adding a tautological correlated predicate,Verified,New,Logic Bug,C6,https://github.com/cockroachdb/cockroach/issues/175947
+50,CockroachDB,Correlated scalar subquery with redundant NOT NULL predicate produces an unoptimized Apply Join,Verified,New,Enhancement,C6,https://github.com/cockroachdb/cockroach/issues/176222
+51,CockroachDB,sql: DROP DATABASE CASCADE hangs indefinitely due to schema lock / orphaned transactions,Verified,New,Crash,C6,https://github.com/cockroachdb/cockroach/issues/175884
+52,CockroachDB,Correlated scalar subquery causes optimizer ordering overwrite error,Verified,Duplicated,Logic Bug,C6,https://github.com/cockroachdb/cockroach/issues/176216

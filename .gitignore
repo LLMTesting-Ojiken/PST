@@ -21,3 +21,5 @@ harness/pst-*.tsv
 .idea/
 *.iml
 .vscode/
+# local CockroachDB store left by ad-hoc reproductions
+cockroach-data/
