@@ -27,15 +27,16 @@ in the working directory it is started from.
 
 - `slot` is the argument slot the rule touches; `-1` means the rule replaces the
   whole argument list.
-- `level` is the preservation level: `E1` value preserving, `E2` value preserving
-  while the planner is free to deviate, `E3` error consistent, `E4` type
-  preserving.
+- `level` is a label recorded when the rule is drafted: `E1`, `E2`, or `E3`.
+  The labels are descriptive rather than a partition (a rule may satisfy more
+  than one), and no stage reads them; the paper (Section 3.3) states what each
+  label stands for.
 - `tier` is where the rule came from: documentation, a language or SQL standard
   clause, an engine's own tests, a bug tracker entry, the source code, an
   observation, or a regression kept from an earlier report.
 - `rewrite` is the replacement text, with the slot placeholder.
 
-The four levels over the ten inspected families form the cross tab in the paper.
+The three labels over the ten inspected families form the cross tab in the paper.
 Tiers `T1` to `T6` are the ones the paper counts, 218 rows. A later block of 32
 rules recorded under tier `T7` is kept in the file so that nothing is lost, and is
 not part of any reported number:
