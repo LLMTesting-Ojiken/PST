@@ -9,8 +9,17 @@ on a library build rather than on the server.
 cases/
 ├── mysql/   c1-<tag>.sql ... c10-<tag>.sql   plus mysql-cases.tsv
 ├── crdb/    c1.sql ... c10.sql      plus crdb-cases.tsv
+│            paper-ifnull-dup.sql    the statement shown in the paper
 └── tidb/    c1.sql ... c10.sql      plus tidb-cases.tsv
 ```
+
+Two files are the statements that appear in the paper rather than archive
+entries: `crdb/paper-ifnull-dup.sql` and the block marked `⑤` in
+`../bugs/repro.sql` (index order versus table order in `TOTAL()`). Both are
+self-contained and print the observed result next to the expected one. The
+CockroachDB one was fixed upstream, so on the version named in the paper it now
+returns the expected two rows; the SQLite one still reproduces, giving `0.0`
+from the index scan and `1.0` from the table scan.
 
 ## Manifests
 

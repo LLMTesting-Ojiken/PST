@@ -32,3 +32,14 @@ SELECT MAX(a,'pst_180268') FROM cn;
 SELECT MAX((CASE WHEN a IS NULL THEN NULL ELSE a END),'pst_180268') FROM cn;
 .print '补回 COLLATE 才复原 -> T+l:'
 SELECT MAX((CASE WHEN a IS NULL THEN NULL ELSE a END) COLLATE NOCASE,'pst_180268') FROM cn;
+
+.print '--- ⑤ 索引序 vs 表序: TOTAL() 的浮点累加顺序 ---'
+.print '同一 WHERE 条件下，索引扫与全表扫行序不同，累加顺序不同:'
+CREATE TABLE ord(c INTEGER, v REAL);
+CREATE INDEX iord ON ord(c);
+INSERT INTO ord VALUES (4,-9.223372036854776e18),(1,9.223372036854776e18),(3,1.0);
+.print '走索引（按 c 排序，-9.22e18 先入）:'
+SELECT TOTAL(v) FROM ord WHERE c>0;
+.print '强制全表扫（插入序，+9.22e18 先入）:'
+SELECT TOTAL(v) FROM ord NOT INDEXED WHERE c>0;
+.print '精确值应为 1.0；两条语句给出不同的低字节即复现'
