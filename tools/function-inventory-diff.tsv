@@ -1,0 +1,155 @@
+function	in_rule_repository	in_coverage_inventory	injectable	note
+abs	yes	yes	yes	
+acos	yes	yes	yes	
+acosh	yes	yes	yes	
+asin	yes	yes	yes	
+asinh	yes	yes	yes	
+atan	yes	yes	yes	
+atan2	yes	yes	yes	
+atanh	yes	yes	yes	
+atn2	yes	no	yes	
+avg	yes	yes	yes	
+ceil	yes	yes	yes	
+ceiling	yes	yes	yes	
+changes	no	yes	no	no injectable argument slot
+char	yes	yes	yes	
+charindex	yes	no	yes	
+coalesce	yes	yes	yes	
+concat	yes	yes	yes	
+concat_ws	yes	yes	yes	
+cos	yes	yes	yes	
+cosh	yes	yes	yes	
+cot	yes	no	yes	
+coth	yes	no	yes	
+count	yes	yes	yes	
+date	yes	yes	yes	
+datetime	yes	yes	yes	
+degrees	yes	yes	yes	
+difference	yes	no	yes	
+exp	yes	yes	yes	
+first_value	yes	no	yes	
+floor	yes	yes	yes	
+format	yes	yes	yes	
+glob	yes	yes	yes	
+group_concat	yes	yes	yes	
+hex	yes	yes	yes	
+if	yes	yes	yes	
+ifnull	yes	yes	yes	
+iif	yes	yes	yes	
+instr	yes	yes	yes	
+json	yes	yes	yes	
+json_array	yes	yes	yes	
+json_array_insert	yes	no	yes	
+json_array_length	yes	yes	yes	
+json_each	no	yes	no	no injectable argument slot
+json_error_position	yes	yes	yes	
+json_extract	yes	yes	yes	
+json_group_array	yes	yes	yes	
+json_group_object	yes	yes	yes	
+json_insert	yes	yes	yes	
+json_object	yes	yes	yes	
+json_patch	yes	yes	yes	
+json_pretty	yes	yes	yes	
+json_quote	yes	yes	yes	
+json_remove	yes	yes	yes	
+json_replace	yes	yes	yes	
+json_set	yes	yes	yes	
+json_tree	no	yes	no	no injectable argument slot
+json_type	yes	yes	yes	
+json_valid	yes	yes	yes	
+jsonb	yes	yes	yes	
+jsonb_array	yes	yes	yes	
+jsonb_each	no	yes	no	no injectable argument slot
+jsonb_extract	yes	yes	yes	
+jsonb_group_array	yes	yes	yes	
+jsonb_group_object	yes	yes	yes	
+jsonb_insert	yes	yes	yes	
+jsonb_object	yes	yes	yes	
+jsonb_patch	yes	yes	yes	
+jsonb_remove	yes	yes	yes	
+jsonb_replace	yes	yes	yes	
+jsonb_set	yes	yes	yes	
+jsonb_tree	no	yes	no	no injectable argument slot
+julianday	yes	yes	yes	
+lag	yes	no	yes	
+last_insert_rowid	no	yes	no	no injectable argument slot
+last_value	yes	no	yes	
+lead	yes	no	yes	
+leftstr	yes	no	yes	
+length	yes	yes	yes	
+like	yes	yes	yes	
+likelihood	yes	yes	yes	
+likely	yes	yes	yes	
+ln	yes	yes	yes	
+load_extension	no	yes	no	no injectable argument slot
+log	yes	yes	yes	
+log10	yes	yes	yes	
+log2	yes	yes	yes	
+lower	yes	yes	yes	
+ltrim	yes	yes	yes	
+max	no	yes	yes	listed once per category
+median	yes	yes	yes	
+min	no	yes	yes	listed once per category
+mod	yes	yes	yes	
+nth_value	yes	no	yes	
+ntile	yes	no	yes	
+nullif	yes	yes	yes	
+octet_length	yes	yes	yes	
+over	no	yes	no	no injectable argument slot
+padc	yes	no	yes	
+padl	yes	no	yes	
+padr	yes	no	yes	
+percentile	yes	yes	yes	
+percentile_cont	yes	yes	yes	
+percentile_disc	yes	yes	yes	
+pi	no	yes	yes	
+pow	yes	yes	yes	
+power	yes	yes	yes	
+printf	yes	yes	yes	
+proper	yes	no	yes	
+quote	yes	yes	yes	
+radians	yes	yes	yes	
+random	no	yes	yes	
+randomblob	no	yes	yes	
+replace	yes	yes	yes	
+replicate	yes	no	yes	
+reverse	yes	no	yes	
+rightstr	yes	no	yes	
+round	yes	yes	yes	
+rtrim	yes	yes	yes	
+sign	yes	yes	yes	
+sin	yes	yes	yes	
+sinh	yes	yes	yes	
+soundex	no	yes	yes	
+sqlite_compileoption_get	yes	yes	yes	
+sqlite_compileoption_used	yes	yes	yes	
+sqlite_offset	no	yes	no	no injectable argument slot
+sqlite_source_id	no	yes	no	no injectable argument slot
+sqlite_version	no	yes	no	no injectable argument slot
+sqrt	yes	yes	yes	
+square	yes	no	yes	
+stdev	yes	no	yes	
+strftime	yes	yes	yes	
+string_agg	yes	yes	yes	
+substr	yes	yes	yes	
+substring	yes	yes	yes	
+subtype	yes	no	yes	
+sum	yes	yes	yes	
+tan	yes	yes	yes	
+tanh	yes	yes	yes	
+time	yes	yes	yes	
+timediff	yes	yes	yes	
+total	yes	yes	yes	
+total_changes	no	yes	no	no injectable argument slot
+trim	yes	yes	yes	
+trunc	yes	yes	yes	
+typeof	yes	yes	yes	
+unhex	yes	yes	yes	
+unicode	yes	yes	yes	
+unistr	yes	yes	yes	
+unistr_quote	yes	yes	yes	
+unixepoch	yes	yes	yes	
+unlikely	yes	yes	yes	
+upper	yes	yes	yes	
+variance	yes	no	yes	
+zeroblob	yes	yes	yes	

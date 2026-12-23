@@ -27,6 +27,8 @@ and the archived cases behind the numbers in the paper.
 │   ├── run_24h.sh           # entry point, macOS / Linux
 │   └── run_24h.bat          # entry point, Windows
 ├── rules/                   # runtime repository tables, per DBMS (.tsv)
+├── tools/
+│   └── count_functions.py   # recompute the repository vs coverage-inventory function counts
 ├── cases/                   # archived cases for the 52 reported bugs
 ├── bugs/
 │   ├── bugs.csv             # the 52 bugs, one row each
@@ -65,6 +67,7 @@ Each block prints the expected and the observed result.
 | Rule repository size: 161 laws, 20 ranges, 218 rules for SQLite | `rules/pst-function-parameter-laws.tsv`, `rules/pst-parameter-ranges.tsv`, `rules/pst-function-equivalence-rules.tsv` | one row per law, range, or rule |
 | Rules by preservation level and provenance tier | `rules/pst-function-equivalence-rules.tsv` | group by the `level` and `tier` columns |
 | Function coverage, throughput, and first-attempt success rate per method | `harness/`, produced by `runner.py` and `aggregate.py` | `python3 runner.py --duration 86400`, then `aggregate.py` |
+| 136 distinct functions in the rule repository vs the 132-entry coverage inventory (112 shared, 24 repository-only, 18 inventory-only, 2 duplicated entries, 120 injectable) | `rules/pst-function-equivalence-rules.tsv`, `src/sqlancer/sqlite3/oracle/FRT/PST_F/EXAM/FunctionCoverageTracker.java` | `python3 tools/count_functions.py`; it also writes `tools/function-inventory-diff.tsv` |
 | Coverage over time | `runs/*.log`, snapshot lines every 300 s | `--report 300` is the default |
 
 `runner.py` accepts `--methods NoREC_RQ4 TLP_RQ4 CoDDTest_RQ4 PST_RQ4` and
