@@ -1,5 +1,5 @@
--- c3 JSON_ARRAY() 对等价 TRUE 表达式给出不同 JSON 类型（引用表的标量子查询变成数字 1）
--- 组件：C6（也是 C5 NULL_GUARD 能捕获的同一根因）  期望：三个 JSON_ARRAY() 都是 [true]
+-- c3  JSON_ARRAY() gives a different JSON type for equivalent TRUE expressions (the table-referencing scalar subquery becomes the number 1)
+-- Component: C6 (the same root cause is also reachable through the C5 NULL guard)  Expected: all three JSON_ARRAY() calls give [true]
 DROP TABLE IF EXISTS t_c3;
 CREATE TABLE t_c3 (c0 BLOB NULL);
 INSERT INTO t_c3 (c0) VALUES (1);

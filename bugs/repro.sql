@@ -1,45 +1,56 @@
--- ============ 最小复现集合: SQLite 侧的四类改写差异 ============
--- 覆盖: JSON insert/replace、abs 溢出守卫、QUOTE(NULL) 参与 MAX/MIN、COLLATE 被 CASE 吃掉
--- 环境: /usr/bin/sqlite3 3.43.2 (JDBC 驱动 3.53.4 行为一致)
+-- ============ Reduced reproductions, SQLite side ============
+-- Five blocks, one per rewrite family the oracle reasons about. Each block
+-- prints the statement the oracle compares and the two results it sees.
+-- Environment: sqlite3 3.43.2 in /usr/bin (the 3.53.x JDBC driver behaves the
+-- same). Extension functions (square, abs, rightstr, stdev) are not needed
+-- here; the per-bug statements that use them are in cases/sqlite3/.
+--
+-- Which block backs which entry:
+--   1  JSON family ................ queued observation, no bugs.csv row
+--   2  abs() overflow guard ....... the guard that rule ABS_INT64_MIN is built on
+--   3  QUOTE(NULL) in MIN/MAX ..... rule-encoding gap, not reported as a bug
+--   4  COLLATE removed by CASE .... the false-positive family rejected by the
+--                                   admission check (no bugs.csv row)
+--   5  index order vs table order . the shared family behind Listing 5
 
-.print '--- ① JSON 族: replace 立即报错 / insert 仅在路径不存在时报错 ---'
-.print 'A 路径存在+blob (insert, 被忽略不报错):'
+.print '--- 1. JSON family: replace() raises at once, insert() only off-path ---'
+.print 'A: path exists + blob (insert, ignored, no error):'
 SELECT json_insert('{"a":null,"b":-39}','$.b',X'000478AC');
-.print 'C 路径不存在+blob (insert, 报错):'
+.print 'C: path absent + blob (insert, raises):'
 SELECT json_insert('{"a":null}','$.zz',X'000478AC');
-.print 'E 路径存在+blob (replace, 报错):'
+.print 'E: path exists + blob (replace, raises):'
 SELECT json_replace('{"a":null,"b":-39}','$.b',X'000478AC');
 
-.print '--- ② ACOS/P205: abs(INT64_MIN) 溢出 ---'
-.print '基线 acos(极值)=NULL:'
+.print '--- 2. abs() inside the INT64_MIN guard ---'
+.print 'baseline acos(extremum) = NULL:'
 SELECT acos(-9223372036854775808);
-.print '改写守卫里的 abs() 直接报错:'
+.print 'the abs() in the rewrite raises instead:'
 SELECT abs(-9223372036854775808);
 
-.print '--- ③ MIN/P036: QUOTE(NULL) 变成文本 NULL 参与比较 ---'
-.print 'MIN(原值,NULL) -> NULL（多参 MAX/MIN 任一参数为 NULL 则结果 NULL）:'
+.print '--- 3. QUOTE(NULL) becomes the four-character text NULL that wins MIN ---'
+.print "MIN(value,NULL) -> NULL (a NULL argument makes multi-argument MIN NULL):"
 SELECT MIN('abc', NULL);
-.print 'MIN(原值,QUOTE(NULL)) -> 文本 NULL 胜出且不再传播 NULL:'
+.print "MIN(value,QUOTE(NULL)) -> the text NULL wins and stops propagating:"
 SELECT MIN('abc', QUOTE(NULL));
-SELECT 'QUOTE(NULL) 的类型:', typeof(QUOTE(NULL)), QUOTE(NULL);
+SELECT 'type of QUOTE(NULL):', typeof(QUOTE(NULL)), QUOTE(NULL);
 
-.print '--- ④ MAX/P163 与 P156: COLLATE NOCASE 被 CASE 吃掉 ---'
+.print '--- 4. COLLATE NOCASE is dropped once the column is wrapped in CASE ---'
 CREATE TABLE cn(a TEXT COLLATE NOCASE);
 INSERT INTO cn VALUES('T+l');
-.print '列直用(NOCASE) -> T+l:'
+.print 'column used directly (NOCASE) -> T+l:'
 SELECT MAX(a,'pst_180268') FROM cn;
-.print 'CASE 包装(退 BINARY) -> pst_180268:'
+.print 'wrapped in CASE (falls back to BINARY) -> pst_180268:'
 SELECT MAX((CASE WHEN a IS NULL THEN NULL ELSE a END),'pst_180268') FROM cn;
-.print '补回 COLLATE 才复原 -> T+l:'
+.print 'restoring COLLATE on the wrapper -> T+l again:'
 SELECT MAX((CASE WHEN a IS NULL THEN NULL ELSE a END) COLLATE NOCASE,'pst_180268') FROM cn;
 
-.print '--- ⑤ 索引序 vs 表序: TOTAL() 的浮点累加顺序 ---'
-.print '同一 WHERE 条件下，索引扫与全表扫行序不同，累加顺序不同:'
+.print '--- 5. index order vs table order: floating-point sum order in TOTAL() ---'
+.print 'the same rows of the result set are added in a different order:'
 CREATE TABLE ord(c INTEGER, v REAL);
 CREATE INDEX iord ON ord(c);
 INSERT INTO ord VALUES (4,-9.223372036854776e18),(1,9.223372036854776e18),(3,1.0);
-.print '走索引（按 c 排序，-9.22e18 先入）:'
+.print 'index scan (ordered by c, -9.22e18 enters first):'
 SELECT TOTAL(v) FROM ord WHERE c>0;
-.print '强制全表扫（插入序，+9.22e18 先入）:'
+.print 'forced table scan (insertion order, +9.22e18 enters first):'
 SELECT TOTAL(v) FROM ord NOT INDEXED WHERE c>0;
-.print '精确值应为 1.0；两条语句给出不同的低字节即复现'
+.print 'the exact value is 1.0; a different low bit in the two answers is the reproduction'

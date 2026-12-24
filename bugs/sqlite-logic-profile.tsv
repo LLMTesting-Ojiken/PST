@@ -1,0 +1,22 @@
+# Per-bug profile of the 12 SQLite logic bugs behind Table 5(a) and the SQLite
+# row of Table 5(b) in the paper.
+#
+# Columns: id, then one column per function category of SQLite's documented
+# categorisation (1 = the bug exercises that category), then the arity class of
+# the call under test: 1, 2, 3, or NA when the trigger is not a function call.
+# ids 5 and 6 span two categories, so the category columns sum to 14 over 12
+# bugs. "Other" marks a trigger that is a rowid lookup or a CAST expression.
+# Per-bug titles, tracker links, and statuses are in bugs.csv.
+id	JSON	DATE_TIME	MATH	CORE	AGGREGATE	WINDOW	OTHER	arity
+1	0	0	0	0	0	0	1	NA
+2	0	0	1	0	0	0	0	1
+3	0	0	0	0	1	0	0	1
+4	0	0	0	1	0	0	0	2
+5	0	0	0	0	1	1	0	1
+6	1	0	0	0	1	0	0	2
+7	0	0	0	1	0	0	0	3
+9	0	0	0	0	0	0	1	NA
+10	0	0	0	1	0	0	0	1
+11	0	0	0	1	0	0	0	1
+12	0	0	1	0	0	0	0	2
+20	0	0	0	1	0	0	0	2

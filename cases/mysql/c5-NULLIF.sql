@@ -1,5 +1,5 @@
--- c5 NULLIF() 对 NULL 字面量与 NULL 值 BIGINT 结果不同
--- 组件：C5  期望：column_case 与 literal_case 都是 'str24'
+-- c5  NULLIF() differs between a NULL literal and a NULL-valued BIGINT
+-- Component: C5  Expected: both column_case and literal_case give 'str24'
 DROP TABLE IF EXISTS t_c5;
 CREATE TABLE t_c5 (c0 BIGINT(28));
 INSERT INTO t_c5 (c0) VALUES (NULL);

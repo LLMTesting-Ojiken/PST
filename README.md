@@ -17,8 +17,9 @@ and the archived cases behind the numbers in the paper.
 ```
 .
 ├── src/                     # SQLancer tree with the PST oracle package
-│   └── sqlancer/sqlite3/oracle/FRT/PST_BRANCH/     # PST itself
+│   └── sqlancer/sqlite3/oracle/FRT/PST_F/          # PST itself, the implementation the paper describes
 │   └── sqlancer/sqlite3/oracle/FRT/PST_F/EXAM/     # PST_RQ4 and the three baseline drivers
+│   └── sqlancer/sqlite3/oracle/FRT/PST_BRANCH/     # earlier prototype, kept for provenance only
 ├── pom.xml                  # build file for the tree above
 ├── harness/
 │   ├── lib/                 # prebuilt sqlancer jar + sqlite-jdbc driver
@@ -28,11 +29,14 @@ and the archived cases behind the numbers in the paper.
 │   └── run_24h.bat          # entry point, Windows
 ├── rules/                   # runtime repository tables, per DBMS (.tsv)
 ├── tools/
-│   └── count_functions.py   # recompute the repository vs coverage-inventory function counts
-├── cases/                   # archived cases for the 52 reported bugs
+│   ├── count_functions.py   # recompute the repository vs coverage-inventory function counts
+│   └── check_paper_tables.py # recompute the numbers in the paper's tables from the files here
+├── cases/                   # archived cases: the statement behind each report where a
+│                            # reduced form exists (all four engines)
 ├── bugs/
 │   ├── bugs.csv             # the 52 bugs, one row each
-│   └── repro.sql            # reduced reproductions for the JSON, ACOS, MIN families
+│   ├── sqlite-logic-profile.tsv # per-bug category and arity behind Tables 5(a) and 5(b)
+│   └── repro.sql            # reduced reproductions for five SQLite rewrite families
 └── LICENSE.md
 ```
 
@@ -62,10 +66,14 @@ Each block prints the expected and the observed result.
 
 | Claim in the paper | Where it comes from | How to check |
 |---|---|---|
+| Every table number that is derived from a shipped file (Tables 2, 3, 4, 5, 6, and the repository sizes in Section 5.1) | `rules/`, `bugs/`, the coverage tracker source | `python3 tools/check_paper_tables.py` recomputes all of them and prints PASS/FAIL next to the printed value |
 | 52 unique bugs: 41 logic, 9 enhancement, 2 crash; 23 fixed, 29 verified | `bugs/bugs.csv` | count the rows, group by `type` and by `status` |
 | Per-engine split, e.g. 21 SQLite reports | `bugs/bugs.csv` | group by `dbms` |
+| The 23 bugs with a landed fix (Table 4) | `bugs/bugs.csv` | the rows whose `status` is `Fixed` |
+| Component attribution 16 C5 / 25 C6 over the logic bugs (Table 5(c)) | `bugs/bugs.csv` | group the logic rows by `component` |
+| Function category and call arity of the 12 SQLite logic bugs (Tables 5(a) and 5(b)) | `bugs/sqlite-logic-profile.tsv` | sum each category column; count the `arity` column |
 | Rule repository size: 161 laws, 20 ranges, 218 rules for SQLite | `rules/pst-function-parameter-laws.tsv`, `rules/pst-parameter-ranges.tsv`, `rules/pst-function-equivalence-rules.tsv` | one row per law, range, or rule |
-| Rules by preservation level and provenance tier | `rules/pst-function-equivalence-rules.tsv` | group by the `level` and `tier` columns |
+| Rules by preservation level and provenance tier (Table 2) | `rules/pst-function-equivalence-rules.tsv` | group by the `level` and `tier` columns |
 | Function coverage, throughput, and first-attempt success rate per method | `harness/`, produced by `runner.py` and `aggregate.py` | `python3 runner.py --duration 86400`, then `aggregate.py` |
 | 136 distinct functions in the rule repository vs the 132-entry coverage inventory (112 shared, 24 repository-only, 18 inventory-only, 2 duplicated entries, 120 injectable) | `rules/pst-function-equivalence-rules.tsv`, `src/sqlancer/sqlite3/oracle/FRT/PST_F/EXAM/FunctionCoverageTracker.java` | `python3 tools/count_functions.py`; it also writes `tools/function-inventory-diff.tsv` |
 | Coverage over time | `runs/*.log`, snapshot lines every 300 s | `--report 300` is the default |
@@ -107,9 +115,22 @@ duplicates of reports already open.
   rule tables from `rules/`, which are included, but no server is bundled.
 - The EET baseline. EET is an external tool with its own launcher; the harness
   covers NoREC, TLP, CoDDTest, and PST.
-- Every reported bug at its original scale. `cases/` holds the archived statements
-  for the reports; `bugs/repro.sql` holds reduced reproductions for the families
-  that fit in a single statement.
+- Every reported bug at its original scale. `cases/` holds the archived statement
+  for the reports whose reduced form could be archived (all MySQL, CockroachDB,
+  and TiDB cases, plus the SQLite bugs whose trigger is a single function call);
+  `bugs/repro.sql` holds reduced reproductions for the five SQLite rewrite
+  families that fit in one script. Every row in `bugs/bugs.csv` links to the
+  tracker entry, which is the authoritative record for the statements that are
+  not in `cases/`.
+- The introduction year of each bug (Table 7 of the paper). These were read off
+  the engines' release notes and changelogs and are not stored per bug here.
+- The bug-overlap numbers on the SQLite 3.30.1 build. They come from the
+  campaigns of the four baselines, which are external launchers and are not part
+  of this harness.
+
+`src/.../PST_BRANCH/` is the prototype PST grew out of. It is shipped because the
+prebuilt jar in `harness/lib/` was built from this tree, but the implementation
+the paper describes, and the one the harness drives, is `PST_F`.
 
 ## License
 

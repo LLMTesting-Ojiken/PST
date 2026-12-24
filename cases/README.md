@@ -1,25 +1,29 @@
 # Archived cases
 
 One file per reported bug for the three engines that take a standalone script:
-MySQL, CockroachDB, and TiDB, ten each. The SQLite cases are the reduced
-reproductions in `../bugs/repro.sql`, because the original statements there depend
-on a library build rather than on the server.
+MySQL, CockroachDB, and TiDB, ten each. For SQLite, `sqlite3/` holds the seven
+reports whose trigger is a single function call (file names are bug ids from
+`../bugs/bugs.csv`); the other SQLite reports depend on a library build or on a
+query shape rather than on one call, so `../bugs/repro.sql` carries the reduced
+family reproductions instead.
 
 ```
 cases/
 ├── mysql/   c1-<tag>.sql ... c10-<tag>.sql   plus mysql-cases.tsv
+├── sqlite3/ id2-... .sql, id3, id4, id7, id8, id10, id20   named by bug id
 ├── crdb/    c1.sql ... c10.sql      plus crdb-cases.tsv
 │            paper-ifnull-dup.sql    the statement shown in the paper
 └── tidb/    c1.sql ... c10.sql      plus tidb-cases.tsv
 ```
 
-Two files are the statements that appear in the paper rather than archive
-entries: `crdb/paper-ifnull-dup.sql` and the block marked `⑤` in
-`../bugs/repro.sql` (index order versus table order in `TOTAL()`). Both are
-self-contained and print the observed result next to the expected one. The
-CockroachDB one was fixed upstream, so on the version named in the paper it now
-returns the expected two rows; the SQLite one still reproduces, giving `0.0`
-from the index scan and `1.0` from the table scan.
+Three files also carry the statement that appears in the paper: block 5 of
+`../bugs/repro.sql` (index order versus table order in `TOTAL()`),
+`crdb/paper-ifnull-dup.sql`, and the second block of
+`mysql/c2-COUNT-DISTINCT-AES.sql`. Each is self-contained and prints the observed
+result next to the expected one. The CockroachDB and MySQL reports were fixed
+upstream, so on the versions named in the paper they now return the expected
+results; the SQLite one reproduces on the builds we tried, giving `0.0` from the
+index scan and `1.0` from the table scan.
 
 ## Manifests
 

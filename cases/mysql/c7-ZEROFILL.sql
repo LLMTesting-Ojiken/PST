@@ -1,5 +1,5 @@
--- c7 FLOAT ZEROFILL 在 UPPER()/CHARACTER_LENGTH() 中表现不一致
--- 组件：C5  期望：r2 不带零填充；ref3 与 ref4 长度相等
+-- c7  a FLOAT ZEROFILL column behaves differently in UPPER() and CHARACTER_LENGTH()
+-- Component: C5  Expected: r2 carries no zero padding, and ref3 and ref4 have the same length
 DROP TABLE IF EXISTS t_c7;
 CREATE TABLE t_c7 (c0 FLOAT ZEROFILL);
 INSERT INTO t_c7 (c0) VALUES (0.4645);

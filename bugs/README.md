@@ -21,8 +21,12 @@ python3 -c "import csv,collections;r=list(csv.DictReader(open('bugs.csv')));prin
 ```
 
 
-`repro.sql` holds reduced, self-contained reproductions for the JSON, `ACOS`, and
-`MIN` families; each block prints the observed result next to the expected one.
+`repro.sql` holds reduced, self-contained reproductions for five SQLite rewrite
+families; each block prints the observed result next to the expected one.
+
+`sqlite-logic-profile.tsv` records, for each of the 12 SQLite logic bugs, the
+function category it exercises and the arity of the call under test. It is the
+file behind Tables 5(a) and 5(b) of the paper.
 Run it against any SQLite build:
 
 ```bash
@@ -34,8 +38,9 @@ visibly different time is a reproduction of the corresponding entry in `bugs.csv
 
 ## The 52 reports
 
-Generated from `bugs.csv`; `cases/` holds the statement behind each row, keyed by the
-engine's own case letters.
+Generated from `bugs.csv`; `cases/` holds the archived statement for each row
+whose reduced form could be archived, keyed by the engine's own case letters
+(`cases/sqlite3/` is named by bug id, the other three directories by letter).
 
 | # | Engine | Type | Component | Status | Title | Tracker |
 |---|---|---|---|---|---|---|

@@ -1,11 +1,11 @@
 id	title	status	observed	sql
-c1	MOD() 对 TEXT 值带相关标量子查询时结果被截断	NOT_REPRODUCED	MOD 与相关子查询均为 1/0（未截断）	c1.sql
-c2	LEAST() 与语义相关表达式结果不一致	NOT_REPRODUCED	LEAST 各形式与 MySQL 一致	c2.sql
-c3	TIMEDIFF() 对非法标量子查询返回 0 而非 NULL	REPRODUCED	TiDB 00:00:00 / 12:00:00 vs MySQL NULL（复现）	c3.sql
-c4	JSON_PRETTY(TRUE) 被 TiDB 接受而 MySQL 拒绝	REPRODUCED	TiDB 接受 JSON_PRETTY(TRUE)=true，MySQL 报 3146（复现）	c4.sql
-c5	NULLIF() 第二参数特定时 DECIMAL scale 异常	NOT_REPRODUCED	NULLIF DECIMAL 输出与 MySQL 一致	c5.sql
-c6	IFNULL() 改变 DECIMAL 列的值	NOT_REPRODUCED	IFNULL 输出 1.2345 / 0.0000 与 MySQL 一致	c6.sql
-c7	TRUNCATE() 把 NULL 标量子查询当 0	NOT_REPRODUCED	TRUNCATE(NULL) 两边均 NULL	c7.sql
-c8	ROUND() 小数位参数由子查询提供时丢 DECIMAL scale	NOT_REPRODUCED	ROUND 子查询位数输出 1.23，与常量一致	c8.sql
-c9	GREATEST() 直接接收特定值时 REGEXP 结果错误	NOT_REPRODUCED	GREATEST REGEXP 两边均为 1	c9.sql
-c10	JSON_ARRAY(COALESCE(v0.c0,v0.c0)) 把 VIEW 的布尔值转成 null	REPRODUCED	JSON_ARRAY(COALESCE(TRUE)) = [1]，JSON_ARRAY(TRUE)=[true]（复现）	c10.sql
+c1	MOD() truncates its result for a TEXT value combined with a correlated scalar subquery	NOT_REPRODUCED	both MOD and the correlated subquery give 1 / 0, with no truncation	c1.sql
+c2	LEAST() disagrees with a semantically related expression	NOT_REPRODUCED	every form of LEAST agrees with MySQL	c2.sql
+c3	TIMEDIFF() returns zero instead of NULL for an invalid scalar-subquery argument	REPRODUCED	TiDB gives 00:00:00 / 12:00:00 where MySQL gives NULL	c3.sql
+c4	JSON_PRETTY(TRUE) is accepted by TiDB and rejected by MySQL	REPRODUCED	TiDB returns JSON_PRETTY(TRUE) = true; MySQL raises error 3146	c4.sql
+c5	NULLIF() produces an unexpected DECIMAL scale for a particular second argument	NOT_REPRODUCED	the DECIMAL output of NULLIF agrees with MySQL	c5.sql
+c6	IFNULL() changes the value of a DECIMAL column	NOT_REPRODUCED	IFNULL gives 1.2345 / 0.0000, as MySQL does	c6.sql
+c7	TRUNCATE() treats a NULL scalar subquery as zero	NOT_REPRODUCED	TRUNCATE(NULL) is NULL on both sides	c7.sql
+c8	ROUND() loses the DECIMAL scale when the decimal-place argument comes from a subquery	NOT_REPRODUCED	ROUND with a subquery-supplied place gives 1.23, as the constant form does	c8.sql
+c9	GREATEST() gives a wrong REGEXP result when it receives a particular value directly	NOT_REPRODUCED	GREATEST REGEXP gives 1 on both sides	c9.sql
+c10	JSON_ARRAY(COALESCE(v0.c0,v0.c0)) turns the boolean of a VIEW into null	REPRODUCED	JSON_ARRAY(COALESCE(TRUE)) = [1] while JSON_ARRAY(TRUE) = [true]	c10.sql

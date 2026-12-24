@@ -1,5 +1,5 @@
--- c9 REPLACE() 在有无 GROUP BY 时结果不同
--- 组件：C6  期望：两条都是 str476
+-- c9  REPLACE() gives different results with and without GROUP BY
+-- Component: C6  Expected: str476 from both queries
 DROP TABLE IF EXISTS t_c9;
 CREATE TABLE t_c9 (c0 SMALLINT, c1 DECIMAL);
 INSERT INTO t_c9 (c0, c1) VALUES (NULL, 1);

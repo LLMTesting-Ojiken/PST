@@ -1,11 +1,11 @@
 id	title	status	observed	sql
-c1	GREATEST 等价标量子查询 STRING 表示不同	NOT_REPRODUCED	两边均为 1.5（STRING 表示一致）	c1.sql
-c2	LAG 常量 vs 子查询 offset 的 DISTINCT 结果不同	NOT_REPRODUCED	修正后两边输出一致（v26.3.0 已不重现）	c2.sql
-c3	DROP DATABASE CASCADE 因 schema lock/孤儿事务挂死（挂起类，不纳入回归）	PENDING_HANG	需并发锁会话，单会话无法触发；不纳入回归	c3.sql
-c4	窗口函数加恒真相关谓词后结果变	NOT_REPRODUCED	c4a=c4b=100	c4.sql
-c5	COALESCE 相关标量子查询出现重复行	NOT_REPRODUCED	COUNT=3，无重复行	c5.sql
-c6	IFNULL 相关标量子查询出现重复行	NOT_REPRODUCED	COUNT=3，无重复行	c6.sql
-c7	NULLIF 相关标量子查询出现重复行	NOT_REPRODUCED	1.5/NULL/3.5 与直接求值一致	c7.sql
-c8	MD5 相关标量子查询出现重复行	NOT_REPRODUCED	两边 MD5 相同	c8.sql
-c9	含 VALUES 的相关标量子查询触发优化器错误	NOT_REPRODUCED	VALUES 子查询返回 a/b 正常	c9.sql
-c10	冗余 NOT NULL 谓词产生未优化 Apply	NOT_REPRODUCED	1 vs 2，与谓词语义一致（未出现未优化 Apply 的结果偏差）	c10.sql
+c1	GREATEST() gives a different STRING representation for an equivalent scalar subquery	NOT_REPRODUCED	both forms give 1.5; the STRING representations agree	c1.sql
+c2	LAG() gives different DISTINCT results for a constant offset and a subquery offset	NOT_REPRODUCED	both sides agree after the fix; no longer observable on v26.3.0	c2.sql
+c3	DROP DATABASE CASCADE hangs on a schema lock or an orphaned transaction (hang class, kept out of the regression set)	PENDING_HANG	needs a concurrent locking session; one session cannot trigger it, so the case is not in the regression set	c3.sql
+c4	a window function changes its result once a tautological correlated predicate is added	NOT_REPRODUCED	c4a = c4b = 100	c4.sql
+c5	COALESCE over a correlated scalar subquery duplicates result rows	NOT_REPRODUCED	COUNT = 3, no duplicated rows	c5.sql
+c6	IFNULL over a correlated scalar subquery duplicates result rows	NOT_REPRODUCED	COUNT = 3, no duplicated rows	c6.sql
+c7	NULLIF over a correlated scalar subquery duplicates result rows	NOT_REPRODUCED	1.5 / NULL / 3.5, identical to in-place evaluation	c7.sql
+c8	MD5 over a correlated scalar subquery duplicates hash results	NOT_REPRODUCED	both sides give the same MD5	c8.sql
+c9	A correlated scalar subquery with VALUES triggers an optimizer error	NOT_REPRODUCED	the VALUES subquery returns a and b as expected	c9.sql
+c10	A redundant NOT NULL predicate produces an unoptimized Apply	NOT_REPRODUCED	1 vs. 2, consistent with the predicate semantics; the unoptimized Apply did not change the result	c10.sql

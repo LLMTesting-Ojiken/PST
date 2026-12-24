@@ -1,5 +1,5 @@
--- c10 LAST_INSERT_ID(expr) 直接传列与经 COALESCE 包裹结果不同
--- 组件：C5  期望：direct 与 wrapped 相同（都是 0，因为字符串不能转成整数）
+-- c10  LAST_INSERT_ID(expr) differs when the argument is passed directly and when it is wrapped in COALESCE
+-- Component: C5  Expected: the direct and the wrapped form agree (both 0, since the string does not convert to an integer)
 DROP TABLE IF EXISTS t_c10;
 CREATE TABLE t_c10 (c0 LONGTEXT);
 INSERT INTO t_c10 (c0) VALUES ('\n69!q]');

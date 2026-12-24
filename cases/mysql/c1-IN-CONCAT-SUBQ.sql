@@ -1,5 +1,5 @@
--- c1 IN 与 CONCAT() + 标量子查询组合给出错误结果
--- 组件：C6（性质：派生表/子查询复杂化）  期望：r1 = 0
+-- c1  IN combined with CONCAT() and a scalar subquery gives a wrong result
+-- Component: C6 (property: derived-table / subquery complication)  Expected: r1 = 0
 DROP TABLE IF EXISTS t_c1;
 CREATE TABLE t_c1 (c1 DECIMAL);
 INSERT INTO t_c1 (c1) VALUES (1);

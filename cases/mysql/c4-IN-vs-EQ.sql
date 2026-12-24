@@ -1,5 +1,5 @@
--- c4 IN 谓词返回 TRUE，但列表中每个等值比较都是 FALSE
--- 组件：C6  期望：re2 = 0
+-- c4  the IN predicate returns TRUE although every equality against the list returns FALSE
+-- Component: C6  Expected: re2 = 0
 DROP TABLE IF EXISTS t_c4;
 CREATE TABLE t_c4 (c0 MEDIUMTEXT);
 INSERT INTO t_c4 (c0) VALUES ('1');

@@ -1,5 +1,5 @@
--- c8 DISTINCTROW 让带标量子查询的 REPEAT() 重复出多余的内容
--- 组件：C6  期望：两条查询都是 str4str4
+-- c8  DISTINCTROW makes REPEAT() with a scalar subquery repeat extra content
+-- Component: C6  Expected: str4str4 from both queries
 DROP TABLE IF EXISTS t_c8;
 CREATE TABLE t_c8 (c0 DECIMAL NULL, c1 DECIMAL NULL);
 INSERT INTO t_c8 (c0, c1) VALUES (NULL, NULL);
