@@ -189,6 +189,116 @@ def main():
         arity[{"1": 0, "2": 1, "3": 2, "NA": 3}[row[-1].strip()]] += 1
     check("Table 5(b) SQLite row", arity, [5, 4, 1, 2])
 
+    # ---- Table 6: coverage and first-attempt success from the run logs ----
+    # Throughput is the per-hour average of the 24-hour campaign, whose segment
+    # logs are not shipped; every other cell is recomputed from the one-hour
+    # log of each harness method in evaluation/rq4-logs/.
+    head, t6 = read_tsv("evaluation", "table6-coverage.tsv")
+    t6 = [dict(zip(head, r)) for r in t6]
+    cat_names6 = ["json", "date_time", "math", "core", "aggregate", "window"]
+    logs = {row["approach"]: row for row in t6}
+    for method, logname in (("NoREC", "NoREC_RQ4.log"), ("TLP", "TLP_RQ4.log"),
+                            ("CoDDTest", "CoDDTest_RQ4.log"), ("PST", "PST_RQ4.log")):
+        text = open(path("evaluation", "rq4-logs", logname), encoding="utf-8",
+                    errors="replace").read()
+        final = text.split("=== Final Statistics ===")[-1]
+        succ = float(re.search(r"Success rate\s*:\s*([\d.]+)%", final).group(1))
+        cat = {}
+        for line in final.splitlines():
+            m = re.match(r"^(DATE_TIME|AGGREGATE|WINDOW|MATH|JSON|CORE)\s*:\s*(\d+)\s*/\s*(\d+)",
+                         line.strip())
+            if m:
+                cat[m.group(1).lower()] = int(m.group(2))
+        check("Table 6 first-attempt success, " + method,
+              round(succ, 2), float(logs[method]["first_attempt_pct"]))
+        check("Table 6 matched counts, " + method,
+              [cat.get(c, 0) for c in cat_names6],
+              [int(logs[method]["matched_" + c]) for c in cat_names6])
+    for row in t6:
+        total = sum(int(row["matched_" + c]) for c in cat_names6)
+        check("Table 6 matched total, " + row["approach"], total, int(row["matched_total"]))
+        check("Table 6 match rate, " + row["approach"],
+              round(total / 132 * 100, 2), float(row["match_rate_pct"]))
+    pst = logs["PST"]
+    check("Section 5.4 '122 of 132'", int(pst["matched_total"]), 122)
+    best = max(float(r["match_rate_pct"]) for r in t6 if r["approach"] != "PST")
+    check("Section 5.4 first delta (match rate)",
+          round(float(pst["match_rate_pct"]) - best, 2), 43.18)
+    best_succ = max(float(r["first_attempt_pct"]) for r in t6 if r["approach"] != "PST")
+    check("Section 5.4 second delta (first-attempt success)",
+          round(float(pst["first_attempt_pct"]) - best_succ, 2), 16.39)
+    check("Section 5.4 '4.3M successful of 6.0M'",
+          round(6.0 * float(pst["first_attempt_pct"]) / 100, 1), 4.3)
+    # Throughput is the per-hour average over the 24-hour campaign that restarted
+    # after out-of-memory kills; those segment logs are not shipped, so the column
+    # is reported as information next to what the shipped one-hour logs show.
+    hour = []
+    for method, logname in (("NoREC", "NoREC_RQ4.log"), ("TLP", "TLP_RQ4.log"),
+                            ("CoDDTest", "CoDDTest_RQ4.log"), ("PST", "PST_RQ4.log")):
+        text = open(path("evaluation", "rq4-logs", logname), encoding="utf-8",
+                    errors="replace").read()
+        gen = int(re.search(r"Total generated SQL\s*:\s*(\d+)", text).group(1))
+        secs = float(re.search(r"Total time \(seconds\)\s*:\s*([\d.]+)", text).group(1))
+        hour.append(method + ": paper=" + logs[method]["throughput_m_per_h"]
+                    + "M/h, one-hour log=" + format(gen / secs * 3600 / 1e6, ".2f") + "M/h")
+    print("INFO  Table 6 throughput column (not recomputable from the shipped logs): "
+          + "; ".join(hour))
+
+    # ---- Fig. 2(a): plotted series against the shipped logs ---------------
+    head, f2a = read_tsv("evaluation", "fig2a-coverage-over-time.tsv")
+    series = {}
+    for row in f2a:
+        series.setdefault(row[0], {})[int(row[1])] = float(row[2])
+    for method, key in (("NoREC", "NoREC"), ("TLP", "TLP"),
+                        ("CoDDTest", "CODDTest"), ("PST", "PST")):
+        check("Fig. 2(a) samples, " + method, len(series[key]), 13)
+        check("Fig. 2(a) endpoint at 60 min equals the Table 6 match rate, " + method,
+              series[key][60], float(logs[method]["match_rate_pct"]))
+    check("Fig. 2(a) PST first sample", series["PST"][5], 91.67)
+    check("Fig. 2(a) PST plateau", series["PST"][15], 92.42)
+
+    # ---- Fig. 2(b): the two root-cause lists -----------------------------
+    head, ov = read_tsv("evaluation", "fig2b-overlap-sqlite-3.30.1.tsv")
+    ov = [dict(zip(head, r)) for r in ov if r[0] in ("baseline", "pst", "venn")]
+    roots = {"baseline": [r for r in ov if r["group"] == "baseline"],
+             "pst": [r for r in ov if r["group"] == "pst"]}
+    check("Fig. 2(b) baseline root causes",
+          sum(int(r["logic_roots"]) for r in roots["baseline"]), 8)
+    check("Fig. 2(b) PST root causes",
+          sum(int(r["logic_roots"]) for r in roots["pst"]), 9)
+    venn = {r["root_cause"]: int(r["reports"]) for r in ov if r["group"] == "venn"}
+    check("Fig. 2(b) regions (baseline only / pair / PST only)",
+          [venn["baseline_only"], venn["analogous_pair"], venn["pst_only"]], [7, 1, 8])
+    check("Fig. 2(b) baseline side = only + pair",
+          venn["baseline_only"] + venn["analogous_pair"], venn["baseline_total"])
+    check("Fig. 2(b) PST side = pair + only",
+          venn["analogous_pair"] + venn["pst_only"], venn["pst_total"])
+
+    # ---- Table 7: introduction years -------------------------------------
+    head, t7 = read_tsv("evaluation", "table7-bug-age.tsv")
+    t7 = [dict(zip(head, r)) for r in t7]
+    logic_by_dbms = {}
+    for b in logic:
+        logic_by_dbms[b["dbms"]] = logic_by_dbms.get(b["dbms"], 0) + 1
+    for row in t7:
+        check("Table 7 found, " + row["dbms"],
+              int(row["found"]), logic_by_dbms.get(row["dbms"], 0))
+        check("Table 7 split, " + row["dbms"],
+              int(row["before_2020"]) + int(row["from_2020_to_2026"]), int(row["found"]))
+    check("Table 7 totals",
+          [sum(int(r["found"]) for r in t7),
+           sum(int(r["before_2020"]) for r in t7),
+           sum(int(r["from_2020_to_2026"]) for r in t7)], [41, 18, 23])
+    check("Table 7 earliest year over all rows",
+          min(int(r["earliest_year"]) for r in t7), 2010)
+
+    # ---- the two archived listings ---------------------------------------
+    for name, want in (("listing-rtree-tlp.sql", ("1, 1, 1, 0",)),
+                       ("listing-sign-pair.sql", ("0.0", "1.0"))):
+        text = open(path("cases", "sqlite3", name), encoding="utf-8").read()
+        check("Listing archive carries the observed values, " + name,
+              all(w in text for w in want), True)
+
     print()
     if FAILS:
         print(str(len(FAILS)) + " check(s) failed: " + ", ".join(FAILS))

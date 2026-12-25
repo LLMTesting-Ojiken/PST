@@ -36,7 +36,13 @@ and the archived cases behind the numbers in the paper.
 ├── bugs/
 │   ├── bugs.csv             # the 52 bugs, one row each
 │   ├── sqlite-logic-profile.tsv # per-bug category and arity behind Tables 5(a) and 5(b)
-│   └── repro.sql            # reduced reproductions for five SQLite rewrite families
+│   └── repro.sql            # reduced reproductions for six SQLite rewrite families
+├── evaluation/              # the data behind Tables 6 and 7 and Fig. 2
+│   ├── table6-coverage.tsv          # per-approach coverage, success, throughput
+│   ├── fig2a-coverage-over-time.tsv # the plotted match-rate series
+│   ├── fig2b-overlap-sqlite-3.30.1.tsv # the two root-cause lists and the 7/1/8 split
+│   ├── table7-bug-age.tsv           # introduction-year split of the 41 logic bugs
+│   └── rq4-logs/                    # one-hour run log per harness method
 └── LICENSE.md
 ```
 
@@ -74,6 +80,10 @@ Each block prints the expected and the observed result.
 | Function category and call arity of the 12 SQLite logic bugs (Tables 5(a) and 5(b)) | `bugs/sqlite-logic-profile.tsv` | sum each category column; count the `arity` column |
 | Rule repository size: 161 laws, 20 ranges, 218 rules for SQLite | `rules/pst-function-parameter-laws.tsv`, `rules/pst-parameter-ranges.tsv`, `rules/pst-function-equivalence-rules.tsv` | one row per law, range, or rule |
 | Rules by preservation level and provenance tier (Table 2) | `rules/pst-function-equivalence-rules.tsv` | group by the `level` and `tier` columns |
+| First-attempt success and every coverage cell of Table 6; the Fig. 2(a) series; the 122 of 132 sentence and the two percentage-point deltas | `evaluation/table6-coverage.tsv`, `evaluation/fig2a-coverage-over-time.tsv`, `evaluation/rq4-logs/` | `python3 tools/check_paper_tables.py` recomputes them from the shipped one-hour logs |
+| The throughput column of Table 6 (`16.7, 31.1, 24.0, 6.0` million statements per hour) | 24-hour campaign, whose segment logs are not shipped | not recomputable here; the checker prints the one-hour figure next to it, and the PST figure is consistent with the text (`71.02%` of `6.0` is the `4.3` million successful statements) |
+| The overlap counts of Fig. 2(b): 8 baseline and 9 PST root causes, one analogous pair, 7 and 8 outside it | `evaluation/fig2b-overlap-sqlite-3.30.1.tsv`, and Listings 5 and 6 in `cases/sqlite3/` | `python3 tools/check_paper_tables.py` re-derives the split from the two lists and checks the two archived listings |
+| The introduction-year split of Table 7 (18 before 2020, 23 after) | `evaluation/table7-bug-age.tsv` | the checker verifies the row sums, the totals, and the earliest year; the per-bug year itself comes from the tracker page linked in `bugs.csv` |
 | Function coverage, throughput, and first-attempt success rate per method | `harness/`, produced by `runner.py` and `aggregate.py` | `python3 runner.py --duration 86400`, then `aggregate.py` |
 | 136 distinct functions in the rule repository vs the 132-entry coverage inventory (112 shared, 24 repository-only, 18 inventory-only, 2 duplicated entries, 120 injectable) | `rules/pst-function-equivalence-rules.tsv`, `src/sqlancer/sqlite3/oracle/FRT/PST_F/EXAM/FunctionCoverageTracker.java` | `python3 tools/count_functions.py`; it also writes `tools/function-inventory-diff.tsv` |
 | Coverage over time | `runs/*.log`, snapshot lines every 300 s | `--report 300` is the default |
@@ -124,9 +134,11 @@ duplicates of reports already open.
   not in `cases/`.
 - The introduction year of each bug (Table 7 of the paper). These were read off
   the engines' release notes and changelogs and are not stored per bug here.
-- The bug-overlap numbers on the SQLite 3.30.1 build. They come from the
-  campaigns of the four baselines, which are external launchers and are not part
-  of this harness.
+- The baseline campaigns behind the bug-overlap experiment on SQLite 3.30.1.
+  The two root-cause lists, the merge, and the 7/1/8 split are shipped in
+  `evaluation/fig2b-overlap-sqlite-3.30.1.tsv`, and both listings are archived in
+  `cases/sqlite3/`, but the four baseline launchers are external and the campaigns
+  are not part of this harness.
 
 `src/.../PST_BRANCH/` is the prototype PST grew out of. It is shipped because the
 prebuilt jar in `harness/lib/` was built from this tree, but the implementation

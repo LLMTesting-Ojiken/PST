@@ -1,0 +1,22 @@
+group	root_cause	mechanism	reports	logic_roots
+baseline	F1	the coordinate scan coerces a comparison argument to a number (including the argument after HAVING pushdown)	T01,T02,T03,T04,T11	5
+baseline	F2	the single-key probe truncates the argument with sqlite3_value_int64 and searches for key 0	T05,T06	1
+baseline	F3	LEFT JOIN strength reduction rejects a row that the row-wise evaluation keeps	T07,T08	2
+pst	P1	SIGN answers for a blob or non-numeric argument instead of returning NULL	bug-report-1	1
+pst	P2	ROUND(x,n) is not the identity for n beyond 17 digits	bug-report-2	1
+pst	P3	TOTAL/AVG accumulate naively, losing precision in an order-dependent way	bug-report-3,Bug-TOTAL-AVG	1
+pst	P4	CAST to NUMERIC drops the fraction in a UTF-16 database	Bug9	1
+pst	P5	ABS keeps the sign bit of -0.0	Bug10	1
+pst	P6	SQUARE wraps on 64-bit integer overflow	Bug2	1
+pst	P7	STDEV/VARIANCE count non-numeric text as 0 and return 0 for an empty or one-row input	Bug3	1
+pst	P8	COT/COTH return Inf at zero	Bug20	1
+pst	P9	RIGHTSTR does not validate a negative length (SQLITE_NOMEM, and a native crash for a large one)	Bug8,Bug21	1
+# PST also produced one JDBC Enhancement (setQueryTimeout only sets busy_timeout, P19) and one
+# crash manifestation of P9; neither counts as a logic root cause.
+# analogous_pair: baseline F1 <-> PST P1 (same shape, different component and owner file:
+# rtree.c constraint pushdown versus the SIGN implementation; see bugs/README.md).
+venn	baseline_only	-	7	7	baseline roots without an analogous PST counterpart
+venn	analogous_pair	-	1	1	F1 and P1, shown as Listings 5 and 6
+venn	pst_only	-	8	8	PST roots without an analogous baseline counterpart
+venn	baseline_total	-	8	8	F1+F2+F3
+venn	pst_total	-	9	9	P1..P9

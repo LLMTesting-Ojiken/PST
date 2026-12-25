@@ -54,3 +54,13 @@ SELECT TOTAL(v) FROM ord WHERE c>0;
 .print 'forced table scan (insertion order, +9.22e18 enters first):'
 SELECT TOTAL(v) FROM ord NOT INDEXED WHERE c>0;
 .print 'the exact value is 1.0; a different low bit in the two answers is the reproduction'
+
+.print '--- 6. Listing 6: SIGN() answers a non-numeric argument instead of NULL ---'
+.print 'original query, non-numeric text in the only slot (0.0 on 3.30.1 with the'
+.print 'extension, NULL from 3.36 on):'
+SELECT SIGN('abc');
+.print 'variant, the argument replaced by other non-numeric text (1.0 on 3.30.1, NULL later):'
+SELECT SIGN('8abc');
+.print 'the rule makes both slots NULL, so the two answers must agree; they do not'
+.print 'note: SIGN() is registered by ext/misc/extension-functions.c in this build'
+.print '(PRAGMA function_list reports builtin=0); a build without that extension has no SIGN()'

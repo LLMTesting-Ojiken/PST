@@ -1,0 +1,11 @@
+# Table 6 of the paper, one row per approach.
+# throughput_m_per_h and first_attempt_pct are the printed values;
+# matched_<cat> are the printed x/y numerators (denominators in totals row).
+# See evaluation/README.md for which columns the shipped logs recompute.
+approach	throughput_m_per_h	first_attempt_pct	matched_json	matched_date_time	matched_math	matched_core	matched_aggregate	matched_window	matched_total	match_rate_pct
+NoREC	16.7	52.85	11	6	2	35	7	1	62	46.97
+TLP	31.1	50.23	11	5	3	35	2	0	56	42.42
+CoDDTest	24.0	54.63	11	6	2	35	2	0	56	42.42
+EET	0.31	40.47	4	0	25	30	6	0	65	49.24
+PST	6.0	71.02	28	7	29	45	12	1	122	92.42
+# totals			32	7	29	51	12	1	132	

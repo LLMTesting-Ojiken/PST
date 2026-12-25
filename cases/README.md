@@ -16,10 +16,19 @@ cases/
 └── tidb/    c1.sql ... c10.sql      plus tidb-cases.tsv
 ```
 
-Three files also carry the statement that appears in the paper: block 5 of
-`../bugs/repro.sql` (index order versus table order in `TOTAL()`),
-`crdb/paper-ifnull-dup.sql`, and the second block of
-`mysql/c2-COUNT-DISTINCT-AES.sql`. Each is self-contained and prints the observed
+The statements that appear in the paper are archived here as well:
+
+- `sqlite3/listing-rtree-tlp.sql`: Listing 5, the R-tree constraint that coerces a
+  text bound (1, 1, 1, 0 on 3.30.1; 1, 0, 1, 0 from 3.54.1).
+- `sqlite3/listing-sign-pair.sql`: Listing 6, the original query `SIGN('abc')` and
+  the variant `SIGN('8abc')`, which must both answer `NULL` (0.0 and 1.0 on 3.30.1
+  with the extension; `NULL` and `NULL` from 3.36.0). The build must ship
+  `ext/misc/extension-functions.c`; `PRAGMA function_list` reports the function
+  with `builtin=0` there, and a build without that extension has no `SIGN()`.
+- block 5 of `../bugs/repro.sql` (index order versus table order in `TOTAL()`), and
+  block 6 of the same file (the Listing 6 pair in script form),
+- `crdb/paper-ifnull-dup.sql`, and the second block of
+  `mysql/c2-COUNT-DISTINCT-AES.sql`. Each is self-contained and prints the observed
 result next to the expected one. The CockroachDB and MySQL reports were fixed
 upstream, so on the versions named in the paper they now return the expected
 results; the SQLite one reproduces on the builds we tried, giving `0.0` from the

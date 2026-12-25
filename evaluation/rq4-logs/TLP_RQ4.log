@@ -1,0 +1,845 @@
+SLF4J: Class path contains multiple SLF4J providers.
+SLF4J: Found provider [org.slf4j.simple.SimpleServiceProvider@70a9f84e]
+SLF4J: Found provider [org.apache.logging.slf4j.SLF4JServiceProvider@130f889]
+SLF4J: See https://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual provider is of type [org.slf4j.simple.SimpleServiceProvider@70a9f84e]
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.github.benmanes.caffeine.cache.UnsafeAccess (file:/Users/ojiken/.m2/repository/com/github/ben-manes/caffeine/caffeine/2.9.3/caffeine-2.9.3.jar)
+WARNING: Please consider reporting this to the maintainers of class com.github.benmanes.caffeine.cache.UnsafeAccess
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (file:/Users/ojiken/.m2/repository/org/xerial/sqlite-jdbc/3.54.1.0/sqlite-jdbc-3.54.1.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+[2026/11/27 16:38:06] Executed 0 queries (0 queries/s; 0.20/s dbs, successful statements: 65%). Threads shut down: 0.
+[2026/11/27 16:38:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:38:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:38:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:38:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:38:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:38:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:38:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:38:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:38:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:38:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:39:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:39:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:39:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:39:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:39:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:39:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:39:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:39:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:39:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:39:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:39:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:39:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:40:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:40:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:40:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:40:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:40:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:40:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:40:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:40:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:40:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:40:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:40:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:40:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:41:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:41:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:41:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:41:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:41:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:41:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:41:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:41:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:41:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:41:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:41:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:41:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:42:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:42:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:42:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:42:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:42:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:42:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:42:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:42:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:42:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:42:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:42:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:42:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:43:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+=== Coverage at 300.0 seconds (3860872 queries) ===
+=== Function Coverage Report ===
+DATE_TIME  : 5 / 7
+AGGREGATE  : 2 / 12
+WINDOW     : 0 / 1
+MATH       : 0 / 29
+JSON       : 11 / 32
+CORE       : 35 / 51
+[2026/11/27 16:43:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:43:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:43:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:43:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:43:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:43:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:43:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:43:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:43:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:43:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:43:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:44:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:44:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:44:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:44:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:44:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:44:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:44:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:44:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:44:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:44:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:44:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:44:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:45:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:45:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:45:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:45:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:45:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:45:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:45:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:45:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:45:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:45:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:45:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:45:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:46:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:46:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:46:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:46:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:46:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:46:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:46:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:46:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:46:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:46:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:46:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:46:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:47:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:47:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:47:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:47:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:47:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:47:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:47:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:47:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:47:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:47:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:47:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:47:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:48:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+=== Coverage at 600.0 seconds (7751343 queries) ===
+=== Function Coverage Report ===
+DATE_TIME  : 5 / 7
+AGGREGATE  : 2 / 12
+WINDOW     : 0 / 1
+MATH       : 1 / 29
+JSON       : 11 / 32
+CORE       : 35 / 51
+[2026/11/27 16:48:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:48:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:48:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:48:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:48:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:48:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:48:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:48:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:48:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:48:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:48:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:49:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:49:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:49:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:49:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:49:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:49:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:49:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:49:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:49:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:49:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:49:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:49:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:50:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:50:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:50:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:50:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:50:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:50:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:50:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:50:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:50:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:50:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:50:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:50:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:51:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:51:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:51:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:51:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:51:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:51:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:51:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:51:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:51:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:51:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:51:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:51:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:52:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:52:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:52:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:52:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:52:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:52:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:52:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:52:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:52:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:52:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:52:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:52:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:53:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+=== Coverage at 900.0 seconds (11505578 queries) ===
+=== Function Coverage Report ===
+DATE_TIME  : 5 / 7
+AGGREGATE  : 2 / 12
+WINDOW     : 0 / 1
+MATH       : 1 / 29
+JSON       : 11 / 32
+CORE       : 35 / 51
+[2026/11/27 16:53:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:53:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:53:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:53:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:53:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:53:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:53:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:53:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:53:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:53:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:53:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:54:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:54:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:54:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:54:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:54:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:54:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:54:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:54:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:54:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:54:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:54:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:54:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:55:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:55:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:55:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:55:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:55:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:55:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:55:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:55:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:55:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:55:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:55:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:55:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:56:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:56:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:56:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:56:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:56:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:56:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:56:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:56:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:56:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:56:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:56:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:56:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:57:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:57:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:57:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:57:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:57:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:57:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:57:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:57:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:57:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:57:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:57:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:57:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:58:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+=== Coverage at 1200.0 seconds (15030021 queries) ===
+=== Function Coverage Report ===
+DATE_TIME  : 5 / 7
+AGGREGATE  : 2 / 12
+WINDOW     : 0 / 1
+MATH       : 1 / 29
+JSON       : 11 / 32
+CORE       : 35 / 51
+[2026/11/27 16:58:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:58:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:58:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:58:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:58:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:58:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:58:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:58:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:58:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:58:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:58:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:59:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:59:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:59:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:59:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:59:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:59:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:59:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:59:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:59:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:59:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:59:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 16:59:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:00:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:00:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:00:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:00:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:00:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:00:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:00:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:00:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:00:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:00:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:00:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:00:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:01:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:01:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:01:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:01:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:01:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:01:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:01:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:01:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:01:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:01:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:01:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:01:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:02:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:02:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:02:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:02:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:02:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:02:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:02:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:02:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:02:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:02:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:02:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:02:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:03:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+=== Coverage at 1500.0 seconds (18780656 queries) ===
+=== Function Coverage Report ===
+DATE_TIME  : 5 / 7
+AGGREGATE  : 2 / 12
+WINDOW     : 0 / 1
+MATH       : 1 / 29
+JSON       : 11 / 32
+CORE       : 35 / 51
+[2026/11/27 17:03:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:03:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:03:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:03:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:03:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:03:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:03:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:03:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:03:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:03:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:03:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:04:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:04:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:04:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:04:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:04:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:04:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:04:34] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:04:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:04:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:04:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:04:53] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:04:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:05:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:05:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:05:13] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:05:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:05:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:05:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:05:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:05:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:05:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:05:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:05:51] Executed 0 queries (0 queries/s; NaN/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:05:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:06:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:06:10] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:06:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:06:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:06:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:06:28] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:06:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:06:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:06:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:06:47] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:06:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:06:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:07:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:07:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:07:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:07:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:07:25] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:07:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:07:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:07:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:07:43] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:07:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:07:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:07:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:08:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+=== Coverage at 1800.0 seconds (21793585 queries) ===
+=== Function Coverage Report ===
+DATE_TIME  : 5 / 7
+AGGREGATE  : 2 / 12
+WINDOW     : 0 / 1
+MATH       : 1 / 29
+JSON       : 11 / 32
+CORE       : 35 / 51
+[2026/11/27 17:08:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:08:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:08:17] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:08:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:08:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:08:33] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:08:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:08:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:08:50] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:08:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:08:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:09:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:09:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:09:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:09:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:09:22] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:09:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:09:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:09:39] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:09:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:09:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:09:55] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:09:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:10:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:10:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:10:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:10:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:10:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:10:27] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:10:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:10:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:10:42] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:10:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:10:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:10:58] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:11:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:11:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:11:13] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:11:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:11:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:11:28] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:11:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:11:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:11:44] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:11:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:11:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:12:00] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:12:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:12:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:12:15] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:12:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:12:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:12:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:12:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:12:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:12:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:12:47] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:12:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:12:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+=== Coverage at 2100.2 seconds (24781723 queries) ===
+=== Function Coverage Report ===
+[2026/11/27 17:13:02] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+DATE_TIME  : 5 / 7
+AGGREGATE  : 2 / 12
+WINDOW     : 0 / 1
+MATH       : 2 / 29
+JSON       : 11 / 32
+CORE       : 35 / 51
+[2026/11/27 17:13:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:13:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:13:17] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:13:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:13:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:13:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:13:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:13:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:13:47] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:13:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:13:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:14:02] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:14:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:14:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:14:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:14:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:14:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:14:32] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:14:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:14:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:14:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:14:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:15:00] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:15:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:15:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:15:15] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:15:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:15:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:15:30] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:15:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:15:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:15:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:15:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:15:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:16:00] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:16:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:16:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:16:15] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:16:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:16:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:16:30] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:16:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:16:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:16:45] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:16:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:16:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:17:00] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:17:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:17:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:17:13] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:17:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:17:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:17:27] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:17:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:17:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:17:42] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:17:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:17:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:17:56] Executed 0 queries (0 queries/s; NaN/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:18:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+=== Coverage at 2400.0 seconds (27520302 queries) ===
+=== Function Coverage Report ===
+DATE_TIME  : 5 / 7
+AGGREGATE  : 2 / 12
+WINDOW     : 0 / 1
+MATH       : 2 / 29
+JSON       : 11 / 32
+CORE       : 35 / 51
+[2026/11/27 17:18:10] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:18:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:18:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:18:24] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:18:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:18:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:18:37] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:18:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:18:50] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:18:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:18:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:19:04] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:19:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:19:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:19:17] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:19:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:19:30] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:19:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:19:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:19:44] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:19:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:19:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:19:58] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:20:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:20:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:20:12] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:20:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:20:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:20:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:20:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:20:39] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:20:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:20:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:20:53] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:20:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:21:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:21:07] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:21:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:21:22] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:21:22] Executed 0 queries (0 queries/s; NaN/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:21:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:21:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:21:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:21:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:21:49] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:21:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:22:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:22:01] Executed 0 queries (0 queries/s; NaN/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:22:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:22:14] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:22:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:22:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:22:28] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:22:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:22:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:22:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:22:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:22:53] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:22:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+=== Coverage at 2703.4 seconds (29925371 queries) ===
+[2026/11/27 17:23:05] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+=== Function Coverage Report ===
+DATE_TIME  : 5 / 7
+AGGREGATE  : 2 / 12
+WINDOW     : 0 / 1
+MATH       : 2 / 29
+JSON       : 11 / 32
+CORE       : 35 / 51
+[2026/11/27 17:23:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:23:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:23:17] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:23:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:23:30] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:23:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:23:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:23:43] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:23:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:23:55] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:23:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:24:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:24:08] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:24:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:24:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:24:21] Executed 0 queries (0 queries/s; NaN/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:24:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:24:33] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:24:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:24:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:24:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:24:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:24:58] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:25:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:25:10] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:25:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:25:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:25:22] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:25:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:25:34] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:25:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:25:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:25:46] Executed 0 queries (0 queries/s; NaN/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:25:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:25:59] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:26:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:26:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:26:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:26:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:26:22] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:26:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:26:34] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:26:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:26:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:26:46] Executed 0 queries (0 queries/s; NaN/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:26:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:26:58] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:27:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:27:10] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:27:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:27:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:27:21] Executed 0 queries (0 queries/s; NaN/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:27:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:27:33] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:27:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:27:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:27:46] Executed 0 queries (0 queries/s; NaN/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:27:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:27:58] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:28:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+=== Coverage at 3000.0 seconds (32078731 queries) ===
+=== Function Coverage Report ===
+DATE_TIME  : 5 / 7
+AGGREGATE  : 2 / 12
+WINDOW     : 0 / 1
+MATH       : 2 / 29
+JSON       : 11 / 32
+CORE       : 35 / 51
+[2026/11/27 17:28:09] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:28:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:28:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:28:21] Executed 0 queries (0 queries/s; NaN/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:28:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:28:33] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:28:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:28:45] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:28:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:28:57] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:28:57] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:29:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:29:08] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:29:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:29:19] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:29:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:29:30] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:29:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:29:42] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:29:42] Executed 0 queries (0 queries/s; NaN/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:29:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:29:53] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:29:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:30:05] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:30:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:30:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:30:16] Executed 0 queries (0 queries/s; NaN/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:30:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:30:27] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:30:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:30:38] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:30:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:30:49] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:30:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:31:00] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:31:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:31:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:31:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:31:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:31:21] Executed 0 queries (0 queries/s; NaN/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:31:32] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:31:32] Executed 0 queries (0 queries/s; NaN/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:31:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:31:44] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:31:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:31:55] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:31:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:32:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:32:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:32:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:32:16] Executed 0 queries (0 queries/s; NaN/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:32:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:32:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:32:37] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:32:37] Executed 0 queries (0 queries/s; NaN/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:32:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:32:48] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:32:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:32:58] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:33:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+=== Coverage at 3300.0 seconds (33963419 queries) ===
+=== Function Coverage Report ===
+DATE_TIME  : 5 / 7
+AGGREGATE  : 2 / 12
+WINDOW     : 0 / 1
+MATH       : 2 / 29
+JSON       : 11 / 32
+CORE       : 35 / 51
+[2026/11/27 17:33:08] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:33:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:33:19] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:33:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:33:30] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:33:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:33:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:33:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:33:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:33:51] Executed 0 queries (0 queries/s; NaN/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:34:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:34:01] Executed 0 queries (0 queries/s; NaN/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:34:14] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:34:14] Executed 0 queries (0 queries/s; NaN/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:34:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:34:24] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:34:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:34:34] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:34:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:34:45] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:34:46] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:34:55] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:34:56] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:35:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:35:06] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:35:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:35:16] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:35:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:35:26] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:35:36] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:35:36] Executed 0 queries (0 queries/s; NaN/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:35:47] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:35:47] Executed 0 queries (0 queries/s; NaN/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:35:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:35:58] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:36:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:36:08] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:36:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:36:18] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:36:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:36:28] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:36:31] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:36:38] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:36:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:36:48] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:36:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:36:58] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:37:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:37:08] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:37:11] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:37:18] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:37:21] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:37:27] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:37:38] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:37:38] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:37:41] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:37:49] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:37:51] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:37:58] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+[2026/11/27 17:38:01] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+=== Coverage at 3606.1 seconds (35528643 queries) ===
+=== Function Coverage Report ===
+[2026/11/27 17:38:08] Executed 0 queries (0 queries/s; 0.00/s dbs, successful statements: 66%). Threads shut down: 0.
+DATE_TIME  : 5 / 7
+AGGREGATE  : 2 / 12
+WINDOW     : 0 / 1
+MATH       : 3 / 29
+JSON       : 11 / 32
+CORE       : 35 / 51
+=== Final Statistics ===
+Mode                 : BY_TIME
+Total generated SQL  : 35528643
+Executed successfully: 17845830
+Execution failed     : 17682813
+Success rate         : 50.23%
+Total time (seconds) : 3606.10 s
+=== Function Coverage Report ===
+DATE_TIME  : 5 / 7
+AGGREGATE  : 2 / 12
+WINDOW     : 0 / 1
+MATH       : 3 / 29
+JSON       : 11 / 32
+CORE       : 35 / 51

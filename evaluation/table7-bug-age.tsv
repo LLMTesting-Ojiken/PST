@@ -1,0 +1,12 @@
+dbms	found	before_2020	from_2020_to_2026	earliest_year
+SQLite	12	8	4	2010
+MySQL	10	6	4	2018
+CockroachDB	9	4	5	2019
+TiDB	10	0	10	2022
+# total	41	18	23	2010
+# Provenance: the introduction year of each bug is read from the tracker report or the
+# release that first contains the defect; the per-bug evidence is the tracker URL in
+# bugs/bugs.csv (column url). This file records the aggregate that the paper prints in
+# Table 7 and is the only table in the paper whose per-bug input is not shipped, because
+# the year comes from the tracker page rather than from a file in this repository.
+# check_paper_tables.py verifies the row sums and the totals in the last line.
