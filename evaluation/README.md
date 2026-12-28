@@ -14,6 +14,7 @@ PASS/FAIL next to the printed value.
 | `table7-bug-age.tsv` | Table 7 | Introduction-year split of the 41 logic bugs, per DBMS |
 | `extra-roots-3301-3560.tsv` | Fig. 2(b) | The N1-N4 root causes measured on 3.30.1, 3.54.1, 3.55.0 and a trunk build |
 | `rq4-logs/*.log` | Table 6, Fig. 2(a) | The harness run per method: final statistics block plus the 300 s coverage snapshots |
+| `../eet-24h/paper/*.csv` | Table 6 (EET row), Fig. 2(a) (EET series) | The EET 24-hour run on 3.54.1: the transcribed row, the plotted series, and the 300 s coverage export the checker recomputes from |
 
 ## Which columns are recomputable from the shipped logs
 
@@ -27,14 +28,22 @@ recomputes, for NoREC, TLP, CoDDTest, and PST:
 
 Two things are **not** recomputable here, and the checker reports them as such:
 
-1. **The throughput column** (`16.7, 31.1, 24.0, 6.0`). These are per-hour averages of
-   the 24-hour campaign, which restarted after out-of-memory kills; the average is
-   therefore lower than the single uninterrupted hour in `rq4-logs/` (19.7, 35.5, 27.5,
-   10.2). The 24-hour segment logs are not shipped. `6.0` for PST is consistent with the
-   text: 71.02% of 6.0M is the 4.3M successful statements the paper quotes.
-2. **The EET row.** EET is an external tool; its row comes from the EET 24-hour package
-   (`eet-24h/README_EET_24H.md` in the development tree), not from this harness. Its
-   per-category cells are recorded in `table6-coverage.tsv` for completeness.
+1. **The throughput column** (`16.7, 31.1, 24.0, 6.0, 0.31`). For the four harness
+   methods these are per-hour averages of the 24-hour campaign, which restarted after
+   out-of-memory kills; the average is therefore lower than the single uninterrupted
+   hour in `rq4-logs/` (19.7, 35.5, 27.5, 10.2). The 24-hour segment logs are not
+   shipped. `6.0` for PST is consistent with the text: 71.02% of 6.0M is the 4.3M
+   successful statements the paper quotes.
+2. **EET's first-attempt success** (`40.47%`). The EET row comes from `../eet-24h/`,
+   the EET adaptation and its 24-hour run on 3.54.1; `../eet-24h/paper/comparison.csv`
+   holds that row and `../eet-24h/paper/eet_function_coverage_20261207_123546.csv`
+   holds the coverage export of the same run. The export carries no query counters,
+   so the checker recomputes EET's six per-category cells, its `65 of 132` and its
+   13 plotted samples from the export, and cross-checks the transcribed throughput
+   and success rate against `comparison.csv`. The export is one continuous run, so
+   for EET the "highest rate at each sample across the 24 segments" aggregation of
+   Fig. 2(a) is not independently reconstructable; that run's first hour reproduces
+   the plotted EET series exactly.
 
 ## Overlap experiment
 

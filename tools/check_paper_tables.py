@@ -257,6 +257,43 @@ def main():
     check("Fig. 2(a) PST first sample", series["PST"][5], 91.67)
     check("Fig. 2(a) PST plateau", series["PST"][15], 92.42)
 
+    # ---- EET row: Table 6 and Fig. 2(a) from the EET package export -------
+    # eet-24h/ holds the EET adaptation and its coverage export for one continuous
+    # 24-hour run. The export has no query counters, so throughput and first-attempt
+    # success stay transcribed; the coverage cells and the plotted samples recompute.
+    with open(path("eet-24h", "paper", "comparison.csv"), encoding="utf-8") as handle:
+        eet_csv = {r["method"]: r for r in csv.DictReader(handle)}["EET"]
+    for field, key in (("throughput_million_queries_per_hour", "throughput_m_per_h"),
+                       ("first_attempt_success_pct", "first_attempt_pct"),
+                       ("match_rate_pct", "match_rate_pct")):
+        check("EET package agrees with Table 6, " + key,
+              float(eet_csv[field]), float(logs["EET"][key]))
+    with open(path("eet-24h", "paper", "eet_function_coverage_20261207_123546.csv"),
+              encoding="utf-8") as handle:
+        cov = list(csv.DictReader(handle))
+    snaps = [r for r in cov if r["record_type"] == "snapshot"]
+    final = [r for r in cov if r["record_type"] == "final"][0]
+    eet_cats = {"json": "json", "date_time": "date_time", "math": "math",
+                "core": "core", "aggregate": "aggregate", "window": "window"}
+    check("Table 6 matched counts, EET (from the coverage export)",
+          [int(final[c + "_covered"]) for c in [eet_cats[c] for c in cat_names6]],
+          [int(logs["EET"]["matched_" + c]) for c in cat_names6])
+    check("Table 6 matched total, EET (from the coverage export)",
+          int(final["covered_functions"]), int(logs["EET"]["matched_total"]))
+    check("Table 6 match rate, EET (from the coverage export)",
+          round(float(final["coverage_pct"]), 2), float(logs["EET"]["match_rate_pct"]))
+    check("Section 5.4 '65 of 132'", int(final["covered_functions"]), 65)
+    check("Fig. 2(a) samples, EET", len(series["EET"]), 13)
+    plotted = []
+    for minute in range(0, 61, 5):
+        nearest = min(snaps, key=lambda r: abs(float(r["elapsed_seconds"]) - minute * 60))
+        plotted.append(round(float(nearest["coverage_pct"]), 2))
+    check("Fig. 2(a) EET series, nearest snapshot to each 5-minute mark",
+          plotted, [series["EET"][m] for m in range(0, 61, 5)])
+    print("INFO  EET throughput and first-attempt success (0.31M/h, 40.47%) are the "
+          "measured values of the campaign; the shipped coverage export has no query "
+          "counters, so the checker only cross-checks the copy in eet-24h/paper/comparison.csv.")
+
     # ---- Fig. 2(b): the two root-cause lists -----------------------------
     head, ov = read_tsv("evaluation", "fig2b-overlap-sqlite-3.30.1.tsv")
     ov = [dict(zip(head, r)) for r in ov if r[0] in ("baseline", "pst", "venn")]

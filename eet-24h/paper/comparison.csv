@@ -1,0 +1,2 @@
+method,throughput_million_queries_per_hour,first_attempt_success_pct,json_matches,date_time_matches,math_matches,core_matches,aggregate_matches,window_matches,match_rate_pct
+EET,0.31,40.47,4/32,0/7,25/29,30/51,6/12,0/1,49.24
