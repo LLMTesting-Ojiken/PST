@@ -40,7 +40,8 @@ and the archived cases behind the numbers in the paper.
 ├── evaluation/              # the data behind Tables 6 and 7 and Fig. 2
 │   ├── table6-coverage.tsv          # per-approach coverage, success, throughput
 │   ├── fig2a-coverage-over-time.tsv # the plotted match-rate series
-│   ├── fig2b-overlap-sqlite-3.30.1.tsv # the two root-cause lists and the 7/1/8 split
+│   ├── fig2b-overlap-sqlite-3.30.1.tsv # the two root-cause lists and the 7/1/12 split
+│   ├── extra-roots-3301-3560.tsv    # the four clause-level roots, measured per version
 │   ├── table7-bug-age.tsv           # introduction-year split of the 41 logic bugs
 │   └── rq4-logs/                    # one-hour run log per harness method
 └── LICENSE.md
@@ -82,7 +83,7 @@ Each block prints the expected and the observed result.
 | Rules by preservation level and provenance tier (Table 2) | `rules/pst-function-equivalence-rules.tsv` | group by the `level` and `tier` columns |
 | First-attempt success and every coverage cell of Table 6; the Fig. 2(a) series; the 122 of 132 sentence and the two percentage-point deltas | `evaluation/table6-coverage.tsv`, `evaluation/fig2a-coverage-over-time.tsv`, `evaluation/rq4-logs/` | `python3 tools/check_paper_tables.py` recomputes them from the shipped one-hour logs |
 | The throughput column of Table 6 (`16.7, 31.1, 24.0, 6.0` million statements per hour) | 24-hour campaign, whose segment logs are not shipped | not recomputable here; the checker prints the one-hour figure next to it, and the PST figure is consistent with the text (`71.02%` of `6.0` is the `4.3` million successful statements) |
-| The overlap counts of Fig. 2(b): 8 baseline and 9 PST root causes, one analogous pair, 7 and 8 outside it | `evaluation/fig2b-overlap-sqlite-3.30.1.tsv`, and Listings 5 and 6 in `cases/sqlite3/` | `python3 tools/check_paper_tables.py` re-derives the split from the two lists and checks the two archived listings |
+| The overlap counts of Fig. 2(b): 8 baseline and 13 PST root causes, one analogous pair, 7 and 12 outside it | `evaluation/fig2b-overlap-sqlite-3.30.1.tsv`, and Listings 5 and 6 in `cases/sqlite3/` | `python3 tools/check_paper_tables.py` re-derives the split from the two lists and checks the two archived listings |
 | The introduction-year split of Table 7 (18 before 2020, 23 after) | `evaluation/table7-bug-age.tsv` | the checker verifies the row sums, the totals, and the earliest year; the per-bug year itself comes from the tracker page linked in `bugs.csv` |
 | Function coverage, throughput, and first-attempt success rate per method | `harness/`, produced by `runner.py` and `aggregate.py` | `python3 runner.py --duration 86400`, then `aggregate.py` |
 | 136 distinct functions in the rule repository vs the 132-entry coverage inventory (112 shared, 24 repository-only, 18 inventory-only, 2 duplicated entries, 120 injectable) | `rules/pst-function-equivalence-rules.tsv`, `src/sqlancer/sqlite3/oracle/FRT/PST_F/EXAM/FunctionCoverageTracker.java` | `python3 tools/count_functions.py`; it also writes `tools/function-inventory-diff.tsv` |

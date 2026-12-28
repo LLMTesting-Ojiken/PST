@@ -25,6 +25,8 @@ The statements that appear in the paper are archived here as well:
   with the extension; `NULL` and `NULL` from 3.36.0). The build must ship
   `ext/misc/extension-functions.c`; `PRAGMA function_list` reports the function
   with `builtin=0` there, and a build without that extension has no `SIGN()`.
+- `sqlite3/clause-level-roots.sql`: the four clause-level root causes of the overlap
+  experiment, one block each, with the reference inside the same statement.
 - block 5 of `../bugs/repro.sql` (index order versus table order in `TOTAL()`), and
   block 6 of the same file (the Listing 6 pair in script form),
 - `crdb/paper-ifnull-dup.sql`, and the second block of

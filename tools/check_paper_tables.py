@@ -265,10 +265,10 @@ def main():
     check("Fig. 2(b) baseline root causes",
           sum(int(r["logic_roots"]) for r in roots["baseline"]), 8)
     check("Fig. 2(b) PST root causes",
-          sum(int(r["logic_roots"]) for r in roots["pst"]), 9)
+          sum(int(r["logic_roots"]) for r in roots["pst"]), 13)
     venn = {r["root_cause"]: int(r["reports"]) for r in ov if r["group"] == "venn"}
     check("Fig. 2(b) regions (baseline only / pair / PST only)",
-          [venn["baseline_only"], venn["analogous_pair"], venn["pst_only"]], [7, 1, 8])
+          [venn["baseline_only"], venn["analogous_pair"], venn["pst_only"]], [7, 1, 12])
     check("Fig. 2(b) baseline side = only + pair",
           venn["baseline_only"] + venn["analogous_pair"], venn["baseline_total"])
     check("Fig. 2(b) PST side = pair + only",
