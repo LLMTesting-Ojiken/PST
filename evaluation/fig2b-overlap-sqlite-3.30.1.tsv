@@ -1,33 +1,32 @@
+# The two root-cause lists of Fig. 2(b), one row per root cause; logic_roots counts the
+# reports each root merges. Baseline labels T01-T11 name the reports of the baseline
+# campaign; PST labels P1-P13 name the root causes. In the reports column, a PST root
+# carries the bug id of ../bugs/bugs.csv when that report is one of the 52 archived bugs,
+# "none" when the root has no row there, and a case file when the root lives in
+# ../cases/sqlite3/clause-level/. P10-P13 are counted in Fig. 2(b) but are not reports in
+# bugs.csv: three were fixed upstream before this work, and the fourth was fixed on the
+# trunk after the 3.55.0 release. extra-roots-3301-3560.tsv gives their per-version answers.
 group	root_cause	mechanism	reports	logic_roots
 baseline	F1	the coordinate scan coerces a comparison argument to a number (including the argument after HAVING pushdown)	T01,T02,T03,T04,T11	5
 baseline	F2	the single-key probe truncates the argument with sqlite3_value_int64 and searches for key 0	T05,T06	1
 baseline	F3	LEFT JOIN strength reduction rejects a row that the row-wise evaluation keeps	T07,T08	2
-pst	P1	SIGN answers for a blob or non-numeric argument instead of returning NULL	bug-report-1	1
-pst	P2	ROUND(x,n) is not the identity for n beyond 17 digits	bug-report-2	1
-pst	P3	TOTAL/AVG accumulate naively, losing precision in an order-dependent way	bug-report-3,Bug-TOTAL-AVG	1
-pst	P4	CAST to NUMERIC drops the fraction in a UTF-16 database	Bug9	1
-pst	P5	ABS keeps the sign bit of -0.0	Bug10	1
-pst	P6	SQUARE wraps on 64-bit integer overflow	Bug2	1
-pst	P7	STDEV/VARIANCE count non-numeric text as 0 and return 0 for an empty or one-row input	Bug3	1
-pst	P8	COT/COTH return Inf at zero	Bug20	1
-pst	P9	RIGHTSTR does not validate a negative length (SQLITE_NOMEM, and a native crash for a large one)	Bug8,Bug21	1
+pst	P1	SIGN answers for a blob or non-numeric argument instead of returning NULL	none	1
+pst	P2	ROUND(x,n) is not the identity for n beyond 17 digits	none	1
+pst	P3	TOTAL/AVG accumulate naively, losing precision in an order-dependent way	none	1
+pst	P4	CAST to NUMERIC drops the fraction in a UTF-16 database	9	1
+pst	P5	ABS keeps the sign bit of -0.0	10	1
+pst	P6	SQUARE wraps on 64-bit integer overflow	2	1
+pst	P7	STDEV/VARIANCE count non-numeric text as 0 and return 0 for an empty or one-row input	3	1
+pst	P8	COT/COTH return Inf at zero	none	1
+pst	P9	RIGHTSTR does not validate a negative length (SQLITE_NOMEM, and a native crash for a large one)	8,20	1
 pst	P10	DATE() leaves an out-of-range day unnormalized unless a modifier forces the Julian-day conversion	cases/sqlite3/clause-level/sqlite-3.30.1-date-out-of-range.md	1
 pst	P11	ROUND() reads its second argument with a 32-bit conversion, so an out-of-range precision wraps	cases/sqlite3/clause-level/sqlite-3.30.1-round-arg-32bit.md	1
 pst	P12	windowed GROUP_CONCAT() returns NULL when the frame holds only empty strings	cases/sqlite3/clause-level/sqlite-3.30.1-window-group-concat-empty.md	1
 pst	P13	windowed SUM() keeps the floating-point accumulator after a REAL value leaves the frame	cases/sqlite3/clause-level/sqlite-3.30.1-window-sum-approx-state.md	1
-# PST also produced one JDBC Enhancement (setQueryTimeout only sets busy_timeout, P19) and one
-# crash manifestation of P9; neither counts as a logic root cause.
-# P10-P13 are violations of the clause-level laws (DATE_ADD_ZERO_DAYS, the ROUND_* laws,
-# and the frame equivalence of SQLite3_PST_F_Complex), each reported by one archived root
-# description under cases/sqlite3/clause-level/. They are root causes of the experiment but
-# not reports in bugs/bugs.csv: three were fixed upstream before this work (DATE 3.43,
-# GROUP_CONCAT 3.46.1, ROUND 3.49) and the fourth was reported upstream on 2026-12-09 and
-# fixed on the trunk after the 3.55.0 release. extra-roots-3301-3560.tsv records what each
-# version answers.
-# analogous_pair: baseline F1 <-> PST P1 (same shape, different component and owner file:
-# rtree.c constraint pushdown versus the SIGN implementation; see bugs/README.md).
 venn	baseline_only	-	7	7	baseline roots without an analogous PST counterpart
 venn	analogous_pair	-	1	1	F1 and P1, shown as Listings 5 and 6
 venn	pst_only	-	12	12	PST roots without an analogous baseline counterpart
 venn	baseline_total	-	8	8	F1+F2+F3
 venn	pst_total	-	13	13	P1..P13
+# analogous_pair: baseline F1 <-> PST P1 (same shape, different component and owner file:
+# rtree.c constraint pushdown versus the SIGN implementation; see bugs/README.md).

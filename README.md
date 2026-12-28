@@ -128,8 +128,10 @@ duplicates of reports already open.
 - Three of the four engines. The harness targets SQLite out of the box. MySQL,
   CockroachDB, and TiDB campaigns need those servers reachable and the matching
   rule tables from `rules/`, which are included, but no server is bundled.
-- The EET baseline. EET is an external tool with its own launcher; the harness
-  covers NoREC, TLP, CoDDTest, and PST.
+- The EET baseline's own launcher. `eet-24h/` ships the EET adaptation used in the
+  experiment, its 24-hour run and the coverage export of that run; the common harness
+  drives NoREC, TLP, CoDDTest, and PST only. EET's query throughput and first-attempt
+  success come from that run, not from a counter this repository recomputes.
 - Every reported bug at its original scale. `cases/` holds the archived statement
   for the reports whose reduced form could be archived (all MySQL, CockroachDB,
   and TiDB cases, plus the SQLite bugs whose trigger is a single function call);
@@ -140,7 +142,7 @@ duplicates of reports already open.
 - The introduction year of each bug (Table 7 of the paper). These were read off
   the engines' release notes and changelogs and are not stored per bug here.
 - The baseline campaigns behind the bug-overlap experiment on SQLite 3.30.1.
-  The two root-cause lists, the merge, and the 7/1/8 split are shipped in
+  The two root-cause lists, the merge, and the 7/1/12 split are shipped in
   `evaluation/fig2b-overlap-sqlite-3.30.1.tsv`, and both listings are archived in
   `cases/sqlite3/`, but the four baseline launchers are external and the campaigns
   are not part of this harness.

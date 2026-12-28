@@ -51,24 +51,17 @@ field describes test-phase executions. Check seconds and missing_final_segments
 before reporting results. For time series, sum the six category counts under
 each Coverage at header. The final field of SNAPSHOT is a placeholder.
 
-## How this directory is used in the paper
+## Where these files appear in the paper
 
-Section 5 compares PST against three SQL harnesses and against EET on the same 132
-category entries (SQLite 3.54.1).
-
-| File | Paper location |
+| File | Paper |
 |---|---|
-| `paper/comparison.csv` | the EET row of Table 6 (throughput, first-attempt success, six per-category cells, match rate) |
-| `paper/first_hour.csv` | the EET series of Fig. 2(a), 13 samples from 0 to 60 min |
-| `paper/eet_function_coverage_20261207_123546.csv` | the 300 s coverage snapshots of the run behind the two files above |
+| `paper/comparison.csv` | the EET row of Table 6 |
+| `paper/first_hour.csv` | the EET series of Fig. 2(a) |
+| `paper/eet_function_coverage_20261207_123546.csv` | the 300 s coverage export behind both |
 
-`tools/check_paper_tables.py` in the artifact root recomputes the EET match rate, the
-six per-category cells and the 13 plotted samples directly from the coverage export,
-and cross-checks `comparison.csv` against the printed row.
-
-Two limits are recorded rather than papered over: the export carries no query
-counters, so `0.31` million queries/hour and `40.47%` first-attempt success are the
-values measured during the campaign and cannot be re-derived here; and the export is
-one continuous 24-hour run, so for EET the "highest rate at each sample across the 24
-segments" aggregation of Fig. 2(a) is not independently reconstructable from it
-(the plotted EET series is this run's first hour, which the export reproduces exactly).
+`tools/check_paper_tables.py` recomputes EET's six coverage cells, its 65 of 132 and
+its 13 plotted samples from the export, and cross-checks `comparison.csv` against the
+printed row. The export carries no query counters, so throughput and first-attempt
+success are not recomputed; it is one continuous run, so the highest-rate-per-sample
+aggregation of Fig. 2(a) is not reconstructable for EET, whose plotted series is this
+run's first hour.

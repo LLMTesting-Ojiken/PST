@@ -310,6 +310,21 @@ def main():
           venn["baseline_only"] + venn["analogous_pair"], venn["baseline_total"])
     check("Fig. 2(b) PST side = pair + only",
           venn["analogous_pair"] + venn["pst_only"], venn["pst_total"])
+    # Section 5.4: "Of the 13 PST bugs, 5 correspond to entries in the PST campaign
+    # reported in Section 5.2". A root carries bug ids in its reports cell when that
+    # report is one of the archived bugs; the ids must exist in bugs.csv.
+    archived = {b["id"] for b in bugs if b["dbms"] == "SQLite"}
+    mapped = [r for r in roots["pst"] if re.fullmatch(r"[\d,]+", r["reports"])]
+    check("Section 5.4 PST roots that are archived bugs.csv reports", len(mapped), 5)
+    for row in mapped:
+        for bug_id in row["reports"].split(","):
+            check("Fig. 2(b) " + row["root_cause"] + " points at SQLite bug " + bug_id,
+                  bug_id in archived, True)
+    clause = [r for r in roots["pst"] if r["reports"].endswith(".md")]
+    check("Fig. 2(b) clause-level roots with an archived description", len(clause), 4)
+    for row in clause:
+        check("Fig. 2(b) " + row["root_cause"] + " description exists",
+              os.path.exists(path(row["reports"])), True)
 
     # ---- Table 7: introduction years -------------------------------------
     head, t7 = read_tsv("evaluation", "table7-bug-age.tsv")
