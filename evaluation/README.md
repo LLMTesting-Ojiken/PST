@@ -41,19 +41,19 @@ Two things are **not** recomputable here, and the checker reports them as such:
 `fig2b-overlap-sqlite-3.30.1.tsv` lists the two sides as root causes, each merged from
 its reports by "same component, same mechanism". The merge is what turns 9 baseline
 reports into 8 roots and 11 PST reports into 9 logic roots (plus one JDBC Enhancement,
-excluded).
+excluded). P10 to P13 are violations of the clause-level laws on the same build: the
+`DATE_ADD_ZERO_DAYS` and `ROUND_*` laws of
+`../rules/pst-function-equivalence-rules.tsv`, and the frame equivalence (a default frame
+equals the same frame written with `EXCLUDE NO OTHERS`) implemented in
+`src/sqlancer/sqlite3/oracle/FRT/PST_F/SQLite3_PST_F_Complex.java`. Each carries one root
+description under `../cases/sqlite3/clause-level/`. They are root causes of the experiment
+but not reports of ours, since three were fixed upstream before this work (DATE in 3.43,
+GROUP_CONCAT in 3.46.1, ROUND in 3.49) and the fourth, the windowed `SUM()` accumulator,
+was reported upstream on 2026-12-09 and fixed on the trunk in `faaebaaa03` after the
+3.55.0 release. `extra-roots-3301-3560.tsv` records what each version answers, and
+`../cases/sqlite3/clause-level-roots.sql` reproduces all four in one script.
 
-Four further roots, N1 to N4, come from a follow-up 8-hour run of the same 3.30.1 build
-with the clause-level rules: the `DATE_ADD_ZERO_DAYS` and `ROUND_*` laws of
-`../rules/pst-function-equivalence-rules.tsv`, and the frame equivalence (a default
-frame equals the same frame written with `EXCLUDE NO OTHERS`) implemented in
-`src/sqlancer/sqlite3/oracle/FRT/PST_F/SQLite3_PST_F_Complex.java`. They are root causes
-of the experiment but not reports of ours, because three were fixed upstream before this
-work (DATE in 3.43, GROUP_CONCAT in 3.46.1, ROUND in 3.49) and the fourth, the windowed
-`SUM()` accumulator, was reported upstream on 2026-12-09 and fixed on the trunk in
-`faaebaaa03` after the 3.55.0 release. `extra-roots-3301-3560.tsv` records what each
-version answers; `../cases/sqlite3/clause-level-roots.sql` reproduces all four in one
-script. The two-listings pair is the single analogous entry: baseline F1 (a text
+The two-listings pair is the single analogous entry: baseline F1 (a text
 argument coerced by the R-tree constraint, fixed in `rtree.c`) and PST P1 (a blob or
 non-numeric argument answered by `SIGN()`), which share the shape "a non-numeric
 argument is silently read as a number" but not a root cause.

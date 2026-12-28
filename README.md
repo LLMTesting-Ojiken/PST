@@ -41,7 +41,7 @@ and the archived cases behind the numbers in the paper.
 │   ├── table6-coverage.tsv          # per-approach coverage, success, throughput
 │   ├── fig2a-coverage-over-time.tsv # the plotted match-rate series
 │   ├── fig2b-overlap-sqlite-3.30.1.tsv # the two root-cause lists and the 7/1/12 split
-│   ├── extra-roots-3301-3560.tsv    # the four clause-level roots, measured per version
+│   ├── extra-roots-3301-3560.tsv    # the clause-level roots, measured per version
 │   ├── table7-bug-age.tsv           # introduction-year split of the 41 logic bugs
 │   └── rq4-logs/                    # one-hour run log per harness method
 └── LICENSE.md
