@@ -1,6 +1,8 @@
 # Fig. 2(a) of the paper: plotted match rate (%) per 5-minute sample, 0-60 min.
-# A '#' column records the same series recomputed from evaluation/rq4-logs (highest
-# value at each sample), for the four harness methods.
+# The plotted value at each sample is the highest coverage across the 24 segments.
+# For PST the 13 samples equal the shipped run in rq4-logs/PST_RQ4.log exactly
+# (121 of 132 at 300 s, 122 from 600 s on); the one-hour logs of the other three
+# methods are separate runs, so they differ from the plotted series at a few samples.
 method	minute	match_rate_pct
 NoREC	0	0
 NoREC	5	45.45
@@ -43,7 +45,7 @@ CODDTest	55	42.42
 CODDTest	60	42.42
 PST	0	0
 PST	5	91.67
-PST	10	91.67
+PST	10	92.42
 PST	15	92.42
 PST	20	92.42
 PST	25	92.42

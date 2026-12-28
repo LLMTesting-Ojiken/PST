@@ -255,7 +255,23 @@ def main():
         check("Fig. 2(a) endpoint at 60 min equals the Table 6 match rate, " + method,
               series[key][60], float(logs[method]["match_rate_pct"]))
     check("Fig. 2(a) PST first sample", series["PST"][5], 91.67)
+    check("Fig. 2(a) PST at 10 min", series["PST"][10], 92.42)
     check("Fig. 2(a) PST plateau", series["PST"][15], 92.42)
+    # The PST series is also checked sample by sample against its shipped run: the
+    # coverage blocks in the log are 121 of 132 at 300 s and 122 from 600 s on.
+    pst_log = open(path("evaluation", "rq4-logs", "PST_RQ4.log"), encoding="utf-8",
+                   errors="replace").read()
+    pst_samples = {}
+    for block in re.finditer(r"=== Coverage at (\d+)\.\d+ seconds.*?===\n(.*?)"
+                             r"(?==== Coverage at|=== Final)", pst_log, re.S):
+        covered = sum(int(m.group(2)) for m in re.finditer(
+            r"^(DATE_TIME|AGGREGATE|WINDOW|MATH|JSON|CORE)\s*:\s*(\d+)\s*/",
+            block.group(2), re.M))
+        pst_samples[int(block.group(1)) // 60] = round(covered / 132 * 100, 2)
+    pst_samples.setdefault(0, 0.0)  # the log starts at 300 s; the plot starts at 0
+    check("Fig. 2(a) PST series against PST_RQ4.log",
+          [series["PST"][m] for m in range(0, 61, 5)],
+          [pst_samples[int(m)] for m in range(0, 61, 5)])
 
     # ---- EET row: Table 6 and Fig. 2(a) from the EET package export -------
     # eet-24h/ holds the EET adaptation and its coverage export for one continuous
