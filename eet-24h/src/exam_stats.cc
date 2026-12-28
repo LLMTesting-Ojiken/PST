@@ -280,11 +280,10 @@ void exam_stats_final() {
     fprintf(stderr, "Execution failed     : %llu\n", (unsigned long long)(total - oks));
     fprintf(stderr, "Success rate         : %.2f%%\n", total ? oks * 100.0 / total : 0.0);
     fprintf(stderr, "Total time (seconds) : %.2f s\n", elapsed);
-    // 构造期只统计每轮首次尝试，后续重试不计入分母。
+    // 一次成型口径：构造期被丢弃的重试也进分母，与 NoREC/TLP/CoDDTest/PST 的 Total generated SQL 同义
     uint64_t cgen = exam_stats->ctor_gen;
     uint64_t cok = exam_stats->ctor_ok;
     fprintf(stderr, "Ctor-phase generated    : %llu\n", (unsigned long long)cgen);
-    fprintf(stderr, "Ctor-phase successful   : %llu\n", (unsigned long long)cok);
     fprintf(stderr, "Ctor-phase success rate : %.2f%%\n", cgen ? cok * 100.0 / cgen : 0.0);
     uint64_t agen = cgen + total;
     uint64_t aok = cok + oks;

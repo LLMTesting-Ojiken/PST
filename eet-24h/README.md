@@ -1,67 +1,34 @@
-# EET on SQLite 3.54.1
+# EET on SQLite — Table 6, Section 5.4
 
-SQLite baseline for the PST comparative evaluation. This adaptation of
-[Zu-Ming Jiang and Zhendong Su’s EET](https://github.com/JZuming/EET)
-uses SQLsmith, timed execution, first-attempt counters and coverage tracking.
-See COPYING for the license.
+This artifact contains the selected 24-hour EET run on SQLite 3.54.1 and the SQLite-only source used for it. The implementation derives from [EET](https://github.com/JZuming/EET) and SQLsmith. See COPYING for the GPLv3 license. The experimental harness adds time budgets, shared counters, category matching, and macOS process supervision. Each statement runs in a fresh SQLite CLI process.
 
-## Inspect the reported results
+## Check the reported run
 
-* paper/comparison.csv contains the EET row of the manuscript table
-  (tab:tests-and-func-coverage). Read fraction columns as text.
-  Throughput includes reissued statements. First-attempt success includes
-  rejected first attempts in the denominator.
-* paper/first_hour.csv contains the 13 plotted coordinates from PST_ISSTA.tex.
-* paper/eet_function_coverage_20261207_123546.csv is the supplied coverage
-  export for a continuous 86,400.46-second run. The closest snapshot to each
-  five-minute mark matches the plotted value to two decimals. The final
-  counts sum to 65 of 132 category entries (49.24%).
+From this directory, run `python3 results.py`. Only the Python standard library is required. The script reads the original gzip-compressed log in data/ and prints the EET row in Table 6 column order.
 
-The coverage export does not contain query counters. The reported 0.31 million
-queries/hour and 40.47% first-attempt success are transcribed from the paper.
-The original execution log and the other repetitions are unavailable here.
-The figure caption describes a maximum over 24 segments. The supplied EET
-series alone cannot establish that aggregation.
+- 7,377,237 counted SQL statements in 86,400.46 seconds, or 0.31 million SQL/h. This includes database setup and reissued statements. 6,108,357 executed successfully (82.80%).
+- Table 6 uses the first origin attempt in each tester construction, including rejected attempts. The log reports 40.47% across 291,339 first attempts. Later construction retries are excluded from this metric.
+- The match rate is 65/132 (49.24%). The denominator counts category entries. See src/exam_stats.cc for the inventory and SQL text matching rules.
+- data/coverage.csv contains all 532 cumulative snapshots and the final record. elapsed_seconds and coverage_pct give the plot coordinates. source_log_line refers to the decompressed log. data/coverage_24h.png shows the full run with a first-hour inset. Coverage first reached 64 entries at the 300.2 s sample and 65 at the 1508.2 s sample.
+- This log records one continuous run. The snapshots do not contain independent hourly resets or the 24 separate series needed to recompute the cross-segment maximum described in Figure 2(a). This artifact covers the SQLite 3.54.1 baseline only.
 
-## Run a new experiment
+## Run from source
 
-Use Docker with Linux containers. Run these commands from this directory
-in Bash or PowerShell. The build downloads and verifies SQLite 3.54.1.
+Use macOS on Apple silicon, Xcode Command Line Tools with C++17, Bash, and Homebrew SQLite. For the reported configuration use SQLite 3.54.1 for both the library and CLI. The build script looks in /opt/homebrew/opt/sqlite. Check the installed version before running. The CLI must support generate_series.
 
-~~~sh
-docker build -t pst-eet:3.54.1 .
-mkdir results
-docker run --rm -v "${PWD}/results:/results" pst-eet:3.54.1 bash run_eet_24h.sh
-~~~
+Run these commands from this directory in a fresh copy. The runner writes temporary database files in src/ and creates timestamped logs in src/logs/. Run one instance per copy.
 
-For a short check, insert "-e DURATION=60 -e SNAPSHOT=10" before the image
-name in the run command. Defaults are 86400 seconds, 300-second snapshots,
-DB_TEST_NUM=5 and DB_TABLE_NUM=2. Use a fresh output directory per run.
-Generated queries are randomized.
+```bash
+export EET_SQLITE3=/opt/homebrew/opt/sqlite/bin/sqlite3
+"$EET_SQLITE3" --version
+bash src/build_eet.sh
+DURATION=30 SNAPSHOT=5 bash src/run_eet_24h.sh
+```
 
-Parse the log from a directory containing exactly one run with
+For the full experiment run the following command after building. Keep the machine awake and connected to power.
 
-~~~sh
-docker run --rm -v "${PWD}/results:/results" pst-eet:3.54.1 bash -c 'python3 parse_eet.py /results/*.log'
-~~~
+```bash
+DURATION=86400 SNAPSHOT=300 DB_TEST_NUM=5 DB_TABLE_NUM=2 /usr/bin/caffeinate -is /bin/bash src/run_eet_24h.sh
+```
 
-In results/eet_summary.csv use the EET row, throughput_per_hour divided by
-1,000,000, first_origin_success_rate_pct and coverage_pct. The success_rate_pct
-field describes test-phase executions. Check seconds and missing_final_segments
-before reporting results. For time series, sum the six category counts under
-each Coverage at header. The final field of SNAPSHOT is a placeholder.
-
-## Where these files appear in the paper
-
-| File | Paper |
-|---|---|
-| `paper/comparison.csv` | the EET row of Table 6 |
-| `paper/first_hour.csv` | the EET series of Fig. 2(a) |
-| `paper/eet_function_coverage_20261207_123546.csv` | the 300 s coverage export behind both |
-
-`tools/check_paper_tables.py` recomputes EET's six coverage cells, its 65 of 132 and
-its 13 plotted samples from the export, and cross-checks `comparison.csv` against the
-printed row. The export carries no query counters, so throughput and first-attempt
-success are not recomputed; it is one continuous run, so the highest-rate-per-sample
-aggregation of Fig. 2(a) is not reconstructable for EET, whose plotted series is this
-run's first hour.
+Pass the resulting log path to `python3 results.py src/logs/<filename>.log`. Each round draws a fresh random seed and logs it. Reruns can differ in throughput and coverage timing. The statement timeout is 6 seconds and the round watchdog defaults to 300 seconds.

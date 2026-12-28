@@ -9,6 +9,7 @@ struct exam_stats_t {
     uint64_t rounds;      // qcn_test 轮次（已判定的测试次数）
     uint64_t rounds_ok;   // 其中未发现差异（轮级成功）
     uint64_t bugs;        // 命中差异被记录（keep-going 时继续跑）
+    uint64_t completed_dbms_execution_ms; // 仅在子进程正常完成一轮时写入
     uint64_t cov[3];      // 132 个函数命中位图
     int64_t  start_ms;
     int      duration_sec;

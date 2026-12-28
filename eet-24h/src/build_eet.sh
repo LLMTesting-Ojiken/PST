@@ -5,14 +5,12 @@ set -e
 cd "$(dirname "$0")"
 CXX=${CXX:-c++}
 
-DEFAULT_SQLITE_CFLAGS=""
-DEFAULT_SQLITE_LIBS="-lsqlite3"
+SQLITE_CFLAGS=""
+SQLITE_LIBS="-lsqlite3"
 if [ -d /opt/homebrew/opt/sqlite ]; then
-  DEFAULT_SQLITE_CFLAGS="-I/opt/homebrew/opt/sqlite/include"
-  DEFAULT_SQLITE_LIBS="-L/opt/homebrew/opt/sqlite/lib -lsqlite3"
+  SQLITE_CFLAGS="-I/opt/homebrew/opt/sqlite/include"
+  SQLITE_LIBS="-L/opt/homebrew/opt/sqlite/lib -lsqlite3"
 fi
-SQLITE_CFLAGS=${SQLITE_CFLAGS-$DEFAULT_SQLITE_CFLAGS}
-SQLITE_LIBS=${SQLITE_LIBS-$DEFAULT_SQLITE_LIBS}
 
 $CXX -std=c++17 -O2 -include sstream -include vector -include string -Dfuzz_test -DHAVE_LIBSQLITE3 $SQLITE_CFLAGS -I. \
   relmodel.cc schema.cc dut.cc sqlite.cc random.cc prod.cc grammar.cc log.cc dump.cc \

@@ -38,8 +38,9 @@ and the archived cases behind the numbers in the paper.
 │   ├── sqlite-logic-profile.tsv # per-bug category and arity behind Tables 5(a) and 5(b)
 │   └── repro.sql            # reduced reproductions for six SQLite rewrite families
 ├── eet-24h/                 # the EET adaptation used as the external baseline, with
-│                            # its 24-hour run on 3.54.1 and the coverage export behind
-│                            # the EET row of Table 6 and the EET series of Fig. 2(a)
+│                            # the gzip log of its selected 24-hour run on 3.54.1
+│   ├── results.py           # prints the EET row of Table 6 and the run counters
+│   └── data/                # the run log, its coverage snapshots, the coverage plot
 ├── evaluation/              # the data behind Tables 6 and 7 and Fig. 2
 │   ├── table6-coverage.tsv          # per-approach coverage, success, throughput
 │   ├── fig2a-coverage-over-time.tsv # the plotted match-rate series
@@ -86,7 +87,7 @@ Each block prints the expected and the observed result.
 | Rules by preservation level and provenance tier (Table 2) | `rules/pst-function-equivalence-rules.tsv` | group by the `level` and `tier` columns |
 | First-attempt success and every coverage cell of Table 6; the Fig. 2(a) series; the 122 of 132 sentence and the two percentage-point deltas | `evaluation/table6-coverage.tsv`, `evaluation/fig2a-coverage-over-time.tsv`, `evaluation/rq4-logs/` | `python3 tools/check_paper_tables.py` recomputes them from the shipped one-hour logs |
 | The throughput column of Table 6 (`16.7, 31.1, 24.0, 6.0, 0.31` million statements per hour) | 24-hour campaign, whose segment logs are not shipped | not recomputable here; the checker prints the one-hour figure next to it, and the PST figure is consistent with the text (`71.02%` of `6.0` is the `4.3` million successful statements) |
-| The EET row of Table 6 and the EET series of Fig. 2(a) | `eet-24h/paper/` (the EET adaptation, its 24-hour run on 3.54.1, and the coverage export of that run) | the checker recomputes EET's six coverage cells, its `65 of 132` and its 13 plotted samples from the export, and cross-checks `comparison.csv` against the printed row; `eet-24h/README.md` also gives the Docker command that reruns it |
+| The EET row of Table 6, its counters (7,377,237 statements, 291,339 first attempts, 82.80%, 0.31M/h) and the EET series of Fig. 2(a) | `eet-24h/data/` (the gzip log of the selected run and its coverage snapshots) | `python3 eet-24h/results.py` prints the row and the counters; the checker runs it and recomputes the 13 plotted samples from `data/coverage.csv` |
 | The overlap counts of Fig. 2(b): 8 baseline and 13 PST root causes, one analogous pair, 7 and 12 outside it | `evaluation/fig2b-overlap-sqlite-3.30.1.tsv`, and Listings 5 and 6 in `cases/sqlite3/` | `python3 tools/check_paper_tables.py` re-derives the split from the two lists and checks the two archived listings |
 | The introduction-year split of Table 7 (18 before 2020, 23 after) | `evaluation/table7-bug-age.tsv` | the checker verifies the row sums, the totals, and the earliest year; the per-bug year itself comes from the tracker page linked in `bugs.csv` |
 | Function coverage, throughput, and first-attempt success rate per method | `harness/`, produced by `runner.py` and `aggregate.py` | `python3 runner.py --duration 86400`, then `aggregate.py` |
@@ -128,10 +129,9 @@ duplicates of reports already open.
 - Three of the four engines. The harness targets SQLite out of the box. MySQL,
   CockroachDB, and TiDB campaigns need those servers reachable and the matching
   rule tables from `rules/`, which are included, but no server is bundled.
-- The EET baseline's own launcher. `eet-24h/` ships the EET adaptation used in the
-  experiment, its 24-hour run and the coverage export of that run; the common harness
-  drives NoREC, TLP, CoDDTest, and PST only. EET's query throughput and first-attempt
-  success come from that run, not from a counter this repository recomputes.
+- Running EET from the common harness. `eet-24h/` ships the EET adaptation, its build
+  and run scripts, and the log of the selected run, so its Table 6 row and counters are
+  reproducible; the common harness drives NoREC, TLP, CoDDTest, and PST only.
 - Every reported bug at its original scale. `cases/` holds the archived statement
   for the reports whose reduced form could be archived (all MySQL, CockroachDB,
   and TiDB cases, plus the SQLite bugs whose trigger is a single function call);

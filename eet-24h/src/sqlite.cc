@@ -1,10 +1,21 @@
 #include "sqlite.hh"
 #include "exam_stats.hh"
+#include <algorithm>
+#include <cerrno>
+#include <chrono>
 #include <cstdlib>
 #include <signal.h>
 #include <sys/wait.h>
 #include <unistd.h>
 #include <sstream>
+#include <system_error>
+
+#ifdef __APPLE__
+#include <fcntl.h>
+#include <spawn.h>
+#include <sys/event.h>
+extern char **environ;
+#endif
 
 static regex e_syntax("Parse error near[\\s\\S]*: syntax error[\\s\\S]*");
 static regex e_user_abort("callback requested query abort");
@@ -616,7 +627,89 @@ extern "C" int content_callback(void *data, int argc, char **argv, char **azColN
     return 0;
 }
 
-// 语句级看门狗：自己 fork + waitpid，超时直接 SIGKILL（不依赖 coreutils 的 timeout，macOS 没有）
+#ifdef __APPLE__
+static int wait_for_sqlite(pid_t pid, int sec) {
+    const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(sec);
+    int queue = kqueue();
+    int event_count = -1;
+    int event_error = 0;
+    if (queue < 0) {
+        event_error = errno;
+    } else {
+        struct kevent watch, event;
+        EV_SET(&watch, pid, EVFILT_PROC, EV_ADD | EV_ONESHOT, NOTE_EXIT, 0, nullptr);
+        do {
+            const auto remaining = deadline - std::chrono::steady_clock::now();
+            const auto ns = std::chrono::duration_cast<std::chrono::nanoseconds>(
+                std::max(remaining, std::chrono::steady_clock::duration::zero())).count();
+            const struct timespec timeout = {static_cast<time_t>(ns / 1000000000),
+                                             static_cast<long>(ns % 1000000000)};
+            event_count = kevent(queue, &watch, 1, &event, 1, &timeout);
+        } while (event_count < 0 && errno == EINTR);
+        if (event_count < 0)
+            event_error = errno;
+        else if (event_count > 0 && (event.flags & EV_ERROR))
+            event_error = static_cast<int>(event.data);
+        close(queue);
+    }
+
+    int status;
+    pid_t result;
+    if (event_count == 0 || event_error != 0) {
+        // An already-exited child can race with event registration or the deadline.
+        do {
+            result = waitpid(pid, &status, WNOHANG);
+        } while (result < 0 && errno == EINTR);
+        if (result == pid)
+            return status;
+        if (result < 0)
+            throw std::system_error(errno, std::generic_category(), "waitpid sqlite3");
+        if (kill(pid, SIGKILL) < 0 && errno != ESRCH)
+            throw std::system_error(errno, std::generic_category(), "kill sqlite3");
+    }
+    do {
+        result = waitpid(pid, &status, 0);
+    } while (result < 0 && errno == EINTR);
+    if (result < 0)
+        throw std::system_error(errno, std::generic_category(), "waitpid sqlite3");
+    if (event_error != 0)
+        throw std::system_error(event_error, std::generic_category(), "kqueue sqlite3");
+    return event_count == 0 ? -1 : status;
+}
+
+static int run_with_timeout(const string &sqlite3_bin, const string &db_file, int sec) {
+    posix_spawn_file_actions_t actions;
+    int error = posix_spawn_file_actions_init(&actions);
+    if (error != 0)
+        throw std::system_error(error, std::generic_category(), "initialize sqlite3 file actions");
+
+    const struct {
+        int fd;
+        const char *path;
+        int flags;
+    } redirects[] = {
+        {STDIN_FILENO, "sqlite3_test.sql", O_RDONLY},
+        {STDOUT_FILENO, "sqlite3_output", O_WRONLY | O_CREAT | O_TRUNC},
+        {STDERR_FILENO, "sqlite3_error", O_WRONLY | O_CREAT | O_TRUNC},
+    };
+    for (const auto &redirect : redirects) {
+        error = posix_spawn_file_actions_addopen(&actions, redirect.fd, redirect.path,
+                                                redirect.flags, 0666);
+        if (error != 0)
+            break;
+    }
+
+    pid_t pid;
+    char *argv[] = {const_cast<char *>(sqlite3_bin.c_str()),
+                    const_cast<char *>(db_file.c_str()), nullptr};
+    if (error == 0)
+        error = posix_spawnp(&pid, sqlite3_bin.c_str(), &actions, nullptr, argv, environ);
+    posix_spawn_file_actions_destroy(&actions);
+    if (error != 0)
+        throw std::system_error(error, std::generic_category(), "spawn sqlite3");
+    return wait_for_sqlite(pid, sec);
+}
+#else
 static int run_with_timeout(const string &cmd, int sec) {
     pid_t pid = fork();
     if (pid == 0) {
@@ -635,6 +728,7 @@ static int run_with_timeout(const string &cmd, int sec) {
     waitpid(pid, &status, 0);
     return -1;  // 超时
 }
+#endif
 
 void dut_sqlite::test(const string &stmt, 
     vector<vector<string>>* output, 
@@ -650,6 +744,9 @@ void dut_sqlite::test(const string &stmt,
     // 被测 sqlite3 CLI：优先读环境变量 EET_SQLITE3，未设置则用 PATH 里的 sqlite3
     const char* sqlite3_env = getenv("EET_SQLITE3");
     string sqlite3_bin = (sqlite3_env && *sqlite3_env) ? string(sqlite3_env) : string("sqlite3");
+#ifdef __APPLE__
+    auto ret = run_with_timeout(sqlite3_bin, db_file, QUERY_TIMEOUT_S);
+#else
     auto cmd = sqlite3_bin + " " + db_file + " < sqlite3_test.sql > sqlite3_output 2> sqlite3_error";
     // 必须有语句级看门狗：EET 会生成很贵的查询，没有超时会卡死整轮
 #if defined(__linux__)
@@ -658,6 +755,7 @@ void dut_sqlite::test(const string &stmt,
     }
 #endif
     auto ret = run_with_timeout(cmd, QUERY_TIMEOUT_S);
+#endif
 
     ifstream sql_error("sqlite3_error");
     stringstream err_buffer;

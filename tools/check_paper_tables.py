@@ -284,8 +284,7 @@ def main():
                        ("match_rate_pct", "match_rate_pct")):
         check("EET package agrees with Table 6, " + key,
               float(eet_csv[field]), float(logs["EET"][key]))
-    with open(path("eet-24h", "paper", "eet_function_coverage_20261207_123546.csv"),
-              encoding="utf-8") as handle:
+    with open(path("eet-24h", "data", "coverage.csv"), encoding="utf-8") as handle:
         cov = list(csv.DictReader(handle))
     snaps = [r for r in cov if r["record_type"] == "snapshot"]
     final = [r for r in cov if r["record_type"] == "final"][0]
@@ -306,9 +305,36 @@ def main():
         plotted.append(round(float(nearest["coverage_pct"]), 2))
     check("Fig. 2(a) EET series, nearest snapshot to each 5-minute mark",
           plotted, [series["EET"][m] for m in range(0, 61, 5)])
-    print("INFO  EET throughput and first-attempt success (0.31M/h, 40.47%) are the "
-          "measured values of the campaign; the shipped coverage export has no query "
-          "counters, so the checker only cross-checks the copy in eet-24h/paper/comparison.csv.")
+    # eet-24h/results.py reads the shipped gzip log of the same run and prints the row.
+    import subprocess
+    run = subprocess.run([sys.executable, path("eet-24h", "results.py")],
+                         capture_output=True, text=True, check=True).stdout
+    numbers = {}
+    for line in run.splitlines():
+        if line.startswith("Seconds:"):
+            numbers["sql"] = int(line.split("SQL:")[1].split()[0])
+            numbers["ok"] = int(line.split("Successful:")[1].split()[0])
+        if line.startswith("First attempts:"):
+            numbers["first"] = int(line.split(":")[1])
+        if line.startswith("SQL/h:"):
+            numbers["rate"] = round(float(line.split()[1]) / 1e6, 2)
+            numbers["exec"] = round(float(line.split("Execution success:")[1].rstrip("%")), 2)
+    check("EET statements in the run log", numbers["sql"], 7377237)
+    check("EET successful statements in the run log", numbers["ok"], 6108357)
+    check("EET first attempts in the run log", numbers["first"], 291339)
+    check("EET throughput from the run log", numbers["rate"], 0.31)
+    check("EET execution success from the run log", numbers["exec"], 82.80)
+    row = [f.strip() for f in
+           next(l for l in run.splitlines() if l.startswith("EET |")).split("|")]
+    check("EET row from the run log: throughput and first-attempt success",
+          [float(row[1]), float(row[2].rstrip("%"))],
+          [float(logs["EET"]["throughput_m_per_h"]), float(logs["EET"]["first_attempt_pct"])])
+    check("EET row from the run log: per-category cells", row[3:9],
+          [logs["EET"]["matched_" + c] + "/" + {"json": "32", "date_time": "7", "math": "29",
+                                                "core": "51", "aggregate": "12",
+                                                "window": "1"}[c] for c in cat_names6])
+    check("EET row from the run log: match rate", float(row[9].rstrip("%")),
+          float(logs["EET"]["match_rate_pct"]))
 
     # ---- Fig. 2(b): the two root-cause lists -----------------------------
     head, ov = read_tsv("evaluation", "fig2b-overlap-sqlite-3.30.1.tsv")

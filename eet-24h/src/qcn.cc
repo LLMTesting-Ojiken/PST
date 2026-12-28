@@ -1,4 +1,5 @@
 #include "config.h"
+#include <cerrno>
 #include <map>
 #include <iostream>
 #include "dbms_info.hh"
@@ -188,15 +189,16 @@ void minimize_qcn_database(shared_ptr<qcn_tester> qcn,
 
 int cpu_affinity = -1;
 
+static volatile sig_atomic_t active_round_group = 0;
+
+static void stop_experiment(int signal_num) {
+    if (active_round_group > 0)
+        kill(-active_round_group, SIGKILL);
+    _exit(128 + signal_num);
+}
+
 int main(int argc, char *argv[]) {
     test_start_timestamp_ms = get_cur_time_ms();
-
-    // pipefd for process communication
-    int pipefd[2];
-    if (pipe(pipefd) == -1) {
-        perror("pipe");
-        exit(EXIT_FAILURE);
-    }
 
     // analyze the options
     map<string,string> options;
@@ -309,13 +311,50 @@ oceanbase-db|oceanbase-port|oceanbase-host)(?:=((?:.|\n)*))?");
     exam_stats_init(duration_sec, snapshot_sec);
     if (options.count("keep-going") > 0) exam_stats->keep_going = 1;
 
+    int round_timeout_s = 300;
+    if (options.count("round-timeout-sec") > 0) round_timeout_s = stoi(options["round-timeout-sec"]);
+
+    const int stop_signals[] = {SIGINT, SIGTERM, SIGHUP};
+    sigset_t stop_mask;
+    sigemptyset(&stop_mask);
+    struct sigaction stop_action = {};
+    stop_action.sa_handler = stop_experiment;
+    sigemptyset(&stop_action.sa_mask);
+    for (int sig : stop_signals) {
+        sigaddset(&stop_mask, sig);
+        if (sigaction(sig, &stop_action, nullptr) < 0) {
+            perror("sigaction");
+            exit(EXIT_FAILURE);
+        }
+    }
     int round = 0;
     while (!exam_stats_time_up()) {
         cerr << "round " << round << " ... " << endl;
         round++;
+        // Publish the process group before a termination signal can run the handler.
+        sigset_t previous_mask;
+        if (sigprocmask(SIG_BLOCK, &stop_mask, &previous_mask) < 0) {
+            perror("sigprocmask");
+            exit(EXIT_FAILURE);
+        }
         auto qcn_test_pid = fork();
+        if (qcn_test_pid < 0) {
+            perror("fork");
+            exit(EXIT_FAILURE);
+        }
         if (qcn_test_pid == 0) {
-            close(pipefd[0]);  // Close unused read end
+            if (setpgid(0, 0) < 0) {
+                perror("setpgid");
+                _exit(EXIT_FAILURE);
+            }
+            for (int sig : stop_signals)
+                signal(sig, SIG_DFL);
+            if (sigprocmask(SIG_SETMASK, &previous_mask, nullptr) < 0) {
+                perror("sigprocmask");
+                _exit(EXIT_FAILURE);
+            }
+            exam_stats->count_enabled = 1;
+            exam_stats->ctor_first = 0;
 
 #ifdef __linux__
             cerr << "running on CPU core " << sched_getcpu() << " ... " << endl;
@@ -435,54 +474,70 @@ oceanbase-db|oceanbase-port|oceanbase-host)(?:=((?:.|\n)*))?");
                 // }
                 // exit(EXIT_FAILURE);
             }
-            ssize_t bytes_written = write(pipefd[1], &dbms_execution_ms, sizeof(dbms_execution_ms));
-            if (bytes_written == -1) {
-                perror("write");
-                exit(EXIT_FAILURE);
-            } else if (bytes_written != sizeof(dbms_execution_ms)) {
-                std::cerr << "Not all bytes written. Expected: " << sizeof(dbms_execution_ms) << ", Written: " << bytes_written << std::endl;
-                exit(EXIT_FAILURE);
-            }
-            close(pipefd[1]);
+            exam_stats->completed_dbms_execution_ms = dbms_execution_ms;
             exit(EXIT_SUCCESS);
         }
-        // close(pipefd[1]);  // Close unused write end
+
+        // Either side may run first. The group includes the round's SQLite children.
+        if (setpgid(qcn_test_pid, qcn_test_pid) < 0 && errno != ESRCH) {
+            perror("setpgid");
+            kill(qcn_test_pid, SIGKILL);
+            exit(EXIT_FAILURE);
+        }
+        active_round_group = qcn_test_pid;
+        if (sigprocmask(SIG_SETMASK, &previous_mask, nullptr) < 0) {
+            perror("sigprocmask");
+            stop_experiment(SIGTERM);
+        }
+
         int status;
-        bool killed_by_watchdog = false;
-        // 轮级看门狗：EET 的表达式生成/执行偶尔会在子进程里长时间打转，长跑必须能自愈
-        int round_timeout_s = 300;
-        if (options.count("round-timeout-sec") > 0) round_timeout_s = stoi(options["round-timeout-sec"]);
-        auto res = 0;
-        for (int tick = 0; ; tick++) {
-            res = waitpid(qcn_test_pid, &status, WNOHANG);
-            if (res == qcn_test_pid) break;
-            if (res < 0) break;
-            if (tick >= round_timeout_s * 10) {
-                cerr << "[watchdog] round exceeded " << round_timeout_s << "s, kill child " << qcn_test_pid << endl;
-                kill(qcn_test_pid, SIGKILL);
-                waitpid(qcn_test_pid, &status, 0);
-                killed_by_watchdog = true;
-                exam_stats->bugs++;  // 记为一次异常并继续
+        const auto round_deadline = chrono::steady_clock::now() + chrono::seconds(round_timeout_s);
+        pid_t res;
+        while ((res = waitpid(qcn_test_pid, &status, WNOHANG)) != qcn_test_pid) {
+            if (res < 0) {
+                if (errno == EINTR) continue;
+                perror("waitpid");
+                exit(EXIT_FAILURE);
+            }
+            if (chrono::steady_clock::now() >= round_deadline) {
+                cerr << "[watchdog] round exceeded " << round_timeout_s << "s, kill process group " << qcn_test_pid << endl;
+                if (kill(-qcn_test_pid, SIGKILL) < 0 && errno != ESRCH) {
+                    perror("kill");
+                    exit(EXIT_FAILURE);
+                }
+                do {
+                    res = waitpid(qcn_test_pid, &status, 0);
+                } while (res < 0 && errno == EINTR);
+                if (res < 0) {
+                    perror("waitpid");
+                    exit(EXIT_FAILURE);
+                }
+                exam_stats->bugs++;
                 break;
             }
             usleep(100000);
         }
-        if (res <= 0 && !WIFSIGNALED(status)) {
-            cerr << "main waitpid() fail: " <<  res << endl;
-            abort();
+        const bool completed = WIFEXITED(status) && WEXITSTATUS(status) == EXIT_SUCCESS;
+        if (!completed && kill(-qcn_test_pid, SIGKILL) < 0 && errno != ESRCH) {
+            perror("kill round process group");
+            exit(EXIT_FAILURE);
         }
+        active_round_group = 0;
         if (WIFEXITED(status) && WEXITSTATUS(status) == EXIT_FAILURE) {
             cerr << "trigger a logic bug!! abort" << endl;
             abort();
         }
-        // ignore memory issue currently
-        if (WIFSIGNALED(status)) {
-            cerr << "trigger a memory bug!! the server might be crashed" << endl;
-            auto signal_num = WTERMSIG(status);
-            cerr << "signal: " << signal_num << endl;
-            cerr << "signal info: " << strsignal(signal_num) << endl;
+        if (completed) {
+            dbms_execution_ms = exam_stats->completed_dbms_execution_ms;
+        } else {
+            if (WIFSIGNALED(status)) {
+                auto signal_num = WTERMSIG(status);
+                cerr << "round child terminated by signal " << signal_num
+                     << " (" << strsignal(signal_num) << ")" << endl;
+            } else {
+                cerr << "round child exited with status " << WEXITSTATUS(status) << endl;
+            }
             if (options.count("ignore-crash") > 0) {
-                cerr << "option [ignore-crash] enabled, so sleep 1 min (wait for recovering the server) and skip this bug" << endl;
                 // 长跑模式下 SQLite 是进程内库，子进程崩溃不影响下一轮，缩短等待
                 chrono::seconds duration(exam_stats->duration_sec > 0 ? 2 : 60);
                 this_thread::sleep_for(duration);
@@ -491,17 +546,6 @@ oceanbase-db|oceanbase-port|oceanbase-host)(?:=((?:.|\n)*))?");
             else
                 abort();
         }
-        if (!killed_by_watchdog) {
-            ssize_t bytes_read = read(pipefd[0], &dbms_execution_ms, sizeof(dbms_execution_ms));
-            if (bytes_read == -1) {
-                perror("read");
-                exit(EXIT_FAILURE);
-            } else if (bytes_read != (ssize_t)sizeof(dbms_execution_ms)) {
-                // 子进程被杀/异常退出时没有写 pipe：当作无 DBMS 时间，继续下一轮
-                cerr << "child did not report dbms_execution_ms (read " << bytes_read << "), continue" << endl;
-            }
-        }
-        // close(pipefd[0]);
         executed_test_num = executed_test_num + db_test_time;
         print_test_time_info();
         cerr << "done" << endl;

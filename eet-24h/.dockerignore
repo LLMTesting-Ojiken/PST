@@ -1,8 +1,0 @@
-.git
-.vscode
-eet
-logs/
-results/
-*.db
-*.db-*
-__pycache__/
